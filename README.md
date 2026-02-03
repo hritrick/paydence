@@ -139,10 +139,7 @@ python3 train_model.py
 
 MIT
 
-## 🤝 Contributing
-
-Pull requests welcome!
 
 ---
 
-Built with ❤️ for smarter debt collection
+Built with ❤️ for Genesis
