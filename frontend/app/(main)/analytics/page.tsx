@@ -137,7 +137,7 @@ export default function AnalyticsPage() {
                                         border: "1px solid #e5e7eb",
                                         borderRadius: "8px",
                                     }}
-                                    formatter={(value: number) => [`${value}%`, "Recovery Rate"]}
+                                    formatter={(value: any) => [`${value}%`, "Recovery Rate"]}
                                 />
                                 <Line
                                     type="monotone"
@@ -186,7 +186,7 @@ export default function AnalyticsPage() {
                                         border: "1px solid #e5e7eb",
                                         borderRadius: "8px",
                                     }}
-                                    formatter={(value: number) => [formatINR(value), "Outstanding Debt"]}
+                                    formatter={(value: any) => [formatINR(value), "Outstanding Debt"]}
                                 />
                                 <Bar dataKey="debt" fill="#1E3A5F" radius={[0, 4, 4, 0]} />
                             </BarChart>
@@ -215,7 +215,7 @@ export default function AnalyticsPage() {
                                     cx="50%"
                                     cy="50%"
                                     labelLine={false}
-                                    label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                                    label={({ name, percent }) => `${name}: ${((percent ?? 0) * 100).toFixed(0)}%`}
                                     outerRadius={120}
                                     fill="#8884d8"
                                     dataKey="value"
@@ -230,7 +230,7 @@ export default function AnalyticsPage() {
                                         border: "1px solid #e5e7eb",
                                         borderRadius: "8px",
                                     }}
-                                    formatter={(value: number) => [`${value}%`, "Percentage"]}
+                                    formatter={(value: any) => [`${value}%`, "Percentage"]}
                                 />
                             </PieChart>
                         </ResponsiveContainer>
