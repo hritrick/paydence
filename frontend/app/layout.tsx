@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Paydence - Intelligent Debt Recovery AI",
+  title: "Paydence",
   description: "AI-powered debt collection platform for the Indian fintech market with predictive risk scoring",
   icons: {
     icon: "/favicon.png",
