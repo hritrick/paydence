@@ -49,9 +49,11 @@ export default function LandingPage() {
                 Get Started
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-8 py-6 text-lg">
-              Watch Demo
-            </Button>
+            <Link href="/Ruby_AI03.pdf" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" variant="outline" className="border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-8 py-6 text-lg">
+                View Presentation
+              </Button>
+            </Link>
           </div>
 
           {/* Stats */}
