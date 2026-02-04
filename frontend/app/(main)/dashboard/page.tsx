@@ -85,7 +85,7 @@ export default function DashboardPage() {
         setLoading({ ...loading, [customer.id]: true });
 
         try {
-            const response = await fetch("http://localhost:8000/predict", {
+            const response = await fetch("https://paydence.onrender.com/predict", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
