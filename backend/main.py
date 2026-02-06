@@ -10,6 +10,8 @@ import joblib
 import pandas as pd
 import numpy as np
 from pathlib import Path
+from typing import List
+from risk_engine import calculate_risk, RiskAssessment
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -101,6 +103,24 @@ class PlanGenerationResponse(BaseModel):
     customer_context: dict = Field(..., description="Additional customer context")
 
 
+# Customer data models
+class CustomerBase(BaseModel):
+    id: int
+    name: str
+    amount_due: float
+    days_overdue: int
+    missed_payments: int = 0
+    response_rate: str = "Medium"  # "High", "Medium", "Low"
+    income: int = 800000
+
+
+class CustomerWithRisk(CustomerBase):
+    risk_score: int
+    risk_category: str
+    risk_factors: List[str]
+    recommended_action: str
+
+
 @app.on_event("startup")
 async def load_model():
     """
@@ -128,6 +148,52 @@ async def root():
         dict: API status message
     """
     return {"status": "Paydence API Active"}
+
+
+@app.get("/customers", response_model=List[CustomerWithRisk], tags=["Customers"])
+async def get_customers():
+    """
+    Get all customers with enriched risk assessment data.
+    
+    Returns:
+        List[CustomerWithRisk]: Customers with calculated risk scores, categories, factors, and actions
+    """
+    # Mock customer data (will be replaced with database queries in production)
+    mock_customers = [
+        {"id": 1, "name": "Rahul Sharma", "amount_due": 350000, "days_overdue": 120, "missed_payments": 5, "response_rate": "Low", "income": 800000},
+        {"id": 2, "name": "Priya Patel", "amount_due": 108000, "days_overdue": 45, "missed_payments": 2, "response_rate": "Medium", "income": 600000},
+        {"id": 3, "name": "Amit Verma", "amount_due": 45000, "days_overdue": 15, "missed_payments": 0, "response_rate": "High", "income": 900000},
+        {"id": 4, "name": "Sneha Iyer", "amount_due": 378000, "days_overdue": 95, "missed_payments": 4, "response_rate": "Low", "income": 750000},
+        {"id": 5, "name": "Priyank Patel", "amount_due": 765000, "days_overdue": 180, "missed_payments": 6, "response_rate": "Low", "income": 1200000},
+        {"id": 6, "name": "Anjali Nair", "amount_due": 225000, "days_overdue": 60, "missed_payments": 2, "response_rate": "Medium", "income": 850000},
+        {"id": 7, "name": "Rajesh Kumar", "amount_due": 89000, "days_overdue": 25, "missed_payments": 1, "response_rate": "High", "income": 1000000},
+        {"id": 8, "name": "Kavita Singh", "amount_due": 450000, "days_overdue": 110, "missed_payments": 5, "response_rate": "Low", "income": 700000},
+        {"id": 9, "name": "Vikram Reddy", "amount_due": 156000, "days_overdue": 50, "missed_payments": 2, "response_rate": "Medium", "income": 650000},
+        {"id": 10, "name": "Pooja Desai", "amount_due": 67000, "days_overdue": 20, "missed_payments": 0, "response_rate": "High", "income": 950000},
+        {"id": 11, "name": "Sanjay Gupta", "amount_due": 520000, "days_overdue": 135, "missed_payments": 5, "response_rate": "Low", "income": 800000},
+        {"id": 12, "name": "Deepika Malhotra", "amount_due": 198000, "days_overdue": 55, "missed_payments": 2, "response_rate": "Medium", "income": 720000},
+        {"id": 13, "name": "Arjun Chopra", "amount_due": 73000, "days_overdue": 18, "missed_payments": 0, "response_rate": "High", "income": 1100000},
+        {"id": 14, "name": "Neha Banerjee", "amount_due": 412000, "days_overdue": 100, "missed_payments": 4, "response_rate": "Low", "income": 680000},
+        {"id": 15, "name": "Rohan Agarwal", "amount_due": 285000, "days_overdue": 70, "missed_payments": 3, "response_rate": "Medium", "income": 770000},
+    ]
+    
+    # Enrich each customer with risk assessment
+    enriched_customers = []
+    for customer_data in mock_customers:
+        # Calculate risk assessment
+        risk_assessment = calculate_risk(customer_data)
+        
+        # Create enriched customer object
+        enriched_customer = CustomerWithRisk(
+            **customer_data,
+            risk_score=risk_assessment.risk_score,
+            risk_category=risk_assessment.risk_category,
+            risk_factors=risk_assessment.risk_factors,
+            recommended_action=risk_assessment.recommended_action
+        )
+        enriched_customers.append(enriched_customer)
+    
+    return enriched_customers
 
 
 @app.post("/predict", response_model=PredictionResponse, tags=["Predictions"])

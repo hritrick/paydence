@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
     Table,
@@ -26,28 +26,27 @@ import {
     TooltipProvider,
     TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Search, Eye, Sparkles } from "lucide-react";
+import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+} from "@/components/ui/hover-card";
+import { Search, Eye, Sparkles, ArrowUpDown, Loader2 } from "lucide-react";
 import { NegotiationModal } from "@/components/negotiation-modal";
 
-// Mock Indian customer data with corrected risk scores
-// Risk Score = 100 - Repayment Probability (higher % = higher risk)
-const allCustomers = [
-    { id: 1, name: "Rahul Sharma", amount_due: 350000, days_overdue: 120, risk: "High", risk_score: 92.3, income: 800000 },
-    { id: 2, name: "Priya Patel", amount_due: 108000, days_overdue: 45, risk: "Medium", risk_score: 57.7, income: 600000 },
-    { id: 3, name: "Amit Verma", amount_due: 45000, days_overdue: 15, risk: "Low", risk_score: 23.6, income: 900000 },
-    { id: 4, name: "Sneha Iyer", amount_due: 378000, days_overdue: 95, risk: "High", risk_score: 81.8, income: 750000 },
-    { id: 5, name: "Priyank Patel", amount_due: 765000, days_overdue: 180, risk: "High", risk_score: 94.1, income: 1200000 },
-    { id: 6, name: "Anjali Nair", amount_due: 225000, days_overdue: 60, risk: "Medium", risk_score: 48.8, income: 850000 },
-    { id: 7, name: "Rajesh Kumar", amount_due: 89000, days_overdue: 25, risk: "Low", risk_score: 17.9, income: 1000000 },
-    { id: 8, name: "Kavita Singh", amount_due: 450000, days_overdue: 110, risk: "High", risk_score: 87.6, income: 700000 },
-    { id: 9, name: "Vikram Reddy", amount_due: 156000, days_overdue: 50, risk: "Medium", risk_score: 51.4, income: 650000 },
-    { id: 10, name: "Pooja Desai", amount_due: 67000, days_overdue: 20, risk: "Low", risk_score: 20.7, income: 950000 },
-    { id: 11, name: "Sanjay Gupta", amount_due: 520000, days_overdue: 135, risk: "High", risk_score: 90.9, income: 800000 },
-    { id: 12, name: "Deepika Malhotra", amount_due: 198000, days_overdue: 55, risk: "Medium", risk_score: 54.2, income: 720000 },
-    { id: 13, name: "Arjun Chopra", amount_due: 73000, days_overdue: 18, risk: "Low", risk_score: 15.5, income: 1100000 },
-    { id: 14, name: "Neha Banerjee", amount_due: 412000, days_overdue: 100, risk: "High", risk_score: 84.3, income: 680000 },
-    { id: 15, name: "Rohan Agarwal", amount_due: 285000, days_overdue: 70, risk: "Medium", risk_score: 61.1, income: 770000 },
-];
+interface Customer {
+    id: number;
+    name: string;
+    amount_due: number;
+    days_overdue: number;
+    missed_payments: number;
+    response_rate: string;
+    income: number;
+    risk_score: number;
+    risk_category: string;
+    risk_factors: string[];
+    recommended_action: string;
+}
 
 const formatINR = (amount: number) => {
     return amount.toLocaleString('en-IN', {
@@ -58,34 +57,108 @@ const formatINR = (amount: number) => {
 };
 
 export default function CustomersPage() {
+    const [customers, setCustomers] = useState<Customer[]>([]);
+    const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
     const [filterRisk, setFilterRisk] = useState("all");
+    const [sortConfig, setSortConfig] = useState<{ key: string; direction: 'asc' | 'desc' }>({
+        key: 'risk_score',
+        direction: 'desc' // Default: highest risk first
+    });
+
+    useEffect(() => {
+        fetchCustomers();
+    }, []);
+
+    const fetchCustomers = async () => {
+        setLoading(true);
+        try {
+            const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+            const response = await fetch(`${API_URL}/customers`);
+
+            if (!response.ok) {
+                throw new Error(`Failed to fetch customers: ${response.status}`);
+            }
+
+            const data = await response.json();
+            setCustomers(data);
+        } catch (error) {
+            console.error("Error fetching customers:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     // Filter customers based on search and risk filter
-    const filteredCustomers = allCustomers.filter((customer) => {
+    const filteredCustomers = customers.filter((customer) => {
         const matchesSearch = customer.name.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesFilter = filterRisk === "all" || customer.risk.toLowerCase() === filterRisk.toLowerCase();
+        const matchesFilter = filterRisk === "all" ||
+            customer.risk_category.toLowerCase().replace(" risk", "") === filterRisk.toLowerCase();
         return matchesSearch && matchesFilter;
     });
 
-    const getRiskBadge = (risk: string) => {
-        if (risk === "High") {
-            return <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200 hover:bg-red-100">High Risk</Badge>;
-        } else if (risk === "Low") {
-            return <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 hover:bg-green-100">Low Risk</Badge>;
+    // Sort customers
+    const sortedCustomers = useMemo(() => {
+        const sorted = [...filteredCustomers];
+        sorted.sort((a, b) => {
+            const aValue = a[sortConfig.key as keyof Customer];
+            const bValue = b[sortConfig.key as keyof Customer];
+
+            if (typeof aValue === 'number' && typeof bValue === 'number') {
+                return sortConfig.direction === 'asc' ? aValue - bValue : bValue - aValue;
+            }
+
+            return 0;
+        });
+        return sorted;
+    }, [filteredCustomers, sortConfig]);
+
+    const handleSort = (key: string) => {
+        setSortConfig(prev => ({
+            key,
+            direction: prev.key === key && prev.direction === 'desc' ? 'asc' : 'desc'
+        }));
+    };
+
+    const getRiskBadge = (risk: string, score: number) => {
+        if (risk === "High Risk") {
+            return (
+                <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200 hover:bg-red-100">
+                    {score}
+                </Badge>
+            );
+        } else if (risk === "Low Risk") {
+            return (
+                <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 hover:bg-green-100">
+                    {score}
+                </Badge>
+            );
         } else {
-            return <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200 hover:bg-yellow-100">Medium Risk</Badge>;
+            return (
+                <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200 hover:bg-yellow-100">
+                    {score}
+                </Badge>
+            );
         }
     };
 
     const getRiskStats = () => {
-        const high = allCustomers.filter(c => c.risk === "High").length;
-        const medium = allCustomers.filter(c => c.risk === "Medium").length;
-        const low = allCustomers.filter(c => c.risk === "Low").length;
+        const high = customers.filter(c => c.risk_category === "High Risk").length;
+        const medium = customers.filter(c => c.risk_category === "Medium Risk").length;
+        const low = customers.filter(c => c.risk_category === "Low Risk").length;
         return { high, medium, low };
     };
 
     const stats = getRiskStats();
+
+    if (loading) {
+        return (
+            <div className="flex items-center justify-center min-h-[400px]">
+                <Loader2 className="h-8 w-8 animate-spin text-brand-teal" />
+                <span className="ml-3 text-gray-600">Loading customers...</span>
+            </div>
+        );
+    }
 
     return (
         <div className="space-y-8">
@@ -137,7 +210,7 @@ export default function CustomersPage() {
                 <CardHeader>
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <CardTitle className="text-brand-navy dark:text-white">
-                            All Customers ({filteredCustomers.length})
+                            All Customers ({sortedCustomers.length})
                         </CardTitle>
 
                         <div className="flex flex-col gap-2 sm:flex-row">
@@ -175,14 +248,22 @@ export default function CustomersPage() {
                                     <TableHead>Customer Name</TableHead>
                                     <TableHead>Amount Due</TableHead>
                                     <TableHead>Days Overdue</TableHead>
-                                    <TableHead>Risk Score</TableHead>
+                                    <TableHead
+                                        className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800"
+                                        onClick={() => handleSort('risk_score')}
+                                    >
+                                        <div className="flex items-center gap-2">
+                                            Risk Score
+                                            <ArrowUpDown className="h-4 w-4" />
+                                        </div>
+                                    </TableHead>
                                     <TableHead>Risk Level</TableHead>
                                     <TableHead className="text-right">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {filteredCustomers.length > 0 ? (
-                                    filteredCustomers.map((customer) => (
+                                {sortedCustomers.length > 0 ? (
+                                    sortedCustomers.map((customer) => (
                                         <TableRow key={customer.id}>
                                             <TableCell className="font-medium py-4">
                                                 {customer.name}
@@ -192,11 +273,42 @@ export default function CustomersPage() {
                                             </TableCell>
                                             <TableCell className="py-4">{customer.days_overdue} days</TableCell>
                                             <TableCell className="py-4">
-                                                <span className="text-sm font-medium">
-                                                    {customer.risk_score.toFixed(1)}%
-                                                </span>
+                                                <HoverCard>
+                                                    <HoverCardTrigger asChild>
+                                                        <div className="cursor-help inline-block">
+                                                            {getRiskBadge(customer.risk_category, customer.risk_score)}
+                                                        </div>
+                                                    </HoverCardTrigger>
+                                                    <HoverCardContent className="w-80">
+                                                        <div className="space-y-3">
+                                                            <h4 className="font-semibold text-brand-navy dark:text-white">
+                                                                {customer.recommended_action}
+                                                            </h4>
+                                                            <div className="text-sm">
+                                                                <p className="font-medium mb-2 text-gray-700 dark:text-gray-300">
+                                                                    Risk Factors:
+                                                                </p>
+                                                                <ul className="list-disc pl-4 space-y-1 text-gray-600 dark:text-gray-400">
+                                                                    {customer.risk_factors.map((factor, i) => (
+                                                                        <li key={i}>{factor}</li>
+                                                                    ))}
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </HoverCardContent>
+                                                </HoverCard>
                                             </TableCell>
-                                            <TableCell className="py-4">{getRiskBadge(customer.risk)}</TableCell>
+                                            <TableCell className="py-4">
+                                                <Badge variant="outline" className={
+                                                    customer.risk_category === "High Risk"
+                                                        ? "bg-red-50 text-red-700 border-red-200"
+                                                        : customer.risk_category === "Low Risk"
+                                                            ? "bg-green-50 text-green-700 border-green-200"
+                                                            : "bg-yellow-50 text-yellow-700 border-yellow-200"
+                                                }>
+                                                    {customer.risk_category}
+                                                </Badge>
+                                            </TableCell>
                                             <TableCell className="text-right py-4">
                                                 <TooltipProvider>
                                                     <div className="flex items-center justify-end gap-2">
