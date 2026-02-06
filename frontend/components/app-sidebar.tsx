@@ -89,7 +89,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
                     <div className="flex flex-col opacity-100 transition-opacity duration-200">
                         <span className="text-2xl font-bold leading-none tracking-tight font-sans">
                             <span className="text-brand-navy">Pay</span>
-                            <span className="text-[#059669]">dence</span>
+                            <span className="text-brand-teal">dence</span>
                         </span>
                     </div>
                 </div>

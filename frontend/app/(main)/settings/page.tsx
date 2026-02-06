@@ -31,7 +31,7 @@ export default function SettingsPage() {
         <div className="space-y-8">
             {/* Header */}
             <div>
-                <h1 className="text-3xl font-bold text-brand-navy dark:text-white">
+                <h1 className="text-3xl font-bold text-[#2B3674]">
                     Settings
                 </h1>
                 <p className="text-gray-500">
@@ -43,7 +43,7 @@ export default function SettingsPage() {
                 {/* Profile Section */}
                 <Card>
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-brand-navy dark:text-white">
+                        <CardTitle className="flex items-center gap-2 text-[#2B3674]">
                             <User className="h-5 w-5 text-brand-teal" />
                             Profile Information
                         </CardTitle>
@@ -88,7 +88,7 @@ export default function SettingsPage() {
                 {/* Notifications Section */}
                 <Card>
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-brand-navy dark:text-white">
+                        <CardTitle className="flex items-center gap-2 text-[#2B3674]">
                             <Bell className="h-5 w-5 text-brand-navy" />
                             Notifications
                         </CardTitle>
@@ -146,7 +146,7 @@ export default function SettingsPage() {
             {/* Risk Thresholds Section */}
             <Card>
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-brand-navy dark:text-white">
+                    <CardTitle className="flex items-center gap-2 text-[#2B3674]">
                         <Sliders className="h-5 w-5 text-yellow-500" />
                         Risk Score Thresholds
                     </CardTitle>

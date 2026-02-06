@@ -14,64 +14,98 @@ import {
     Tooltip, Legend, ResponsiveContainer
 } from "recharts";
 
-// Mock customer data for Rahul Sharma
-const mockCustomer = {
-    id: 1,
-    name: "Rahul Sharma",
-    email: "rahul.sharma@email.com",
-    phone: "+91 98765 43210",
-    location: "Mumbai, Maharashtra",
-    avatar_initials: "RS",
-
-    risk_score: 78,
-    risk_category: "High Risk",
-    sub_segment: "WONT_PAY",
-
-    intent_score: 20,  // Low intent to pay
-    ability_score: 60, // Moderate ability to pay
-
-    spending_data: [
-        { month: "Aug", income: 85000, luxurySpend: 32000, emiPayment: 5000 },
-        { month: "Sep", income: 82000, luxurySpend: 28000, emiPayment: 0 },
-        { month: "Oct", income: 80000, luxurySpend: 35000, emiPayment: 0 }
-    ],
-
-    history: [
-        { date: "2 hours ago", type: "WhatsApp", result: "Read, No Reply", icon: "MessageSquare" },
-        { date: "Yesterday", type: "Call Attempt", result: "Rejected", icon: "PhoneOff" },
-        { date: "3 days ago", type: "SMS", result: "Delivered", icon: "Send" }
-    ],
-
-    ai_analysis: {
-        why: [
-            "Income dropped 15% in last 3 months",
-            "Luxury spending increased 40%",
-            "Rejected last 5 consecutive calls",
-            "Payment fatigue detected"
+// Mock customers data array (matches the FALLBACK_CUSTOMERS from customers/page.tsx)
+const MOCK_CUSTOMERS = [
+    {
+        id: 1,
+        name: "Rahul Sharma",
+        email: "rahul.sharma@email.com",
+        phone: "+91 98765 43210",
+        location: "Mumbai, Maharashtra",
+        avatar_initials: "RS",
+        risk_score: 78,
+        risk_category: "High Risk",
+        sub_segment: "WONT_PAY",
+        intent_score: 20,
+        ability_score: 60,
+        spending_data: [
+            { month: "Aug", income: 85000, luxurySpend: 32000, emiPayment: 5000 },
+            { month: "Sep", income: 82000, luxurySpend: 28000, emiPayment: 0 },
+            { month: "Oct", income: 80000, luxurySpend: 35000, emiPayment: 0 }
         ],
-        script: "AI suggests: Offer a one-time settlement of ₹45,000 (₹5,000 waiver) if paid today. Emphasize legal consequences if ignored.",
-        action: "Call Now",
-        channel: "📞 Voice Call"
+        history: [
+            { date: "2 hours ago", type: "WhatsApp", result: "Read, No Reply", icon: "MessageSquare" },
+            { date: "Yesterday", type: "Call Attempt", result: "Rejected", icon: "PhoneOff" },
+            { date: "3 days ago", type: "SMS", result: "Delivered", icon: "Send" }
+        ],
+        ai_analysis: {
+            why: [
+                "Income dropped 15% in last 3 months",
+                "Luxury spending increased 40%",
+                "Rejected last 5 consecutive calls",
+                "Payment fatigue detected"
+            ],
+            script: "AI suggests: Offer a one-time settlement of ₹45,000 (₹5,000 waiver) if paid today. Emphasize legal consequences if ignored.",
+            action: "Call Now",
+            channel: "📞 Voice Call"
+        }
+    },
+    {
+        id: 2,
+        name: "Priya Patel",
+        email: "priya.patel@email.com",
+        phone: "+91 98765 43211",
+        location: "Ahmedabad, Gujarat",
+        avatar_initials: "PP",
+        risk_score: 45,
+        risk_category: "Medium Risk",
+        sub_segment: "CANT_PAY",
+        intent_score: 55,
+        ability_score: 60,
+        spending_data: [
+            { month: "Aug", income: 120000, luxurySpend: 15000, emiPayment: 12000 },
+            { month: "Sep", income: 115000, luxurySpend: 12000, emiPayment: 0 },
+            { month: "Oct", income: 110000, luxurySpend: 10000, emiPayment: 0 }
+        ],
+        history: [
+            { date: "1 day ago", type: "WhatsApp", result: "Replied - Medical Emergency", icon: "MessageSquare" },
+            { date: "2 days ago", type: "Call Attempt", result: "Answered", icon: "Phone" },
+            { date: "5 days ago", type: "SMS", result: "Delivered", icon: "Send" }
+        ],
+        ai_analysis: {
+            why: [
+                "Recent medical emergency in family",
+                "Promised payment next month",
+                "Good payment history before this",
+                "Income slightly reduced"
+            ],
+            script: "AI suggests: Show empathy for the medical situation. Offer a restructured payment plan with smaller EMIs over 6 months.",
+            action: "WhatsApp",
+            channel: "💬 WhatsApp"
+        }
     }
-};
+];
 
 const getIconComponent = (iconName: string) => {
     const icons = {
         MessageSquare,
         PhoneOff,
-        Send
+        Send,
+        Phone
     };
     return icons[iconName as keyof typeof icons] || MessageSquare;
 };
 
 export default function CustomerDetailPage({ params }: { params: { id: string } }) {
-    const customer = mockCustomer; // In production, fetch based on params.id
+    // Find customer by ID, fallback to Rahul Sharma (ID 1) if not found
+    const customerId = parseInt(params.id);
+    const customer = MOCK_CUSTOMERS.find(c => c.id === customerId) || MOCK_CUSTOMERS[0];
 
     return (
         <div className="space-y-6">
             {/* Page Header */}
             <div>
-                <h1 className="text-3xl font-bold text-brand-navy dark:text-white">
+                <h1 className="text-3xl font-bold text-[#2B3674]">
                     Customer Profile
                 </h1>
                 <p className="text-gray-500">
@@ -96,7 +130,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="text-center">
-                                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{customer.name}</h2>
+                                <h2 className="text-2xl font-bold text-[#2B3674]">{customer.name}</h2>
                                 <p className="text-sm text-gray-500">ID: #{customer.id}</p>
                             </div>
 
@@ -124,7 +158,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                                         />
                                     </svg>
                                     <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                        <span className="text-3xl font-bold text-gray-900 dark:text-white">{customer.risk_score}</span>
+                                        <span className="text-3xl font-bold text-[#2B3674]">{customer.risk_score}</span>
                                         <span className="text-xs text-gray-500">Risk Score</span>
                                     </div>
                                 </div>
@@ -270,7 +304,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                         <CardContent className="space-y-4 pt-6">
                             {/* AI Script */}
                             <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg">
-                                <p className="text-sm font-medium mb-2 text-gray-900 dark:text-white">AI-Generated Script:</p>
+                                <p className="text-sm font-medium mb-2 text-[#2B3674]">AI-Generated Script:</p>
                                 <p className="text-sm text-gray-700 dark:text-gray-300 italic">
                                     "{customer.ai_analysis.script}"
                                 </p>
@@ -302,7 +336,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                                             </div>
                                             <div className="flex-1">
                                                 <div className="flex justify-between items-start">
-                                                    <p className="text-sm font-medium text-gray-900 dark:text-white">{interaction.type}</p>
+                                                    <p className="text-sm font-medium text-[#2B3674]">{interaction.type}</p>
                                                     <span className="text-xs text-gray-500">{interaction.date}</span>
                                                 </div>
                                                 <p className="text-xs text-gray-600 dark:text-gray-400">{interaction.result}</p>
