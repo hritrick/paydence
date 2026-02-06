@@ -100,7 +100,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
             <SidebarContent className="flex-1">
                 <SidebarGroup>
                     <SidebarGroupContent>
-                        <SidebarMenu className="gap-1 px-3">
+                        <SidebarMenu className="gap-1">
                             {navigationItems.map((item) => {
                                 const isActive = pathname === item.href;
                                 const Icon = item.icon;
@@ -147,8 +147,8 @@ export function AppSidebar({ user }: AppSidebarProps) {
                 {user ? (
                     <>
                         {/* User Info */}
-                        <div className="p-4">
-                            <div className="flex items-center gap-3">
+                        <div className="p-2">
+                            <div className="flex items-center gap-2">
                                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light-blue text-brand-indigo font-bold">
                                     <span className="text-sm">{userInitials}</span>
                                 </div>

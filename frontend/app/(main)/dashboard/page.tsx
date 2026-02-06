@@ -150,7 +150,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Top Stats Cards */}
-            <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
 
                 {/* Metric Card 1 */}
                 <Card className="border-none shadow-soft rounded-[20px] p-2">

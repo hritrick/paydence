@@ -1,5 +1,6 @@
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
+import { MobileNav } from "@/components/mobile-nav";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function MainLayout({
@@ -13,23 +14,20 @@ export default async function MainLayout({
 
     return (
         <SidebarProvider defaultOpen={false}>
-            <AppSidebar user={user} />
-            <SidebarInset className="min-h-screen flex flex-col">
-                {/* Mobile-Only Header - Hidden on Desktop */}
-                <header className="flex h-14 items-center gap-4 border-b border-border bg-card px-4 md:hidden">
-                    <SidebarTrigger className="h-7 w-7 text-brand-navy" />
-                    <div className="flex items-center gap-2">
-                        <span className="text-lg font-bold">
-                            <span className="text-brand-navy">Pay</span><span className="text-brand-teal">dence</span>
-                        </span>
-                    </div>
-                </header>
+            <div className="flex min-h-screen w-full flex-col lg:flex-row bg-[#F4F7FE]">
+                {/* Mobile Navigation - Visible only on small screens */}
+                <MobileNav user={user} />
 
-                {/* Main Content */}
-                <main className="flex-1 overflow-y-auto bg-[#F4F7FE] p-4 md:p-8 min-h-screen">
+                {/* Desktop Sidebar - Hidden on mobile, fixed on desktop */}
+                <div className="hidden lg:block lg:w-64 lg:shrink-0 lg:border-r lg:border-gray-200 lg:bg-white lg:h-screen lg:sticky lg:top-0">
+                    <AppSidebar user={user} />
+                </div>
+
+                {/* Main Content Area */}
+                <main className="flex-1 overflow-y-auto p-4 md:p-8">
                     {children}
                 </main>
-            </SidebarInset>
+            </div>
         </SidebarProvider>
     );
 }

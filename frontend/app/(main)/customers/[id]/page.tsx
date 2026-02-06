@@ -1,395 +1,348 @@
 "use client";
 
 import { useState, use } from "react";
-
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
     Phone, Mail, MapPin, AlertCircle, AlertTriangle,
-    MessageSquare, PhoneOff, Send, Lightbulb, PhoneCall, BadgeCheck
+    MessageSquare, PhoneOff, Send, Clock, Calendar,
+    CheckCircle2, TrendingUp, TrendingDown, Activity,
+    FileText, Shield, ArrowUpRight
 } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
+import { NegotiationModal } from "@/components/negotiation-modal";
 import {
-    ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid,
-    Tooltip, Legend, ResponsiveContainer
+    ComposedChart, Bar, XAxis, YAxis, CartesianGrid,
+    Tooltip, Legend, ResponsiveContainer, Line
 } from "recharts";
-import { NegotiationSheet } from "@/components/negotiation-sheet";
 
-// Mock customers data array (matches the FALLBACK_CUSTOMERS from customers/page.tsx)
-const MOCK_CUSTOMERS = [
-    {
-        id: 1,
-        name: "Rahul Sharma",
-        email: "rahul.sharma@email.com",
-        phone: "+91 98765 43210",
-        location: "Mumbai, Maharashtra",
-        avatar_initials: "RS",
-        amount_due: 50000,
-        risk_score: 78,
-        risk_category: "High Risk",
-        sub_segment: "WONT_PAY",
-        intent_score: 20,
-        ability_score: 60,
-        spending_data: [
-            { month: "Aug", income: 85000, luxurySpend: 32000, emiPayment: 5000 },
-            { month: "Sep", income: 82000, luxurySpend: 28000, emiPayment: 0 },
-            { month: "Oct", income: 80000, luxurySpend: 35000, emiPayment: 0 }
+// Mock Data
+const MOCK_CUSTOMER = {
+    id: 1,
+    name: "Rahul Sharma",
+    email: "rahul.sharma@email.com",
+    phone: "+91 98765 43210",
+    location: "Mumbai, Maharashtra",
+    avatar_initials: "RS",
+    role: "Senior Software Engineer",
+    company: "TechFlow Systems",
+    amount_due: 50000,
+    risk_score: 78,
+    risk_category: "High Risk",
+    sub_segment: "WONT_PAY",
+    intent_score: 20,
+    ability_score: 85,
+    last_contact: "2 hours ago",
+    next_action: "Call at 4:00 PM Today",
+    spending_data: [
+        { month: "Aug", income: 85000, luxurySpend: 32000, emiPayment: 5000 },
+        { month: "Sep", income: 82000, luxurySpend: 28000, emiPayment: 0 },
+        { month: "Oct", income: 80000, luxurySpend: 35000, emiPayment: 0 }
+    ],
+    history: [
+        { date: "Today, 10:30 AM", type: "WhatsApp", result: "Read, No Reply", icon: "MessageSquare", agent: "AI Agent" },
+        { date: "Yesterday, 4:15 PM", type: "Call Attempt", result: "Rejected", icon: "PhoneOff", agent: "System" },
+        { date: "Oct 24, 2025", type: "SMS", result: "Delivered", icon: "Send", agent: "System" }
+    ],
+    ai_analysis: {
+        signals: [
+            "Income stable but EMI stopped",
+            "Luxury spending increased 40%",
+            "Rejected last 5 consecutive calls",
+            "Payment fatigue detected"
         ],
-        history: [
-            { date: "2 hours ago", type: "WhatsApp", result: "Read, No Reply", icon: "MessageSquare" },
-            { date: "Yesterday", type: "Call Attempt", result: "Rejected", icon: "PhoneOff" },
-            { date: "3 days ago", type: "SMS", result: "Delivered", icon: "Send" }
-        ],
-        ai_analysis: {
-            why: [
-                "Income dropped 15% in last 3 months",
-                "Luxury spending increased 40%",
-                "Rejected last 5 consecutive calls",
-                "Payment fatigue detected"
-            ],
-            script: "Offer a one-time settlement of ₹45,000 (₹5,000 waiver) if paid today. Emphasize legal consequences if ignored.",
-            action: "Call Now",
-            channel: "📞 Voice Call"
-        }
-    },
-    {
-        id: 2,
-        name: "Priya Patel",
-        email: "priya.patel@email.com",
-        phone: "+91 98765 43211",
-        location: "Ahmedabad, Gujarat",
-        avatar_initials: "PP",
-        amount_due: 35000,
-        risk_score: 45,
-        risk_category: "Medium Risk",
-        sub_segment: "CANT_PAY",
-        intent_score: 55,
-        ability_score: 60,
-        spending_data: [
-            { month: "Aug", income: 120000, luxurySpend: 15000, emiPayment: 12000 },
-            { month: "Sep", income: 115000, luxurySpend: 12000, emiPayment: 0 },
-            { month: "Oct", income: 110000, luxurySpend: 10000, emiPayment: 0 }
-        ],
-        history: [
-            { date: "1 day ago", type: "WhatsApp", result: "Replied - Medical Emergency", icon: "MessageSquare" },
-            { date: "2 days ago", type: "Call Attempt", result: "Answered", icon: "Phone" },
-            { date: "5 days ago", type: "SMS", result: "Delivered", icon: "Send" }
-        ],
-        ai_analysis: {
-            why: [
-                "Recent medical emergency in family",
-                "Promised payment next month",
-                "Good payment history before this",
-                "Income slightly reduced"
-            ],
-            script: "Show empathy for the medical situation. Offer a restructured payment plan with smaller EMIs over 6 months.",
-            action: "WhatsApp",
-            channel: "💬 WhatsApp"
-        }
+        script: "Offer a one-time settlement of ₹45,000 (₹5,000 waiver) if paid today. Emphasize legal consequences if ignored.",
+        action: "Call Now",
+        channel: "Voice Call"
     }
-];
-
-const getIconComponent = (iconName: string) => {
-    const icons = {
-        MessageSquare,
-        PhoneOff,
-        Send,
-        Phone
-    };
-    return icons[iconName as keyof typeof icons] || MessageSquare;
 };
 
-export default function CustomerDetailPage({ params }: { params: Promise<{ id: string }> }) {
-    const [showNegotiation, setShowNegotiation] = useState(false);
+const TAB_OPTIONS = [
+    { id: 'action', label: 'Action Plan' },
+    { id: 'negotiation', label: 'Negotiation' },
+    { id: 'history', label: 'History & Logs' }
+];
 
-    // Unwrap params Promise using React.use()
+export default function CustomerDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
-    const customerId = parseInt(id);
-    const customer = MOCK_CUSTOMERS.find(c => c.id === customerId) || MOCK_CUSTOMERS[0];
+    const [activeTab, setActiveTab] = useState('action');
+    const customer = MOCK_CUSTOMER; // In real app, fetch by ID
 
     return (
-        <div className="space-y-6 bg-[#F4F7FE] p-6 rounded-lg min-h-screen">
-            {/* Page Header */}
-            <div>
-                <h1 className="text-3xl font-bold text-[#2B3674]">
-                    Customer Profile
-                </h1>
-                <p className="text-gray-500">
-                    Comprehensive intelligence and recommended actions
-                </p>
+        <div className="min-h-screen bg-[#F4F7FE] p-6 lg:p-8 font-sans text-[#2B3674]">
+            {/* ---------------- HEADER ---------------- */}
+            <div className="relative mb-8 rounded-[30px] bg-[#2B3674] p-8 text-white shadow-lg overflow-hidden">
+                {/* Background Pattern for Texture */}
+                <div className="absolute right-0 top-0 h-full w-1/3 bg-white/5 skew-x-12 blur-3xl" />
+
+                <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
+                    {/* Avatar */}
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white/10 text-2xl font-bold backdrop-blur-sm border-2 border-white/20">
+                        {customer.avatar_initials}
+                    </div>
+
+                    {/* Basic Info */}
+                    <div className="flex-1">
+                        <h1 className="text-3xl font-bold tracking-tight mb-1">{customer.name}</h1>
+                        <div className="flex flex-wrap gap-4 text-sm text-gray-300 font-medium opacity-90">
+                            <span className="flex items-center gap-1.5">
+                                <span className="bg-[#00BFA5] w-2 h-2 rounded-full" />
+                                ID: #{customer.id}
+                            </span>
+                            <span className="flex items-center gap-1.5">
+                                <MapPin className="h-4 w-4" /> {customer.location}
+                            </span>
+                            <span className="flex items-center gap-1.5">
+                                <Phone className="h-4 w-4" /> {customer.phone}
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Status Badge */}
+                    <div className="flex flex-col items-end gap-2">
+                        <Badge className="bg-[#00BFA5] hover:bg-[#00A693] text-white px-4 py-1.5 text-sm rounded-full border-0">
+                            Active Case
+                        </Badge>
+                        <p className="text-xs text-gray-400">Last updated: Just now</p>
+                    </div>
+                </div>
             </div>
 
-            {/* 3-Column Grid Layout */}
+            {/* ---------------- MAIN GRID LAYOUT ---------------- */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-                {/* COLUMN 1: Identity & Verdict */}
-                <div className="lg:col-span-3 space-y-6">
-                    {/* Profile Card */}
-                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
-                        <CardHeader>
-                            {/* Large Avatar with Initials */}
-                            <div className="flex justify-center">
-                                <div className="h-24 w-24 rounded-full bg-brand-navy text-white flex items-center justify-center">
-                                    <span className="text-3xl font-bold">{customer.avatar_initials}</span>
-                                </div>
+                {/* === LEFT COLUMN: WORKBENCH (Span 8) === */}
+                <div className="lg:col-span-8 flex flex-col gap-8">
+
+                    {/* 1. MAIN WORKBENCH CARD (Tabs) */}
+                    <Card className="rounded-[30px] border-none shadow-soft bg-white overflow-hidden min-h-[500px]">
+                        <CardHeader className="border-b border-gray-100">
+                            <div className="flex items-center gap-8">
+                                {TAB_OPTIONS.map((tab) => (
+                                    <button
+                                        key={tab.id}
+                                        onClick={() => setActiveTab(tab.id)}
+                                        className={`pb-2 text-lg font-bold transition-all relative ${activeTab === tab.id
+                                            ? "text-[#2B3674]"
+                                            : "text-gray-400 hover:text-gray-500"
+                                            }`}
+                                    >
+                                        {tab.label}
+                                        {activeTab === tab.id && (
+                                            <span className="absolute bottom-[-0.1rem] left-0 w-full h-1 bg-[#00BFA5] rounded-t-full" />
+                                        )}
+                                    </button>
+                                ))}
                             </div>
                         </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="text-center">
-                                <h2 className="text-2xl font-bold text-[#2B3674]">{customer.name}</h2>
-                                <p className="text-sm text-gray-500">ID: #{customer.id}</p>
-                            </div>
 
-                            {/* Risk Score Circular Display */}
-                            <div className="flex justify-center my-6">
-                                <div className="relative">
-                                    <svg className="w-32 h-32 transform -rotate-90">
-                                        <circle
-                                            cx="64"
-                                            cy="64"
-                                            r="56"
-                                            stroke="#e5e7eb"
-                                            strokeWidth="12"
-                                            fill="none"
-                                        />
-                                        <circle
-                                            cx="64"
-                                            cy="64"
-                                            r="56"
-                                            stroke={customer.risk_score >= 70 ? "#ef4444" : customer.risk_score >= 40 ? "#f59e0b" : "#10b981"}
-                                            strokeWidth="12"
-                                            fill="none"
-                                            strokeDasharray={`${(customer.risk_score / 100) * 352} 352`}
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                    <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                        <span className="text-3xl font-bold text-[#2B3674]">{customer.risk_score}</span>
-                                        <span className="text-xs text-gray-500">Risk Score</span>
+                        <CardContent className="px-8">
+                            {/* ACTION PLAN TAB */}
+                            {activeTab === 'action' && (
+                                <div className="space-y-8 animate-in fade-in duration-300">
+                                    <div className="flex items-center justify-between">
+                                        <div>
+                                            <h3 className="text-xl font-bold text-[#2B3674] mb-2">Recommended Strategy</h3>
+                                            <p className="text-[#A3AED0] font-medium">AI-driven next best action based on recent behavior.</p>
+                                        </div>
+                                        <div className="flex gap-3">
+                                            <Button className="bg-[#4318FF] hover:bg-[#3311CC] text-white shadow-md rounded-[14px] px-6 py-5">
+                                                <Phone className=" h-4 w-4" /> Call Now
+                                            </Button>
+                                        </div>
+                                    </div>
+
+                                    {/* AI Script Box */}
+                                    <div className="bg-[#F4F7FE] rounded-[20px] p-6 border border-[#E0E5F2]">
+                                        <div className="flex items-center gap-2 mb-3">
+                                            <div className="h-8 w-8 rounded-full bg-white flex items-center justify-center shadow-sm">
+                                                <div className="h-4 w-4 rounded-full bg-gradient-to-tr from-[#00BFA5] to-[#4318FF]" />
+                                            </div>
+                                            <span className="font-bold text-[#2B3674]">AI Suggests</span>
+                                        </div>
+                                        <p className="text-lg text-gray-600 leading-relaxed font-medium">
+                                            "{customer.ai_analysis.script}"
+                                        </p>
+                                    </div>
+
+                                    {/* Spending Trends Chart */}
+                                    <div className="mt-6">
+                                        <h4 className="text-lg font-bold text-[#2B3674] mb-4">Financial Behavior Analysis</h4>
+                                        <div className="h-[250px] w-full">
+                                            <ResponsiveContainer width="100%" height="100%">
+                                                <ComposedChart data={customer.spending_data}>
+                                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E0E5F2" />
+                                                    <XAxis
+                                                        dataKey="month"
+                                                        axisLine={false}
+                                                        tickLine={false}
+                                                        tick={{ fill: '#A3AED0', fontSize: 12 }}
+                                                        dy={10}
+                                                    />
+                                                    <YAxis
+                                                        axisLine={false}
+                                                        tickLine={false}
+                                                        tick={{ fill: '#A3AED0', fontSize: 12 }}
+                                                    />
+                                                    <Tooltip
+                                                        contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}
+                                                    />
+                                                    <Legend />
+                                                    <Bar dataKey="income" name="Income" fill="#E6E8EC" radius={[4, 4, 0, 0]} barSize={20} />
+                                                    <Bar dataKey="luxurySpend" name="Discretionary Spend" fill="#4318FF" radius={[4, 4, 0, 0]} barSize={20} />
+                                                    <Line type="monotone" dataKey="emiPayment" name="EMI" stroke="#00BFA5" strokeWidth={3} dot={{ r: 4, fill: '#00BFA5' }} />
+                                                </ComposedChart>
+                                            </ResponsiveContainer>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            )}
 
-                            {/* Status Badge */}
-                            <div className="flex justify-center">
-                                <Badge className="bg-red-100 text-red-700 border-red-300 px-4 py-1">
-                                    {customer.risk_category} (Willful Defaulter)
-                                </Badge>
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    {/* Contact Info Card */}
-                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
-                        <CardHeader>
-                            <CardTitle className="text-base">Contact Information</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-3">
-                                <div className="flex items-center gap-3">
-                                    <Phone className="h-4 w-4 text-gray-500 shrink-0" />
-                                    <span className="text-sm">{customer.phone}</span>
+                            {/* NEGOTIATION TAB */}
+                            {activeTab === 'negotiation' && (
+                                <div className="space-y-6 animate-in fade-in duration-300">
+                                    <div className="flex flex-col items-center justify-center py-12 text-center">
+                                        <div className="h-16 w-16 bg-[#EFF4FB] rounded-full flex items-center justify-center mb-4 text-[#00BFA5]">
+                                            <Shield className="h-8 w-8" />
+                                        </div>
+                                        <h3 className="text-xl font-bold text-[#2B3674]">Negotiation Hub</h3>
+                                        <p className="text-[#A3AED0] max-w-md mt-2">
+                                            Launch the structured payment plan generator to see tailored options for {customer.name}.
+                                        </p>
+                                        <div className="mt-6">
+                                            <NegotiationModal
+                                                customerName={customer.name}
+                                                amountDue={customer.amount_due}
+                                                riskScore={customer.risk_score}
+                                                income={85000 * 12}
+                                            />
+                                        </div>
+                                    </div>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <Mail className="h-4 w-4 text-gray-500 shrink-0" />
-                                    <span className="text-sm truncate">{customer.email}</span>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <MapPin className="h-4 w-4 text-gray-500 shrink-0" />
-                                    <span className="text-sm">{customer.location}</span>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
+                            )}
 
-                {/* COLUMN 2: Intelligence Core */}
-                <div className="lg:col-span-5 space-y-6">
-                    {/* Intent vs Ability Analysis */}
-                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
-                        <CardHeader>
-                            <CardTitle>Intent vs Ability Analysis</CardTitle>
-                            <CardDescription>Behavioral and financial capacity assessment</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            {/* Ability Progress */}
-                            <div>
-                                <div className="flex justify-between mb-2">
-                                    <span className="text-sm font-medium text-gray-700 ">Ability to Pay</span>
-                                    <span className="text-sm font-semibold text-blue-600">{customer.ability_score}%</span>
+                            {/* HISTORY TAB */}
+                            {activeTab === 'history' && (
+                                <div className="space-y-6 animate-in fade-in duration-300">
+                                    <h3 className="text-xl font-bold text-[#2B3674]">Activity Log</h3>
+                                    <div className="space-y-4">
+                                        {customer.history.map((item, i) => (
+                                            <div key={i} className="flex items-start gap-4 p-4 rounded-[20px] bg-gray-50 hover:bg-[#F4F7FE] transition-colors">
+                                                <div className="h-10 w-10 shrink-0 rounded-full bg-white shadow-sm flex items-center justify-center text-[#4318FF]">
+                                                    <Clock className="h-5 w-5" />
+                                                </div>
+                                                <div className="flex-1">
+                                                    <div className="flex justify-between items-start">
+                                                        <h4 className="font-bold text-[#2B3674]">{item.type}</h4>
+                                                        <span className="text-xs font-bold text-[#A3AED0]">{item.date}</span>
+                                                    </div>
+                                                    <p className="text-sm text-gray-500 mt-1">Result: {item.result}</p>
+                                                    <p className="text-xs text-[#00BFA5] mt-2 font-medium">Logged by {item.agent}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
-                                <Progress value={customer.ability_score} className="h-3 bg-gray-200 [&>div]:bg-green-500" />
-                                <p className="text-xs text-gray-500 mt-1">Bank balance covers {customer.ability_score}% of EMI</p>
-                            </div>
-
-                            {/* Intent Progress */}
-                            <div>
-                                <div className="flex justify-between mb-2">
-                                    <span className="text-sm font-medium text-gray-700 ">Intent to Pay</span>
-                                    <span className="text-sm font-semibold text-red-600">{customer.intent_score}%</span>
-                                </div>
-                                <Progress value={customer.intent_score} className="h-3 bg-gray-200 [&>div]:bg-red-500" />
-                                <p className="text-xs text-gray-500 mt-1">Rejected last 5 calls</p>
-                            </div>
-
-                            {/* Strategy Alert */}
-                            <Alert className="bg-red-50 border border-red-100">
-                                <AlertTriangle className="h-4 w-4 text-red-600" />
-                                <AlertDescription className="text-sm text-red-800">
-                                    <strong>Strategy:</strong> Has money but refusing to pay. Apply hard pressure tactics.
-                                </AlertDescription>
-                            </Alert>
-
-                            {/* Negotiation Assist Button */}
-                            {customer.sub_segment === "CANT_PAY" && (
-                                <Button
-                                    className="w-full bg-[#00BFA5] hover:bg-[#00BFA5]/90 animate-pulse"
-                                    size="lg"
-                                    onClick={() => setShowNegotiation(true)}
-                                >
-                                    ✨ Negotiation Assist
-                                </Button>
                             )}
                         </CardContent>
                     </Card>
 
-                    {/* Financial DNA Chart */}
-                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
-                        <CardHeader>
-                            <CardTitle>Financial DNA</CardTitle>
-                            <CardDescription>Income vs Luxury Spending Pattern</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <ResponsiveContainer width="100%" height={300}>
-                                <ComposedChart
-                                    data={customer.spending_data}
-                                    margin={{ top: 20, right: 30, left: 30, bottom: 5 }}
-                                >
-                                    <CartesianGrid strokeDasharray="3 3" stroke="#E0E0E0" opacity={0.7} />
-                                    <XAxis dataKey="month" />
-                                    <YAxis width={70} />
-                                    <Tooltip
-                                        formatter={(value: any) => typeof value === 'number' ? `₹${value.toLocaleString()}` : value}
-                                    />
-                                    <Legend />
-                                    <Bar dataKey="luxurySpend" fill="#ef4444" name="Luxury Spend" />
-                                    <Line
-                                        type="monotone"
-                                        dataKey="income"
-                                        stroke="#10b981"
-                                        strokeWidth={2}
-                                        name="Income"
-                                    />
-                                </ComposedChart>
-                            </ResponsiveContainer>
-
-                            <div className="mt-4 p-4 bg-red-50 rounded-xl border border-red-100">
-                                <p className="text-sm text-red-700 flex items-center gap-2">
-                                    <Lightbulb className="h-4 w-4 text-yellow-500" />
-                                    <span><strong>Insight:</strong> Customer is spending on luxury items instead of paying EMI</span>
-                                </p>
-                            </div>
-                        </CardContent>
+                    {/* 2. CRITICAL CONTEXT CARD (Signals) */}
+                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-8">
+                        <div className="flex items-center gap-3 mb-0">
+                            <AlertCircle className="h-6 w-6 text-[#FF3B30]" />
+                            <h3 className="text-xl font-bold text-[#2B3674]">Critical Signals</h3>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {customer.ai_analysis.signals.map((signal, i) => (
+                                <div key={i} className="flex items-start gap-3 p-4 rounded-[14px] bg-[#FFF5F5] border border-red-100">
+                                    <AlertTriangle className="h-5 w-5 text-[#FF3B30] shrink-0 mt-0.5" />
+                                    <span className="text-[#2B3674] font-medium text-sm">{signal}</span>
+                                </div>
+                            ))}
+                        </div>
                     </Card>
                 </div>
 
-                {/* COLUMN 3: Action Center */}
-                <div className="lg:col-span-4 space-y-6">
-                    {/* Critical Context */}
-                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
-                        <CardHeader>
-                            <CardTitle className="flex items-center gap-2 text-base">
-                                <AlertCircle className="h-5 w-5 text-red-500" />
-                                Critical Context
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <ul className="space-y-2">
-                                {customer.ai_analysis.why.map((reason, i) => (
-                                    <li key={i} className="flex items-start gap-2 text-sm">
-                                        <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
-                                        <span className="text-gray-700 ">{reason}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </CardContent>
+                {/* === RIGHT COLUMN: VITALS (Span 4) === */}
+                <div className="lg:col-span-4 flex flex-col gap-6">
+
+                    {/* 1. RISK SCORE CARD (Small/Square) */}
+                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-6 flex flex-col items-center justify-center text-center">
+                        <p className="text-[#A3AED0] font-bold text-sm uppercase tracking-wider mb-4">Risk Profile</p>
+
+                        <div className="relative h-32 w-32 mb-4">
+                            {/* Simple circular indicator using SVG */}
+                            <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36">
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#F4F7FE" strokeWidth="3" />
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#FF3B30" strokeWidth="3" strokeDasharray={`${customer.risk_score}, 100`} />
+                            </svg>
+                            <div className="absolute inset-0 flex flex-col items-center justify-center">
+                                <span className="text-3xl font-bold text-[#2B3674]">{customer.risk_score}</span>
+                                <span className="text-xs text-[#A3AED0] font-bold">HIGH</span>
+                            </div>
+                        </div>
+
+                        <h3 className="text-lg font-bold text-[#2B3674]">{customer.sub_segment.replace('_', ' ')}</h3>
+                        <p className="text-gray-500 text-sm mt-1">Probability of Default</p>
                     </Card>
 
-                    {/* Recommended Action - Command Module */}
-                    <Card className="bg-white rounded-[20px] border border-blue-100 shadow-sm">
-                        <CardHeader className="pb-3">
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2">
-                                    <Phone className="h-5 w-5 text-teal-600" />
-                                    <CardTitle className="text-navy-800 font-semibold text-base">
-                                        Recommended Channel: Voice Call
-                                    </CardTitle>
+                    {/* 2. INTENT VS ABILITY (Gauge) */}
+                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-6">
+                        <h4 className="text-lg font-bold text-[#2B3674] mb-0">Strategic Matrix</h4>
+
+                        <div className="space-y-6">
+                            <div>
+                                <div className="flex justify-between mb-2">
+                                    <span className="text-sm font-bold text-[#A3AED0]">Ability to Pay</span>
+                                    <span className="text-sm font-bold text-[#00BFA5]">{customer.ability_score}%</span>
                                 </div>
-                            </div>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            {/* AI Script - Soft Gray-Blue */}
-                            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-                                <div className="flex items-center justify-between mb-2">
-                                    <p className="text-sm font-medium text-slate-700">AI Suggests:</p>
-                                    <Button variant="ghost" size="sm" className="text-slate-600 hover:text-teal-600 hover:bg-slate-100 h-auto py-1">
-                                        Copy
-                                    </Button>
-                                </div>
-                                <p className="text-sm text-slate-700 leading-relaxed">
-                                    "{customer.ai_analysis.script}"
-                                </p>
+                                <Progress value={customer.ability_score} className="h-3 bg-[#F4F7FE]" indicatorClassName="bg-[#00BFA5]" />
                             </div>
 
-                            {/* Action Button - Full Width, Medium Height */}
-                            <Button className="w-full h-10 bg-red-600 hover:bg-red-700 rounded-lg">
-                                <PhoneCall className="mr-2 h-4 w-4" />
-                                {customer.ai_analysis.action}
+                            <div>
+                                <div className="flex justify-between mb-2">
+                                    <span className="text-sm font-bold text-[#A3AED0]">Intent to Pay</span>
+                                    <span className="text-sm font-bold text-[#FF3B30]">{customer.intent_score}%</span>
+                                </div>
+                                <Progress value={customer.intent_score} className="h-3 bg-[#F4F7FE]" indicatorClassName="bg-[#FF3B30]" />
+                            </div>
+                        </div>
+
+                        <div className="mt-0 p-4 rounded-[14px] bg-[#F4F7FE] text-center">
+                            <span className="text-xs font-bold text-[#A3AED0] uppercase">Strategic Verdict</span>
+                            <p className="text-lg font-bold text-[#2B3674] mt-1">Aggressive Settlement</p>
+                        </div>
+                    </Card>
+
+                    {/* 3. QUICK CONTACT */}
+                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-6">
+                        <div className="flex items-center justify-between mb-0">
+                            <h4 className="text-lg font-bold text-[#2B3674]">Next Action</h4>
+                            <Badge className="bg-[#FFF5F5] text-[#FF3B30] hover:bg-[#FFF5F5] border-none">Urgent</Badge>
+                        </div>
+
+                        <div className="p-4 rounded-[20px] bg-gradient-to-br from-[#4318FF] to-[#6d4aff] text-white shadow-lg mb-0">
+                            <p className="opacity-80 text-xs font-medium mb-1">Recommended</p>
+                            <p className="font-bold text-lg">{customer.next_action}</p>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-3">
+                            <Button className="h-12 w-full rounded-[14px] bg-[#F4F7FE] hover:bg-white border-none shadow-sm text-[#2B3674]">
+                                <Phone className="h-5 w-5" />
                             </Button>
-                        </CardContent>
+                            <Button className="h-12 w-full rounded-[14px] bg-[#F4F7FE] hover:bg-white border-none shadow-sm text-[#2B3674]">
+                                <MessageSquare className="h-5 w-5" />
+                            </Button>
+                            <Button className="h-12 w-full rounded-[14px] bg-[#F4F7FE] hover:bg-white border-none shadow-sm text-[#2B3674]">
+                                <Mail className="h-5 w-5" />
+                            </Button>
+                        </div>
                     </Card>
 
-                    {/* Interaction History */}
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="text-base">Recent Interactions</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-4">
-                                {customer.history.map((interaction, i) => {
-                                    const IconComponent = getIconComponent(interaction.icon);
-                                    return (
-                                        <div key={i} className="flex gap-3">
-                                            <div className="flex-shrink-0">
-                                                <div className="h-8 w-8 rounded-full bg-gray-100  flex items-center justify-center">
-                                                    <IconComponent className="h-4 w-4 text-gray-600 " />
-                                                </div>
-                                            </div>
-                                            <div className="flex-1">
-                                                <div className="flex justify-between items-start">
-                                                    <p className="text-sm font-medium text-[#2B3674]">{interaction.type}</p>
-                                                    <span className="text-xs text-gray-500">{interaction.date}</span>
-                                                </div>
-                                                <p className="text-xs text-gray-600 ">{interaction.result}</p>
-                                            </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </CardContent>
-                    </Card>
                 </div>
-
             </div>
-
-            {/* Negotiation Sheet Modal */}
-            <NegotiationSheet
-                open={showNegotiation}
-                onClose={() => setShowNegotiation(false)}
-                customer={customer}
-            />
         </div>
     );
 }

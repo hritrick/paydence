@@ -14,6 +14,7 @@ from typing import List, Optional
 from risk_engine import calculate_risk, RiskAssessment
 from roi_engine import ROIEngine
 from analytics import AnalyticsEngine
+from plan_engine import generate_recovery_plans
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -394,70 +395,42 @@ async def generate_payment_plans(request: PlanGenerationRequest):
         PlanGenerationResponse: 3 payment plans with calculated terms and scripts
     """
     try:
-        amount_due = request.amount_due
+        # Use plan_engine module to generate plans
+        raw_plans = generate_recovery_plans(request.amount_due, request.risk_score)
         
-        # PLAN A - SETTLEMENT (Aggressive/High Urgency)
-        settlement_amount = int(amount_due * 0.60)  # Pay 60%, waive 40%
-        waived_amount = amount_due - settlement_amount
-        
-        plan_a = PaymentPlan(
-            title="One-Time Settlement",
-            terms=f"Pay {format_inr(settlement_amount)} today, waive {format_inr(waived_amount)} (40% discount)",
-            script=(
-                f"I understand things are tight right now. Here's what I can do to help: "
-                f"If you can clear {format_inr(settlement_amount)} today, I can get approval to waive "
-                f"the remaining {format_inr(waived_amount)} completely. That's a 40% discount. "
-                f"This is a one-time offer to help you close this account clean. Does that work for you?"
-            ),
-            plan_type="settlement"
-        )
-        
-        # PLAN B - INSTALLMENTS (Balanced/Easy EMI)
-        num_installments = 6
-        monthly_emi = int(amount_due / num_installments)
-        
-        plan_b = PaymentPlan(
-            title="Easy EMI Plan",
-            terms=f"{format_inr(monthly_emi)}/month × {num_installments} months (Total: {format_inr(amount_due)})",
-            script=(
-                f"I know paying {format_inr(amount_due)} all at once is difficult. "
-                f"What if we break this into smaller, manageable payments? "
-                f"You'd pay just {format_inr(monthly_emi)} per month for {num_installments} months. "
-                f"No extra charges, no interest—just the original amount split up. "
-                f"Would that make it easier for you?"
-            ),
-            plan_type="installment"
-        )
-        
-        # PLAN C - DEFERRAL (Lenient/Good Faith)
-        good_faith_amount = max(2000, int(amount_due * 0.05))  # 5% or ₹2,000 minimum
-        deferred_amount = amount_due - good_faith_amount
-        
-        plan_c = PaymentPlan(
-            title="Good Faith Payment",
-            terms=f"Pay {format_inr(good_faith_amount)} today, defer {format_inr(deferred_amount)} to next month",
-            script=(
-                f"I want to help you avoid any legal escalation. Here's what we can do: "
-                f"If you can make a good faith payment of {format_inr(good_faith_amount)} today, "
-                f"I'll defer the remaining {format_inr(deferred_amount)} to next month. "
-                f"This shows your commitment, and it gives you breathing room. "
-                f"Can you manage {format_inr(good_faith_amount)} right now?"
-            ),
-            plan_type="deferral"
-        )
+        # Convert to PaymentPlan models with terms field
+        formatted_plans = []
+        for plan in raw_plans:
+            # Generate terms description based on plan data
+            if plan["waiver_amount"]:
+                terms = f"Pay {format_inr(plan['upfront_payment'])} today, waive {format_inr(plan['waiver_amount'])} (40% discount)"
+                plan_type = "settlement"
+            elif plan["monthly_payment"]:
+                terms = f"{format_inr(plan['monthly_payment'])}/month × 6 months (Total: {format_inr(request.amount_due)})"
+                plan_type = "installment"
+            else:
+                deferred = request.amount_due - plan['upfront_payment']
+                terms = f"Pay {format_inr(plan['upfront_payment'])} today, defer {format_inr(deferred)} to next month"
+                plan_type = "deferral"
+            
+            formatted_plans.append(PaymentPlan(
+                title=plan["title"],
+                terms=terms,
+                script=plan["script"],
+                plan_type=plan_type
+            ))
         
         # Customer context for reference
-        # Safety check: ensure income is never zero for division
         safe_income = max(request.income, 1)
         customer_context = {
-            "amount_due": amount_due,
+            "amount_due": request.amount_due,
             "risk_score": request.risk_score,
             "income": request.income,
-            "debt_to_income_ratio": round((amount_due / safe_income) * 100, 2)
+            "debt_to_income_ratio": round((request.amount_due / safe_income) * 100, 2)
         }
         
         return PlanGenerationResponse(
-            plans=[plan_a, plan_b, plan_c],
+            plans=formatted_plans,
             customer_context=customer_context
         )
         

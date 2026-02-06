@@ -164,4 +164,8 @@
   .text-secondary-gray {
     color: var(--color-brand-gray);
   }
+
+  .shadow-soft {
+    box-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+  }
 }

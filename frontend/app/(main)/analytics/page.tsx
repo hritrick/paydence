@@ -220,7 +220,7 @@ const AnalyticsPage = () => {
                                         if (active && payload && payload.length) {
                                             const d = payload[0].payload;
                                             return (
-                                                <div className="bg-white p-3 border rounded shadow-lg ">
+                                                <div className="bg-[#2B3674] p-3 border rounded shadow-lg ">
                                                     <p className="font-bold text-white">{d.name}</p>
                                                     <p className="text-sm text-white">Risk: {d.risk_category}</p>
                                                     <p className="text-xs text-white">Ability: {d.ability_score} | Intent: {d.intent_score}</p>
@@ -247,7 +247,7 @@ const AnalyticsPage = () => {
                         </ResponsiveContainer>
 
                         {/* Overlay Labels for Quadrants - Absolute positioning would be ideal, using simple CSS grid here for demo */}
-                        <div className="grid grid-cols-2 text-xs font-bold text-gray-400 text-center mt-[-400px] h-[360px] pointer-events-none relative z-0 opacity-50">
+                        <div className="grid grid-cols-2 text-xs font-bold text-gray-400 text-center mt-[-435px] h-[450px] pointer-events-none relative z-0 opacity-50">
                             <div className="flex items-start justify-start p-4">DISTRESSED<br />(Cant Pay)</div>
                             <div className="flex items-start justify-end p-4">PRIME<br />RECOVERY</div>
                             <div className="flex items-end justify-start p-4">LOST CAUSE</div>
