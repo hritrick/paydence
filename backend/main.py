@@ -202,6 +202,11 @@ class RestructuringOption(BaseModel):
     capacity_analysis: Optional[CapacityAnalysis] = None
     plans: Optional[List[PaymentPlan]] = None
 
+class CashFlowWaterfallData(BaseModel):
+    x: List[str]
+    y: List[float]
+    measure: List[str] # "relative", "total" etc for plotly waterfall
+
 # --- Endpoints ---
 
 @app.get("/", tags=["Health Check"])
@@ -348,6 +353,38 @@ async def get_payment_plans(customer_id: int):
             capacity_band=band
         ),
         plans=plans
+    )
+
+@app.get("/api/customers/{customer_id}/cash-flow-waterfall", response_model=CashFlowWaterfallData)
+async def get_cash_flow_waterfall(customer_id: int):
+    """
+    Returns data for the Cash Flow Waterfall chart.
+    """
+    if DF_CUSTOMERS is None or DF_CUSTOMERS.empty:
+        raise HTTPException(status_code=503, detail="Dataset not ready")
+    
+    customer = DF_CUSTOMERS[DF_CUSTOMERS['id'] == customer_id]
+    if customer.empty:
+        raise HTTPException(status_code=404, detail="Customer not found")
+    
+    row = customer.iloc[0]
+    monthly_income = row['estimated_annual_income'] / 12
+    
+    # Heuristic based on "Intent Issue" vs "Ability Issue"
+    # If they have high income but don't pay (Intent Issue), they likely spend more on Luxury/Dining
+    is_intent_issue = row['intent_type'] == "Intent"
+    
+    rent = -(monthly_income * 0.3)
+    luxury = -(monthly_income * (0.2 if is_intent_issue else 0.05))
+    dining = -(monthly_income * (0.15 if is_intent_issue else 0.05))
+    loans = -(monthly_income * 0.1)
+    # Remaining for EMI is the net
+    remaining = monthly_income + rent + luxury + dining + loans
+    
+    return CashFlowWaterfallData(
+        x=["Monthly Income", "Rent/Essentials", "Luxury/Travel", "Dining/Ent.", "Other Loans", "Remaining for EMI"],
+        y=[monthly_income, rent, luxury, dining, loans, 0], # 0 for the final total bar in "total" mode
+        measure=["relative", "relative", "relative", "relative", "relative", "total"]
     )
 
 if __name__ == "__main__":
