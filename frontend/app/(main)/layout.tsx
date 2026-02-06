@@ -19,8 +19,8 @@ export default async function MainLayout({
                 <header className="flex h-14 items-center gap-4 border-b border-border bg-card px-4 md:hidden">
                     <SidebarTrigger className="h-7 w-7 text-brand-navy" />
                     <div className="flex items-center gap-2">
-                        <span className="text-lg font-bold text-brand-navy">
-                            Pay<span className="text-brand-indigo">dence</span>
+                        <span className="text-lg font-bold">
+                            <span className="text-brand-navy">Pay</span><span className="text-brand-teal">dence</span>
                         </span>
                     </div>
                 </header>

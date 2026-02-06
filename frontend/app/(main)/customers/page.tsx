@@ -449,6 +449,7 @@ export default function CustomersPage() {
                     </div>
                 </CardHeader>
                 <CardContent>
+                    {/* Table Wrapper with Horizontal Scroll for Mobile */}
                     <div className="overflow-x-auto">
                         <Table>
                             <TableHeader>

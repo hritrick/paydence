@@ -71,20 +71,20 @@
   --popover: #FFFFFF;
   --popover-foreground: 222.2 84% 4.9%;
 
-  /* Primary Accent - Emerald Green */
-  --primary: #059669;
+  /* Primary Accent - Teal (matches logo) */
+  --primary: #00BFA5;
   --primary-foreground: #FFFFFF;
 
   /* Secondary - Light Blue Buttons */
   --secondary: #F4F7FE;
-  --secondary-foreground: #059669;
+  --secondary-foreground: #00BFA5;
 
   /* Muted - Gray Text/Backgrounds */
   --muted: #F4F7FE;
   --muted-foreground: #A3AED0;
 
   --accent: #F4F7FE;
-  --accent-foreground: #059669;
+  --accent-foreground: #00BFA5;
 
   --destructive: #FF3B30;
   --destructive-foreground: #FFFFFF;
@@ -92,10 +92,10 @@
   --border: #E0E5F2;
   /* Very subtle border */
   --input: #E0E5F2;
-  --ring: #059669;
+  --ring: #00BFA5;
 
-  /* Chart Colors (retained but potentially unused in strict text UI) */
-  --chart-1: #059669;
+  /* Chart Colors */
+  --chart-1: #00BFA5;
   --chart-2: #6AD2FF;
   --chart-3: #EFF4FB;
   --chart-4: #858D9D;
@@ -104,13 +104,13 @@
   /* Sidebar Specifics */
   --sidebar: #FFFFFF;
   --sidebar-foreground: #A3AED0;
-  --sidebar-primary: #059669;
+  --sidebar-primary: #00BFA5;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #F4F7FE;
   --sidebar-accent-foreground: #2B3674;
   --sidebar-border: transparent;
   /* No borders in this design */
-  --sidebar-ring: #059669;
+  --sidebar-ring: #00BFA5;
 }
 
 /* Force Light Mode variables in .dark class as well */
@@ -121,27 +121,27 @@
   --card-foreground: 222.2 84% 4.9%;
   --popover: #FFFFFF;
   --popover-foreground: 222.2 84% 4.9%;
-  --primary: #059669;
+  --primary: #00BFA5;
   --primary-foreground: #FFFFFF;
   --secondary: #F4F7FE;
-  --secondary-foreground: #059669;
+  --secondary-foreground: #00BFA5;
   --muted: #F4F7FE;
   --muted-foreground: #A3AED0;
   --accent: #F4F7FE;
-  --accent-foreground: #059669;
+  --accent-foreground: #00BFA5;
   --destructive: #FF3B30;
   --destructive-foreground: #FFFFFF;
   --border: #E0E5F2;
   --input: #E0E5F2;
-  --ring: #059669;
+  --ring: #00BFA5;
   --sidebar: #FFFFFF;
   --sidebar-foreground: #A3AED0;
-  --sidebar-primary: #059669;
+  --sidebar-primary: #00BFA5;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #F4F7FE;
   --sidebar-accent-foreground: #2B3674;
   --sidebar-border: transparent;
-  --sidebar-ring: #059669;
+  --sidebar-ring: #00BFA5;
 }
 
 @layer base {

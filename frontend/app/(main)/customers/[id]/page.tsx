@@ -114,10 +114,10 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
             </div>
 
             {/* 3-Column Grid Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
                 {/* COLUMN 1: Identity & Verdict */}
-                <div className="md:col-span-3 space-y-6">
+                <div className="lg:col-span-3 space-y-6">
                     {/* Profile Card */}
                     <Card>
                         <CardHeader>
@@ -198,7 +198,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                 </div>
 
                 {/* COLUMN 2: Intelligence Core */}
-                <div className="md:col-span-5 space-y-6">
+                <div className="lg:col-span-5 space-y-6">
                     {/* Intent vs Ability Analysis */}
                     <Card>
                         <CardHeader>
@@ -273,7 +273,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                 </div>
 
                 {/* COLUMN 3: Action Center */}
-                <div className="md:col-span-4 space-y-6">
+                <div className="lg:col-span-4 space-y-6">
                     {/* Critical Context */}
                     <Card>
                         <CardHeader>

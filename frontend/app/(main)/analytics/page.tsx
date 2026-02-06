@@ -146,7 +146,7 @@ const AnalyticsPage = () => {
                     </p>
                 </div>
                 <Button className="bg-primary text-white hover:bg-primary/90 shadow-lg">
-                    <Download className="mr-2 h-4 w-4" /> Download Report
+                    <Download className="h-4 w-4" /> Download Report
                 </Button>
             </div>
 
@@ -221,9 +221,9 @@ const AnalyticsPage = () => {
                                             const d = payload[0].payload;
                                             return (
                                                 <div className="bg-white p-3 border rounded shadow-lg dark:bg-gray-800">
-                                                    <p className="font-bold">{d.name}</p>
-                                                    <p className="text-sm">Risk: {d.risk_category}</p>
-                                                    <p className="text-xs text-gray-500">Ability: {d.ability_score} | Intent: {d.intent_score}</p>
+                                                    <p className="font-bold text-white">{d.name}</p>
+                                                    <p className="text-sm text-white">Risk: {d.risk_category}</p>
+                                                    <p className="text-xs text-white">Ability: {d.ability_score} | Intent: {d.intent_score}</p>
                                                 </div>
                                             );
                                         }

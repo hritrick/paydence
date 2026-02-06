@@ -172,7 +172,7 @@ export default function DashboardPage() {
                 <Card className="border-none shadow-soft rounded-[20px] p-2">
                     <CardContent className="flex items-center p-4">
                         <div className="h-14 w-14 rounded-full bg-brand-light-blue flex items-center justify-center mr-4">
-                            <AlertTriangle className="h-7 w-7 text-primary" />
+                            <AlertTriangle className="h-7 w-7 text-red-500" />
                         </div>
                         <div>
                             <p className="text-sm font-medium text-muted-foreground mb-1">Active Risks</p>
