@@ -31,7 +31,7 @@ import {
     HoverCardContent,
     HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { Search, Eye, Sparkles, ArrowUpDown, Loader2 } from "lucide-react";
+import { Search, Eye, Sparkles, ArrowUpDown, Loader2, Scale } from "lucide-react";
 import { NegotiationModal } from "@/components/negotiation-modal";
 
 interface Customer {
@@ -42,10 +42,14 @@ interface Customer {
     missed_payments: number;
     response_rate: string;
     income: number;
+    last_payment_amount?: number;
+    calls_made?: number;
     risk_score: number;
     risk_category: string;
     risk_factors: string[];
     recommended_action: string;
+    sub_segment?: string | null;
+    sub_segment_reasoning?: string[];
 }
 
 const formatINR = (amount: number) => {
@@ -140,6 +144,52 @@ export default function CustomersPage() {
                 </Badge>
             );
         }
+    };
+
+    const getSubSegmentBadge = (subSegment: string | null | undefined, reasoning: string[] = []) => {
+        if (!subSegment) return null;
+
+        if (subSegment === "CANT_PAY") {
+            return (
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Badge className="bg-teal-100 text-teal-700 border-teal-300 hover:bg-teal-200 cursor-help">
+                            🔧 Restructure
+                        </Badge>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                        <div className="space-y-2">
+                            <p className="font-semibold text-sm">Can't Pay - Ability Issue</p>
+                            <ul className="list-disc pl-4 text-xs space-y-1">
+                                {reasoning.map((r, i) => <li key={i}>{r}</li>)}
+                            </ul>
+                        </div>
+                    </TooltipContent>
+                </Tooltip>
+            );
+        }
+
+        if (subSegment === "WONT_PAY") {
+            return (
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Badge className="bg-gray-900 text-white border-red-600 hover:bg-gray-800 cursor-help">
+                            ⚖️ Legal Action
+                        </Badge>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                        <div className="space-y-2">
+                            <p className="font-semibold text-sm">Won't Pay - Intent Issue</p>
+                            <ul className="list-disc pl-4 text-xs space-y-1">
+                                {reasoning.map((r, i) => <li key={i}>{r}</li>)}
+                            </ul>
+                        </div>
+                    </TooltipContent>
+                </Tooltip>
+            );
+        }
+
+        return null;
     };
 
     const getRiskStats = () => {
@@ -257,7 +307,7 @@ export default function CustomersPage() {
                                             <ArrowUpDown className="h-4 w-4" />
                                         </div>
                                     </TableHead>
-                                    <TableHead>Risk Level</TableHead>
+                                    <TableHead>Risk Level / Strategy</TableHead>
                                     <TableHead className="text-right">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -299,25 +349,53 @@ export default function CustomersPage() {
                                                 </HoverCard>
                                             </TableCell>
                                             <TableCell className="py-4">
-                                                <Badge variant="outline" className={
-                                                    customer.risk_category === "High Risk"
-                                                        ? "bg-red-50 text-red-700 border-red-200"
-                                                        : customer.risk_category === "Low Risk"
-                                                            ? "bg-green-50 text-green-700 border-green-200"
-                                                            : "bg-yellow-50 text-yellow-700 border-yellow-200"
-                                                }>
-                                                    {customer.risk_category}
-                                                </Badge>
+                                                <TooltipProvider>
+                                                    <div className="flex items-center gap-2">
+                                                        <Badge variant="outline" className={
+                                                            customer.risk_category === "High Risk"
+                                                                ? "bg-red-50 text-red-700 border-red-200"
+                                                                : customer.risk_category === "Low Risk"
+                                                                    ? "bg-green-50 text-green-700 border-green-200"
+                                                                    : "bg-yellow-50 text-yellow-700 border-yellow-200"
+                                                        }>
+                                                            {customer.risk_category}
+                                                        </Badge>
+                                                        {getSubSegmentBadge(customer.sub_segment, customer.sub_segment_reasoning)}
+                                                    </div>
+                                                </TooltipProvider>
                                             </TableCell>
                                             <TableCell className="text-right py-4">
                                                 <TooltipProvider>
                                                     <div className="flex items-center justify-end gap-2">
-                                                        <NegotiationModal
-                                                            customerName={customer.name}
-                                                            amountDue={customer.amount_due}
-                                                            riskScore={customer.risk_score}
-                                                            income={customer.income}
-                                                        />
+                                                        {/* Show Negotiation for Can't Pay OR non-classified */}
+                                                        {(!customer.sub_segment || customer.sub_segment === "CANT_PAY") && (
+                                                            <NegotiationModal
+                                                                customerName={customer.name}
+                                                                amountDue={customer.amount_due}
+                                                                riskScore={customer.risk_score}
+                                                                income={customer.income}
+                                                            />
+                                                        )}
+
+                                                        {/* Show Legal Notice for Won't Pay */}
+                                                        {customer.sub_segment === "WONT_PAY" && (
+                                                            <Tooltip>
+                                                                <TooltipTrigger asChild>
+                                                                    <Button
+                                                                        variant="ghost"
+                                                                        size="icon"
+                                                                        className="h-8 w-8 text-red-600 hover:bg-red-50"
+                                                                    >
+                                                                        <Scale className="h-4 w-4" />
+                                                                    </Button>
+                                                                </TooltipTrigger>
+                                                                <TooltipContent>
+                                                                    <p>Generate Legal Notice</p>
+                                                                </TooltipContent>
+                                                            </Tooltip>
+                                                        )}
+
+                                                        {/* View Profile - always visible */}
                                                         <Tooltip>
                                                             <TooltipTrigger asChild>
                                                                 <Button

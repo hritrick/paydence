@@ -1,14 +1,19 @@
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
+import { createClient } from "@/utils/supabase/server";
 
-export default function MainLayout({
+export default async function MainLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
+    // Fetch authenticated user server-side
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
     return (
         <SidebarProvider defaultOpen={false}>
-            <AppSidebar />
+            <AppSidebar user={user} />
             <SidebarInset>
                 {/* Mobile-Only Header - Hidden on Desktop */}
                 <header className="flex h-14 items-center gap-4 border-b bg-white px-4 md:hidden dark:bg-gray-950">

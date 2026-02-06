@@ -9,6 +9,7 @@ import {
     TrendingUp,
     Settings,
 } from "lucide-react";
+import type { User } from "@supabase/supabase-js";
 
 import {
     Sidebar,
@@ -23,6 +24,7 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from "@/components/ui/sidebar";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const navigationItems = [
     {
@@ -47,9 +49,28 @@ const navigationItems = [
     },
 ];
 
-export function AppSidebar() {
+interface AppSidebarProps {
+    user: User | null;
+}
+
+export function AppSidebar({ user }: AppSidebarProps) {
     const pathname = usePathname();
     const { setOpen } = useSidebar();
+
+    // Generate user initials from full name
+    const getInitials = (fullName: string | undefined) => {
+        if (!fullName) return "U";
+        return fullName
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
+            .toUpperCase()
+            .substring(0, 2);
+    };
+
+    const userName = user?.user_metadata?.full_name || "User";
+    const userEmail = user?.email || "";
+    const userInitials = getInitials(user?.user_metadata?.full_name);
 
     return (
         <Sidebar
@@ -111,28 +132,42 @@ export function AppSidebar() {
 
             {/* Footer with Toggle and User Info */}
             <SidebarFooter className="border-t">
-                {/* User Info */}
-                <div className="p-4 group-data-[collapsible=icon]:hidden">
-                    <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-navy text-white">
-                            <span className="text-sm font-medium">AD</span>
+                {user ? (
+                    <>
+                        {/* User Info - Expanded */}
+                        <div className="p-4 group-data-[collapsible=icon]:hidden">
+                            <div className="flex items-center gap-3">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-navy text-white">
+                                    <span className="text-sm font-medium">{userInitials}</span>
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                                        {userName}
+                                    </p>
+                                    <p className="text-xs text-gray-500 truncate">{userEmail}</p>
+                                </div>
+                            </div>
                         </div>
-                        <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
-                                Admin User
-                            </p>
-                            <p className="text-xs text-gray-500 truncate">admin@paydence.ai</p>
+
+                        {/* User Icon - Collapsed */}
+                        <div className="hidden p-2 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy text-white">
+                                <span className="text-sm font-medium">{userInitials}</span>
+                            </div>
+                        </div>
+                    </>
+                ) : (
+                    // Skeleton loader if user is null
+                    <div className="p-4 group-data-[collapsible=icon]:hidden">
+                        <div className="flex items-center gap-3">
+                            <Skeleton className="h-10 w-10 rounded-full" />
+                            <div className="flex-1 space-y-2">
+                                <Skeleton className="h-4 w-24" />
+                                <Skeleton className="h-3 w-32" />
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                {/* Collapsed user icon */}
-                <div className="hidden p-2 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy text-white">
-                        <span className="text-sm font-medium">AD</span>
-                    </div>
-                </div>
-
+                )}
             </SidebarFooter>
         </Sidebar>
     );

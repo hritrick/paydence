@@ -1,9 +1,10 @@
 """
 Paydence Risk Scoring Engine
 Calculates risk scores with explainable factors and actionable recommendations.
+Includes Intent vs Ability classification for high-risk customers.
 """
 
-from typing import Dict, List
+from typing import Dict, List, Optional, Tuple
 from pydantic import BaseModel
 
 
@@ -13,6 +14,61 @@ class RiskAssessment(BaseModel):
     risk_category: str  # "Low Risk", "Medium Risk", "High Risk"
     risk_factors: List[str]  # Explainable factors
     recommended_action: str  # Action guidance
+    sub_segment: Optional[str] = None  # "CANT_PAY", "WONT_PAY", or None
+    sub_segment_reasoning: List[str] = []  # Why this classification was made
+
+
+def classify_intent(customer: Dict) -> Tuple[Optional[str], List[str]]:
+    """
+    Classify high-risk customer intent based on behavioral signals.
+    
+    Splits high-risk customers into:
+    - CANT_PAY: Honest but financially distressed (needs restructuring)
+    - WONT_PAY: Evasive or fraudulent (needs legal action)
+    
+    Args:
+        customer: Dict with last_payment_amount, calls_made, days_overdue, income, amount_due
+        
+    Returns:
+        Tuple of (sub_segment, reasoning)
+    """
+    last_payment = customer.get('last_payment_amount', 0)
+    calls_made = customer.get('calls_made', 0)
+    days_overdue = customer.get('days_overdue', 0)
+    income = customer.get('income', 0)
+    amount_due = customer.get('amount_due', 0)
+    
+    cant_pay_signals = []
+    wont_pay_signals = []
+    
+    # Can't Pay Signals (Ability Issue)
+    if last_payment > 0:
+        cant_pay_signals.append(f"Partial payment detected (₹{last_payment:,})")
+    
+    if calls_made > 3 and days_overdue < 60:
+        cant_pay_signals.append(f"Engaged in {calls_made} calls but unable to commit")
+    
+    if income > 0 and amount_due > income:
+        cant_pay_signals.append(f"Debt (₹{amount_due:,}) exceeds annual income (₹{income:,})")
+    
+    # Won't Pay Signals (Intent Issue)
+    if last_payment == 0:
+        wont_pay_signals.append("No payment history despite reminders")
+    
+    if days_overdue > 90:
+        wont_pay_signals.append(f"Long-term default ({days_overdue} days overdue)")
+    
+    if calls_made > 10:
+        wont_pay_signals.append(f"Ignoring excessive collection attempts ({calls_made} calls)")
+    
+    # Classification Logic: Require 2+ signals for classification
+    if len(cant_pay_signals) >= 2:
+        return "CANT_PAY", cant_pay_signals
+    elif len(wont_pay_signals) >= 2:
+        return "WONT_PAY", wont_pay_signals
+    else:
+        # Not enough signals for classification
+        return None, []
 
 
 def calculate_risk(customer: Dict) -> RiskAssessment:
@@ -31,14 +87,22 @@ def calculate_risk(customer: Dict) -> RiskAssessment:
     - 40-69: Medium Risk (Yellow) → Scheduled Call
     - 70-100: High Risk (Red) → Priority Call & Escalation
     
+    For High Risk customers, Intent vs Ability classification is performed:
+    - CANT_PAY: Financial distress, needs restructuring
+    - WONT_PAY: Evasive behavior, needs legal action
+    
     Args:
         customer: Dict containing:
             - missed_payments: int (default: 0)
             - days_overdue: int
             - response_rate: str ("High", "Medium", "Low", default: "Medium")
+            - last_payment_amount: int (for intent classification)
+            - calls_made: int (for intent classification)
+            - income: int (for intent classification)
+            - amount_due: int (for intent classification)
             
     Returns:
-        RiskAssessment with score, category, factors, and action
+        RiskAssessment with score, category, factors, action, and sub-segment
     """
     # Initialize base score
     base_score = 0
@@ -59,10 +123,24 @@ def calculate_risk(customer: Dict) -> RiskAssessment:
     # Cap at 100
     score = min(int(score), 100)
     
+    # Initialize sub-segment variables
+    sub_segment = None
+    sub_reasoning = []
+    
     # Determine risk category
     if score >= 70:
         category = "High Risk"
         action = "Priority Call & Escalation"
+        
+        # Run intent classification for high-risk customers
+        sub_segment, sub_reasoning = classify_intent(customer)
+        
+        # Override action based on sub-segment
+        if sub_segment == "CANT_PAY":
+            action = "Negotiate Restructuring Plan"
+        elif sub_segment == "WONT_PAY":
+            action = "Initiate Legal Proceedings"
+            
     elif score >= 40:
         category = "Medium Risk"
         action = "Scheduled Call"
@@ -109,5 +187,7 @@ def calculate_risk(customer: Dict) -> RiskAssessment:
         risk_score=score,
         risk_category=category,
         risk_factors=risk_factors,
-        recommended_action=action
+        recommended_action=action,
+        sub_segment=sub_segment,
+        sub_segment_reasoning=sub_reasoning
     )
