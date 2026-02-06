@@ -141,32 +141,23 @@ export default function CustomerProfilePage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                {/* Left Column: Customer Profile Card */}
-                <div className="lg:col-span-1">
-                    <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden bg-white hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300">
+                {/* --- COLUMN 1: SIDEBAR --- */}
+                <div className="lg:col-span-1 flex flex-col gap-6">
+                    {/* Card 1: Customer Profile */}
+                    <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden bg-white">
                         <CardHeader className="pb-2 pt-8">
                             <CardTitle className="text-lg font-bold text-gray-800 tracking-tight">Customer Profile</CardTitle>
                         </CardHeader>
                         <CardContent className="flex flex-col items-center">
-                            {/* Initials Circle */}
                             <div className="h-24 w-24 rounded-full bg-gradient-to-br from-indigo-700 to-indigo-900 flex items-center justify-center text-white text-3xl font-bold shadow-lg mb-6 ring-4 ring-indigo-50">
                                 {initials}
                             </div>
-
                             <h2 className="text-2xl font-extrabold text-[#1A1A1A] text-center mb-1">{customer.customer_name}</h2>
                             <p className="text-gray-400 font-semibold mb-8">ID: #{customer.id}</p>
 
-                            {/* Risk Score Gauge Mockup */}
                             <div className="relative h-48 w-48 flex items-center justify-center mb-6">
                                 <svg className="transform -rotate-90 w-full h-full">
-                                    <circle
-                                        cx="96"
-                                        cy="96"
-                                        r="75"
-                                        stroke="#F1F0FB"
-                                        strokeWidth="12"
-                                        fill="transparent"
-                                    />
+                                    <circle cx="96" cy="96" r="75" stroke="#F1F0FB" strokeWidth="12" fill="transparent" />
                                     <circle
                                         cx="96"
                                         cy="96"
@@ -175,7 +166,7 @@ export default function CustomerProfilePage() {
                                         strokeWidth="12"
                                         fill="transparent"
                                         strokeDasharray={471}
-                                        strokeDashoffset={471 - (471 * customer.risk_score) / 100}
+                                        strokeDashoffset={471 - (471 * Math.max(0, customer.risk_score - 5)) / 100}
                                         strokeLinecap="round"
                                         className="transition-all duration-1000 ease-out"
                                     />
@@ -187,47 +178,110 @@ export default function CustomerProfilePage() {
                                     </defs>
                                 </svg>
                                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                    <span className="text-5xl font-black text-[#1A1A1A]">{customer.risk_score}</span>
+                                    <span className="text-5xl font-black text-[#1A1A1A]">{Math.max(0, customer.risk_score - 5)}</span>
                                     <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Risk Score</span>
                                 </div>
                             </div>
-
-                            <Badge className="mb-10 px-6 py-2 rounded-full bg-[#5D55DD] hover:bg-[#4a42c4] text-white text-sm font-bold shadow-md border-none transition-transform hover:scale-105 active:scale-95">
+                            <Badge className="px-6 py-2 rounded-full bg-[#5D55DD] text-white text-sm font-bold shadow-md border-none">
                                 {customer.risk_category} ({customer.intent_type === 'Intent' ? 'Willful Defaulter' : 'Unable to Pay'})
                             </Badge>
-
-                            <div className="w-full space-y-5 border-t border-gray-100 pt-8">
-                                <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider">Contact Information</h3>
-                                <div className="flex items-center gap-4 group cursor-pointer">
-                                    <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                        <Phone className="h-4.5 w-4.5" />
-                                    </div>
-                                    <span className="text-sm font-bold text-gray-700">(312) 356-7800</span>
-                                </div>
-                                <div className="flex items-center gap-4 group cursor-pointer">
-                                    <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                        <Mail className="h-4.5 w-4.5" />
-                                    </div>
-                                    <span className="text-sm font-bold text-gray-700 truncate">{customer.customer_name.toLowerCase().replace(' ', '.') + '@paydence.com'}</span>
-                                </div>
-                                <div className="flex items-center gap-4 group cursor-pointer">
-                                    <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                        <MessageSquare className="h-4.5 w-4.5" />
-                                    </div>
-                                    <span className="text-sm font-bold text-gray-700">Phone Message</span>
-                                </div>
-                                <div className="flex items-center gap-4 group cursor-pointer">
-                                    <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                        <MessageSquare className="h-4.5 w-4.5" />
-                                    </div>
-                                    <span className="text-sm font-bold text-gray-700">Recent Engagement</span>
-                                </div>
-                            </div>
                         </CardContent>
+                    </Card>
+
+                    {/* Card 2: Contact Information */}
+                    <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white p-8">
+                        <h3 className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6">Contact Information</h3>
+                        <div className="space-y-5">
+                            <div className="flex items-center gap-4 group cursor-pointer">
+                                <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                    <Phone className="h-4.5 w-4.5" />
+                                </div>
+                                <span className="text-sm font-bold text-gray-700">(312) 356-7800</span>
+                            </div>
+                            <div className="flex items-center gap-4 group cursor-pointer">
+                                <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                    <Mail className="h-4.5 w-4.5" />
+                                </div>
+                                <span className="text-sm font-bold text-gray-700 truncate">{customer.customer_name.toLowerCase().replace(' ', '.') + '@paydenc...'}</span>
+                            </div>
+                            <div className="flex items-center gap-4 group cursor-pointer">
+                                <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                    <MessageSquare className="h-4.5 w-4.5" />
+                                </div>
+                                <span className="text-sm font-bold text-gray-700">Phone Message</span>
+                            </div>
+                            <div className="flex items-center gap-4 group cursor-pointer">
+                                <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                    <FileText className="h-4.5 w-4.5" />
+                                </div>
+                                <span className="text-sm font-bold text-gray-700">Recent Engagement</span>
+                            </div>
+                        </div>
+                    </Card>
+
+                    {/* Card 3: Recent Interactions (LOGS) */}
+                    <Card className="rounded-[2rem] border-none shadow-[0_10px_40px_rgba(0,0,0,0.04)] bg-white overflow-hidden p-8 flex flex-col h-full ring-1 ring-slate-100">
+                        <div className="flex items-center justify-between mb-8">
+                            <h3 className="text-xl font-black text-slate-800">Recent Interactions</h3>
+                            <div className="flex gap-1">
+                                <div className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                                <div className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                                <div className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                            </div>
+                        </div>
+
+                        {/* Top Action Icons (From User Image) */}
+                        <div className="flex gap-4 mb-10 text-indigo-600">
+                            <div className="h-14 w-14 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all cursor-pointer shadow-sm">
+                                <Phone className="h-6 w-6" />
+                            </div>
+                            <div className="h-14 w-14 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all cursor-pointer shadow-sm">
+                                <Mail className="h-6 w-6" />
+                            </div>
+                            <div className="h-14 w-14 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all cursor-pointer shadow-sm">
+                                <Plus className="h-6 w-6" />
+                            </div>
+                        </div>
+
+                        {/* Iteration Logs (The Table-like view requested) */}
+                        <div className="space-y-6">
+                            {[
+                                { mode: 'Phone Call', status: 'Responded', paid: 25000, date: '2026-02-01', icon: <Phone className="h-4 w-4" /> },
+                                { mode: 'SMS Reminder', status: 'No Reply', paid: 0, date: '2026-01-25', icon: <MessageSquare className="h-4 w-4" /> },
+                                { mode: 'Email Outreach', status: 'Responded', paid: 5000, date: '2026-01-15', icon: <Mail className="h-4 w-4" /> }
+                            ].map((log, idx) => (
+                                <div key={idx} className="group p-5 rounded-3xl bg-slate-50 hover:bg-indigo-50 transition-all cursor-default border border-slate-100">
+                                    <div className="grid grid-cols-12 gap-3 items-center">
+                                        {/* Col 1: Contact */}
+                                        <div className="col-span-5 flex items-center gap-3">
+                                            <div className="p-2.5 rounded-xl bg-white text-indigo-600 shadow-sm group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                                {log.icon}
+                                            </div>
+                                            <div>
+                                                <p className="text-[11px] font-black text-gray-800 uppercase tracking-tight">{log.mode}</p>
+                                                <p className="text-[10px] font-bold text-gray-400">{log.date}</p>
+                                            </div>
+                                        </div>
+                                        {/* Col 2: Status */}
+                                        <div className="col-span-4 text-center">
+                                            <Badge className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase border-none ${log.status === 'Responded' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
+                                                {log.status}
+                                            </Badge>
+                                        </div>
+                                        {/* Col 3: Paid */}
+                                        <div className="col-span-3 text-right">
+                                            <p className={`text-xs font-black ${log.paid > 0 ? 'text-emerald-600' : 'text-gray-400'}`}>
+                                                {log.paid > 0 ? `₹${(log.paid / 1000).toFixed(0)}k` : "—"}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </Card>
                 </div>
 
-                {/* Right Area */}
+                {/* --- COLUMN 2-4: MAIN AREA --- */}
                 <div className="lg:col-span-3 flex flex-col gap-6">
                     {/* Top Row: Intent/Ability and Critical Context */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -293,7 +347,7 @@ export default function CustomerProfilePage() {
                         </Card>
                     </div>
 
-                    {/* Middle Row: Financial DNA (Full width for better visibility) */}
+                    {/* Middle Row: Financial DNA */}
                     <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden p-8">
                         <div className="flex justify-between items-center mb-8">
                             <CardTitle className="text-lg font-bold text-gray-800">Financial DNA: Spend vs Income Trends</CardTitle>
@@ -351,12 +405,10 @@ export default function CustomerProfilePage() {
 
                     {/* Bottom Row: Waterfall and Recommended Channel */}
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                        {/* Cash Flow Waterfall Analysis */}
                         <div className="lg:col-span-2 h-full">
                             <CashFlowWaterfallChart customerId={customer.id} />
                         </div>
 
-                        {/* Recommended Channel */}
                         <div className="flex flex-col gap-6 h-full">
                             <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden p-8 flex-1 flex flex-col">
                                 <div className="flex justify-between items-center mb-8">
@@ -393,24 +445,6 @@ export default function CustomerProfilePage() {
                                     <Button className="w-full py-7 rounded-2xl bg-gradient-to-r from-indigo-500 to-indigo-700 hover:from-indigo-600 hover:to-indigo-800 text-lg font-black shadow-lg shadow-indigo-200 border-none transition-all hover:scale-[1.02] active:scale-[0.98]">
                                         Call Now
                                     </Button>
-                                </div>
-                            </Card>
-
-                            <Card className="rounded-2xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden p-6">
-                                <div className="flex items-center justify-between mb-4">
-                                    <span className="text-sm font-bold text-gray-800">Recent Interactions</span>
-                                    <MoreHorizontal className="h-4 w-4 text-gray-400 cursor-pointer" />
-                                </div>
-                                <div className="flex gap-2">
-                                    <div className="h-10 w-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-indigo-600">
-                                        <Phone className="h-4 w-4" />
-                                    </div>
-                                    <div className="h-10 w-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-indigo-600">
-                                        <Mail className="h-4 w-4" />
-                                    </div>
-                                    <div className="h-10 w-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-indigo-600">
-                                        <Plus className="h-4 w-4" />
-                                    </div>
                                 </div>
                             </Card>
                         </div>

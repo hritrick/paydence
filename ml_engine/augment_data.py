@@ -1,86 +1,153 @@
-
 import pandas as pd
 import numpy as np
+import random
 
-def augment_data(file_path):
-    print(f"Loading data from {file_path}...")
-    df = pd.read_csv(file_path)
-    
-    # 1. missed_payments
-    # Approx 1 missed payment per 30 days overdue
-    df['missed_payments'] = (df['days_overdue'] / 30).astype(int)
-    
-    # 2. partial_payment_flag
-    # True when last_payment_amount > 0 AND last_payment_amount < amount_due
-    df['partial_payment_flag'] = (df['last_payment_amount'] > 0) & (df['last_payment_amount'] < df['amount_due'])
-    
-    # 3. response_rate
-    # Higher when will_pay = 1, lower when will_pay = 0
-    # Inversely correlated with calls_made when no payment is made
-    
-    # Initialize with base rates based on will_pay
-    # will_pay=1 -> High response likelihood (0.7 - 1.0)
-    # will_pay=0 -> Low response likelihood (0.0 - 0.4)
-    np.random.seed(42) # Ensure reproducibility but allowing logic variance
-    
-    # Vectorized calculation for response_rate
-    conditions = [df['will_pay'] == 1, df['will_pay'] == 0]
-    # Base rates
-    base_rates = [np.random.uniform(0.7, 0.95, size=len(df)), np.random.uniform(0.1, 0.4, size=len(df))]
-    df['response_rate'] = np.select(conditions, base_rates, default=0.5)
-    
-    # Apply correlation with calls_made (decay response rate as calls increase)
-    # Effect is stronger for those who aren't paying (ignoring calls)
-    call_decay = df['calls_made'] * 0.01
-    df['response_rate'] = df['response_rate'] - call_decay
-    
-    # Ensure bounds [0, 1]
-    df['response_rate'] = df['response_rate'].clip(0, 1)
-    
-    # 4. payment_consistency_score
-    # Float between 0 and 1
-    # Higher when missed_payments is low and last_payment_amount is frequent (implied by high last payment or consistency logic)
-    
-    # Start with a base score
-    df['payment_consistency_score'] = 0.5
-    
-    # Penalize for missed payments (consistency drops as missed payments increase)
-    df['payment_consistency_score'] -= (df['missed_payments'] * 0.1)
-    
-    # Reward for recent payment activity (last_payment_amount)
-    # Using log scale to handle large variance in payment amounts
-    payment_bonus = np.log1p(df['last_payment_amount']) * 0.02
-    df['payment_consistency_score'] += payment_bonus
-    
-    # Intent Logic: Borrowers with high income and low payments reflect intent issues
-    # High Income (> 15L) AND Low Payment (< 5000) -> Penalty
-    high_income_mask = df['estimated_annual_income'] > 1500000
-    low_payment_mask = df['last_payment_amount'] < 5000
-    df.loc[high_income_mask & low_payment_mask, 'payment_consistency_score'] -= 0.3
-    
-    # Ability Logic: Borrowers with low income and partial payments reflect ability issues (but high consistency/effort)
-    # Low Income (< 5L) AND Partial Payment -> Bonus (They are consistently trying despite low income)
-    low_income_mask = df['estimated_annual_income'] < 500000
-    df.loc[low_income_mask & df['partial_payment_flag'], 'payment_consistency_score'] += 0.2
-    
-    # Add some noise to make it realistic
-    df['payment_consistency_score'] += np.random.normal(0, 0.05, size=len(df))
-    
-    # Ensure bounds [0, 1]
-    df['payment_consistency_score'] = df['payment_consistency_score'].clip(0, 1)
-    
-    # Round floats for cleanliness
-    df['response_rate'] = df['response_rate'].round(4)
-    df['payment_consistency_score'] = df['payment_consistency_score'].round(4)
-    
-    # Save back to CSV
-    print(f"Saving augmented data to {file_path}...")
-    df.to_csv(file_path, index=False)
-    print("Done.")
-    
-    # Display stats
-    print("\nAugmented Data Samples:")
-    print(df[['customer_name', 'missed_payments', 'response_rate', 'partial_payment_flag', 'payment_consistency_score']].head())
+# --- CONFIGURATION ---
+NUM_SAMPLES = 1000
+random.seed(42)
+np.random.seed(42)
+
+# --- INDIAN CONTEXT DATA ---
+NAMES = [
+    "Aarav", "Vihaan", "Aditya", "Sai", "Arjun", "Reyansh", "Muhammad", "Rohan", "Krishna", "Ishaan",
+    "Diya", "Saanvi", "Ananya", "Aadhya", "Pari", "Fatima", "Myra", "Saira", "Zara", "Naira",
+    "Sharma", "Verma", "Patel", "Singh", "Kumar", "Das", "Gupta", "Reddy", "Nair", "Iyer"
+]
+
+CITIES = {
+    "Tier 1": ["Mumbai", "Delhi", "Bangalore", "Hyderabad", "Chennai"],
+    "Tier 2": ["Pune", "Ahmedabad", "Jaipur", "Lucknow", "Indore"],
+    "Tier 3": ["Nashik", "Nagpur", "Vadodara", "Bhopal", "Patna"]
+}
+
+# Transaction signatures (Simulating Bank Statement Data for NLP)
+LUXURY_MERCHANTS = ["UPI/MAKEMYTRIP", "POS/STARBUCKS", "UPI/ZOMATO_GOLD", "POS/PVR_LUXE", "UPI/AMAZON_PAY", "POS/APPLE_ISTORE"]
+ESSENTIAL_MERCHANTS = ["UPI/DMART_GROCERY", "POS/APOLLO_PHARMACY", "UPI/BSES_POWER_BILL", "UPI/LIC_PREMIUM", "POS/MOTHER_DAIRY"]
+
+def generate_enhanced_dataset():
+    print(f"🚀 Generating {NUM_SAMPLES} synthetic financial profiles...")
+    data = []
+
+    for i in range(NUM_SAMPLES):
+        # 1. Identity & Location
+        first_name = random.choice(NAMES[:20])
+        last_name = random.choice(NAMES[20:])
+        full_name = f"{first_name} {last_name}"
+        city_tier = random.choice(["Tier 1", "Tier 2", "Tier 3"])
+        city = random.choice(CITIES[city_tier])
+        
+        # 2. Income Logic (Tier 1 earns more on average)
+        base_income = np.random.normal(1200000, 400000) if city_tier == "Tier 1" else np.random.normal(600000, 200000)
+        annual_income = max(300000, round(base_income, -3))
+        monthly_income = annual_income / 12
+
+        # 3. ASSIGN RISK ARCHETYPE (The "Secret Sauce")
+        # We force specific patterns so the XGBoost model learns "Intent vs Ability"
+        # 60% Good Payers, 25% Distressed (Ability Issue), 15% Willful (Intent Issue)
+        archetype = np.random.choice(["Good_Payer", "Distressed", "Willful_Defaulter"], p=[0.60, 0.25, 0.15])
+
+        if archetype == "Good_Payer":
+            # High Ability, High Intent
+            days_overdue = 0
+            missed_payments = 0
+            cibil_score = random.randint(750, 850)
+            luxury_spend_pct = 0.15
+            essential_spend_pct = 0.40
+            savings_pct = 0.25 # Healthy Savings
+            calls_made = 0
+            response_rate = 1.0
+            
+        elif archetype == "Distressed":
+            # Low Ability (High essentials/medical), High Intent (Tries to respond)
+            days_overdue = random.randint(30, 90)
+            missed_payments = random.randint(1, 3)
+            cibil_score = random.randint(600, 700)
+            luxury_spend_pct = 0.05 # Cuts luxury
+            essential_spend_pct = 0.85 # High burden (Rent/Medical)
+            savings_pct = -0.10 # Burning savings
+            calls_made = random.randint(5, 15)
+            response_rate = 0.8 # Tries to answer calls
+            
+        else: # "Willful_Defaulter"
+            # High Ability (Has money), Low Intent (Spends on Luxury, Ghosts calls)
+            days_overdue = random.randint(90, 180)
+            missed_payments = random.randint(4, 12)
+            cibil_score = random.randint(500, 650)
+            luxury_spend_pct = 0.60 # HUGE Red Flag: Spending on Travel/Dining while defaulting
+            essential_spend_pct = 0.20
+            savings_pct = 0.10 # Still has money
+            calls_made = random.randint(20, 50)
+            response_rate = 0.05 # Ghosts agents
+
+        # 4. Calculate Financials based on Archetype
+        monthly_luxury = monthly_income * luxury_spend_pct * random.uniform(0.9, 1.1)
+        monthly_essential = monthly_income * essential_spend_pct * random.uniform(0.9, 1.1)
+        
+        # Savings Balance (Critical for Radar Chart)
+        savings_balance = max(0, (monthly_income * savings_pct * 12) + random.uniform(10000, 200000))
+        
+        # Loan Details
+        loan_amount = random.randint(100000, 5000000)
+        # Amount due logic
+        amount_due = loan_amount * 0.05 if days_overdue == 0 else loan_amount * 0.15
+        
+        # Last Payment (Distressed people pay small amounts, Willful pay 0)
+        if archetype == "Good_Payer":
+            last_payment = amount_due
+        elif archetype == "Distressed":
+            last_payment = random.randint(1000, 5000) # Token payment
+        else:
+            last_payment = 0 # No payment
+
+        # 5. Generate NLP Text (Top Merchant)
+        if luxury_spend_pct > 0.4:
+            top_merchant = random.choice(LUXURY_MERCHANTS)
+        else:
+            top_merchant = random.choice(ESSENTIAL_MERCHANTS)
+
+        # 6. Scores for UI
+        # Ability Score: How much money is left after essentials?
+        ability_score = min(100, max(0, int(((monthly_income - monthly_essential) / (amount_due + 1)) * 100)))
+        
+        # Intent Score: Based on consistency and response
+        intent_score = int(response_rate * 100)
+
+        # 7. Model Target (Is Defaulter?)
+        is_defaulter = 1 if archetype != "Good_Payer" else 0
+
+        data.append({
+            "id": i + 1,
+            "customer_name": full_name,
+            "city": city,
+            "tier": city_tier,
+            "estimated_annual_income": int(annual_income),
+            "monthly_income": int(monthly_income),
+            "monthly_luxury_spend": int(monthly_luxury),  # NEEDED FOR WATERFALL CHART
+            "monthly_essential_spend": int(monthly_essential), # NEEDED FOR WATERFALL CHART
+            "savings_balance": int(savings_balance), # NEEDED FOR RADAR CHART
+            "cibil_score": cibil_score,
+            "total_loan_amount": loan_amount,
+            "amount_due": int(amount_due),
+            "days_overdue": days_overdue,
+            "missed_payments": missed_payments,
+            "last_payment_amount": last_payment,
+            "calls_made": calls_made,
+            "response_rate": round(response_rate, 2),
+            "partial_payment_flag": last_payment > 0 and last_payment < amount_due,
+            "payment_consistency_score": 1.0 if missed_payments == 0 else round(1.0/(missed_payments+1), 2),
+            "top_spending_category": "Luxury/Travel" if luxury_spend_pct > 0.4 else "Essentials/Rent",
+            "top_merchant_desc": top_merchant,
+            "archetype": archetype, # Label for reference
+            "ability_to_pay_score": ability_score, # For UI
+            "intent_to_pay_score": intent_score, # For UI
+            "Default_Risk_Label": is_defaulter # Target for XGBoost
+        })
+
+    # Save to CSV
+    df = pd.DataFrame(data)
+    df.to_csv("dataset.csv", index=False)
+    print(f"✅ Success! 'dataset.csv' overwritten with {NUM_SAMPLES} new 'Intent vs Ability' profiles.")
+    print("   Data now includes: Monthly Luxury Spend, Essential Spend, Savings, and Archetypes.")
 
 if __name__ == "__main__":
-    augment_data('dataset.csv')
+    generate_enhanced_dataset()

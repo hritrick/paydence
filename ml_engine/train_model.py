@@ -1,83 +1,82 @@
-"""
-Paydence Model Training Script
-Trains an XGBoost classifier to predict debt collection payment likelihood.
-"""
-
 import pandas as pd
-import numpy as np
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
-from xgboost import XGBClassifier
 import joblib
+from xgboost import XGBClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
 
-print("=" * 60)
+print("============================================================")
 print("PAYDENCE - Debt Collection AI Model Training")
-print("=" * 60)
+print("============================================================")
 
-# Load dataset
-print("\n[1/5] Loading dataset...")
-data = pd.read_csv('dataset.csv')
-print(f"✓ Loaded {len(data)} customer records")
+# 1. Load the New "Intent vs Ability" Dataset
+try:
+    print("[1/5] Loading dataset...")
+    df = pd.read_csv('dataset.csv')
+    print(f"✓ Loaded {len(df)} customer records")
+except FileNotFoundError:
+    print("❌ Error: 'dataset.csv' not found. Run augment_data.py first.")
+    exit()
 
-# Prepare features and target
-print("\n[2/5] Preparing features and target...")
-X = data[['days_overdue', 'amount_due', 'calls_made', 'last_payment_amount', 'estimated_annual_income']]
-y = data['will_pay']
+# 2. RENAME Columns to Match Your API (Critical Step!)
+# The generator gave us snake_case, but the API expects PascalCase.
+print("[2/5] preparing features and target...")
+df = df.rename(columns={
+    'estimated_annual_income': 'Annual_Income',
+    'monthly_luxury_spend': 'Monthly_Luxury_Spend',
+    'monthly_essential_spend': 'Monthly_Essential_Spend',
+    'cibil_score': 'CIBIL_Score',
+    'missed_payments': 'Missed_Payments_6M',
+    'days_overdue': 'Days_Overdue',
+    'savings_balance': 'Savings_Balance'
+})
 
-print(f"  - Features: {list(X.columns)}")
-print(f"  - Target distribution: {y.value_counts().to_dict()}")
+# 3. Define Features (X) and Target (y)
+features = [
+    'Annual_Income', 
+    'Monthly_Luxury_Spend', 
+    'Monthly_Essential_Spend', 
+    'CIBIL_Score', 
+    'Missed_Payments_6M', 
+    'Days_Overdue', 
+    'Savings_Balance'
+]
 
-# Split data into training and testing sets
-print("\n[3/5] Splitting data (80% train, 20% test)...")
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42, stratify=y
-)
-print(f"  - Training samples: {len(X_train)}")
-print(f"  - Testing samples: {len(X_test)}")
+# CHECK: Ensure all columns exist
+missing_cols = [col for col in features if col not in df.columns]
+if missing_cols:
+    print(f"❌ Error: Missing columns in dataset: {missing_cols}")
+    print("   Please re-run 'augment_data.py' to generate the correct data.")
+    exit()
 
-# Train XGBoost Classifier
-print("\n[4/5] Training XGBoost Classifier...")
+X = df[features]
+y = df['Default_Risk_Label'] # Target is now 'Default_Risk_Label', NOT 'will_pay'
+
+# 4. Split Data
+print("[3/5] Splitting data...")
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# 5. Initialize XGBoost
+# We use scale_pos_weight to handle the fact that Defaulters are rarer than payers
+print("[4/5] Training XGBoost on 'Intent vs Ability' patterns...")
 model = XGBClassifier(
-    n_estimators=100,
-    max_depth=5,
-    learning_rate=0.1,
-    random_state=42,
+    n_estimators=100, 
+    learning_rate=0.1, 
+    max_depth=5, 
+    scale_pos_weight=3, 
+    use_label_encoder=False, 
     eval_metric='logloss'
 )
 
+# 6. Train the Brain
 model.fit(X_train, y_train)
-print("✓ Model training complete")
 
-# Make predictions
-print("\n[5/5] Evaluating model performance...")
+# 7. Evaluate
 y_pred = model.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
+print(f"✓ Model Accuracy: {accuracy * 100:.2f}%")
 
-print(f"\n{'='*60}")
-print(f"MODEL PERFORMANCE")
-print(f"{'='*60}")
-print(f"Accuracy Score: {accuracy:.4f} ({accuracy*100:.2f}%)")
-print(f"\nClassification Report:")
-print(classification_report(y_test, y_pred, target_names=['Will Not Pay', 'Will Pay']))
-
-print(f"\nConfusion Matrix:")
-cm = confusion_matrix(y_test, y_pred)
-print(f"                Predicted")
-print(f"                No   Yes")
-print(f"Actual   No    {cm[0][0]:4d} {cm[0][1]:4d}")
-print(f"         Yes   {cm[1][0]:4d} {cm[1][1]:4d}")
-
-# Feature importance
-print(f"\nFeature Importance:")
-for feature, importance in zip(X.columns, model.feature_importances_):
-    print(f"  - {feature:25s}: {importance:.4f}")
-
-# Save the trained model
-model_file = 'paydence_model.pkl'
-print(f"\n[SAVING] Saving trained model to {model_file}...")
-joblib.dump(model, model_file)
-print(f"✓ Model saved successfully")
-
-print(f"\n{'='*60}")
-print("Training completed successfully!")
-print(f"{'='*60}")
+# 8. Save the Brain
+print("[5/5] Saving model...")
+joblib.dump(model, 'paydence_model.pkl')
+print("\n💾 Success! New 'paydence_model.pkl' saved.")
+print("👉 NEXT STEP: Copy this file to your 'backend/' folder.")
