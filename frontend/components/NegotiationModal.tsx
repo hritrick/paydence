@@ -74,7 +74,7 @@ export default function NegotiationModal({ customerId, isOpen, onClose }: { cust
                 </div>
 
                 {/* Content */}
-                <div className="p-8 bg-[#F8FAFC] overflow-y-auto">
+                <div className="p-8 bg-[#F8F7FF] overflow-y-auto">
                     {loading ? (
                         <div className="flex flex-col items-center justify-center h-80 gap-6">
                             <Sparkles className="w-12 h-12 text-indigo-500 animate-spin" />

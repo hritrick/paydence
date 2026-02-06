@@ -101,112 +101,120 @@ export default function DashboardPage() {
     }
 
     return (
-        <div className="space-y-6 xs:space-y-8 p-4 xs:p-6 md:p-8">
+        <div className="min-h-screen bg-[#F8F7FF] font-sans text-[#1A1A1A] p-6 lg:p-8 transition-all duration-300">
             {/* Header */}
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-2xl xs:text-3xl font-bold text-brand-navy dark:text-white">
+                    <h1 className="text-2xl xs:text-3xl font-bold text-[#1A1A1A]">
                         Dashboard
                     </h1>
-                    <p className="text-gray-500">
+                    <p className="text-gray-500 font-medium mt-1">
                         Monitor debt collection and risk assessment
                     </p>
                 </div>
-                <div className="text-sm text-gray-400">
+                <div className="bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100 text-sm font-bold text-gray-500">
                     {customers.length} records loaded from Live DB
                 </div>
             </div>
 
             {/* Top Stats Cards */}
-            <div className="grid gap-4 xs:gap-6 grid-cols-1 xs:grid-cols-2">
-                <Card className="border-l-4 border-l-green-500 shadow-sm">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">
+            <div className="grid gap-6 grid-cols-1 xs:grid-cols-2 mb-8">
+                <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white p-2">
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                        <CardTitle className="text-sm font-bold text-gray-500 uppercase tracking-widest">
                             Total Recovered (Recent)
                         </CardTitle>
-                        <IndianRupee className="h-5 w-5 text-green-500" />
+                        <div className="h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center">
+                            <IndianRupee className="h-5 w-5 text-emerald-600" />
+                        </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl xs:text-3xl font-bold text-green-600">
+                        <div className="text-3xl font-black text-[#1A1A1A]">
                             {formatINR(stats.recovered)}
                         </div>
-                        <p className="text-xs text-gray-500">Based on last payments processed</p>
+                        <p className="text-xs font-bold text-emerald-600 mt-1">Based on last payments processed</p>
                     </CardContent>
                 </Card>
 
-                <Card className="border-l-4 border-l-red-500 shadow-sm">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Active Risks</CardTitle>
-                        <AlertTriangle className="h-5 w-5 text-red-500" />
+                <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white p-2">
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                        <CardTitle className="text-sm font-bold text-gray-500 uppercase tracking-widest">Active Risks</CardTitle>
+                        <div className="h-10 w-10 rounded-full bg-rose-100 flex items-center justify-center">
+                            <AlertTriangle className="h-5 w-5 text-rose-600" />
+                        </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl xs:text-3xl font-bold text-red-600">{stats.activeRisks}</div>
-                        <p className="text-xs text-gray-500">Customers with Med/High Risk</p>
+                        <div className="text-3xl font-black text-[#1A1A1A]">{stats.activeRisks}</div>
+                        <p className="text-xs font-bold text-rose-600 mt-1">Customers with Med/High Risk</p>
                     </CardContent>
                 </Card>
             </div>
 
             {/* Customer Table */}
-            <Card className="shadow-md">
-                <CardHeader>
-                    <CardTitle className="text-brand-navy dark:text-white flex items-center gap-2">
-                        <User className="h-5 w-5" />
+            <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden">
+                <CardHeader className="border-b border-gray-50 bg-white px-8 pt-8 pb-6">
+                    <CardTitle className="text-xl font-bold text-[#1A1A1A] flex items-center gap-3">
+                        <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600">
+                            <User className="h-5 w-5" />
+                        </div>
                         Live Customer Risk Feed
                     </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-0">
                     <div className="overflow-x-auto min-w-0">
                         <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Customer</TableHead>
-                                    <TableHead>Days Overdue</TableHead>
-                                    <TableHead>Amount Due</TableHead>
-                                    <TableHead>Risk Score</TableHead>
-                                    <TableHead>Category</TableHead>
-                                    <TableHead className="text-right">Action</TableHead>
+                            <TableHeader className="bg-slate-50">
+                                <TableRow className="border-b border-slate-100 hover:bg-slate-50">
+                                    <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider pl-8 py-4">Customer</TableHead>
+                                    <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider py-4">Days Overdue</TableHead>
+                                    <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider py-4">Amount Due</TableHead>
+                                    <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider py-4">Risk Score</TableHead>
+                                    <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider py-4">Category</TableHead>
+                                    <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider pr-8 text-right py-4">Action</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {customers.map((customer) => (
-                                    <TableRow key={customer.id} className="hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
-                                        <TableCell className="font-medium text-brand-navy">
+                                    <TableRow key={customer.id} className="hover:bg-indigo-50/30 transition-colors border-b border-slate-50 last:border-none group">
+                                        <TableCell className="font-bold text-[#1A1A1A] pl-8 py-5">
                                             {customer.customer_name}
                                         </TableCell>
-                                        <TableCell>
-                                            <span className={`font-semibold ${customer.days_overdue > 90 ? 'text-red-600' : ''}`}>
+                                        <TableCell className="py-5">
+                                            <span className={`font-bold text-sm px-3 py-1 rounded-full ${customer.days_overdue > 90 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
                                                 {customer.days_overdue} days
                                             </span>
                                         </TableCell>
-                                        <TableCell className="whitespace-nowrap font-mono text-gray-600">
+                                        <TableCell className="whitespace-nowrap font-bold text-gray-600 py-5">
                                             {formatINR(customer.amount_due)}
                                         </TableCell>
-                                        <TableCell>
-                                            <div className="w-12 text-center font-bold">
+                                        <TableCell className="py-5">
+                                            <div className="w-12 text-center font-black text-slate-700 bg-slate-100 rounded-lg py-1">
                                                 {customer.risk_score}
                                             </div>
                                         </TableCell>
-                                        <TableCell>
+                                        <TableCell className="py-5">
                                             {getRiskBadge(customer.risk_category)}
                                         </TableCell>
-                                        <TableCell className="text-right">
-                                            <Button
-                                                className="mr-3 bg-purple-100 text-purple-700 hover:bg-purple-200 shadow-sm border border-purple-200 font-bold"
-                                                size="sm"
-                                                onClick={() => setNegotiatingWith(customer.id)}
-                                            >
-                                                <Sparkles className="mr-2 h-3 w-3" />
-                                                AI Plans
-                                            </Button>
-                                            <Link href={`/customers/${customer.id}`}>
+                                        <TableCell className="text-right pr-8 py-5">
+                                            <div className="flex items-center justify-end gap-2 opacity-100 transition-opacity">
                                                 <Button
-                                                    className="bg-brand-teal hover:bg-brand-navy text-white shadow-sm"
+                                                    className="bg-purple-100 text-purple-700 hover:bg-purple-200 border-none font-bold rounded-xl shadow-none hover:shadow-sm transition-all"
                                                     size="sm"
+                                                    onClick={() => setNegotiatingWith(customer.id)}
                                                 >
-                                                    <Eye className="mr-2 h-3 w-3" />
-                                                    View Profile
+                                                    <Sparkles className="mr-2 h-3.5 w-3.5" />
+                                                    AI Plans
                                                 </Button>
-                                            </Link>
+                                                <Link href={`/customers/${customer.id}`}>
+                                                    <Button
+                                                        className="bg-indigo-600 hover:bg-indigo-700 text-white border-none font-bold rounded-xl shadow-md shadow-indigo-200 hover:shadow-lg transition-all"
+                                                        size="sm"
+                                                    >
+                                                        <Eye className="mr-2 h-3.5 w-3.5" />
+                                                        View Profile
+                                                    </Button>
+                                                </Link>
+                                            </div>
                                         </TableCell>
                                     </TableRow>
                                 ))}
@@ -222,6 +230,6 @@ export default function DashboardPage() {
                 isOpen={!!negotiatingWith}
                 onClose={() => setNegotiatingWith(null)}
             />
-        </div >
+        </div>
     );
 }

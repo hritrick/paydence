@@ -78,8 +78,8 @@ def apply_risk_scoring(df: pd.DataFrame) -> pd.DataFrame:
         (df['risk_partial'] * W_PARTIAL)
     )
     
-    # Scale to 0-100
-    df['risk_score'] = (df['raw_risk_score'] * 100).round(0).astype(int)
+    # Scale to 0-100, keep 1 decimal
+    df['risk_score'] = (df['raw_risk_score'] * 100).round(1)
     
     # --- 3. Risk Categories ---
     def get_category(score):
@@ -170,7 +170,7 @@ class RawMetrics(BaseModel):
 class CustomerProfile(BaseModel):
     id: int
     customer_name: str
-    risk_score: int
+    risk_score: float
     risk_category: str
     risk_explanation: str
     recommended_action: str
@@ -180,7 +180,7 @@ class CustomerProfile(BaseModel):
 class CustomerSummary(BaseModel):
     id: int
     customer_name: str
-    risk_score: int
+    risk_score: float
     risk_category: str
     days_overdue: int
     amount_due: float
