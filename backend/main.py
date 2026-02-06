@@ -387,6 +387,100 @@ async def get_cash_flow_waterfall(customer_id: int):
         measure=["relative", "relative", "relative", "relative", "relative", "total"]
     )
 
+# --- Negotiation Engine Models ---
+class NegotiationPlan(BaseModel):
+    title: str
+    amount_highlight: str
+    script: str
+    details: dict 
+    theme: str # "green", "blue", "orange"
+
+class NegotiationResponse(BaseModel):
+    customer_name: str
+    plans: List[NegotiationPlan]
+
+@app.get("/api/negotiate/{customer_id}", response_model=NegotiationResponse)
+async def negotiate(customer_id: int):
+    """
+    Gen-AI Auto-Negotiator: Generates 3 personalized plans.
+    """
+    if DF_CUSTOMERS is None or DF_CUSTOMERS.empty:
+        raise HTTPException(status_code=503, detail="Dataset not ready")
+    
+    customer = DF_CUSTOMERS[DF_CUSTOMERS['id'] == customer_id]
+    if customer.empty:
+        raise HTTPException(status_code=404, detail="Customer not found")
+        
+    row = customer.iloc[0]
+    
+    amount_due = row['amount_due']
+    monthly_income = row['estimated_annual_income'] / 12
+    # Simple heuristic for 'Essentials' if not tracked explicitly
+    monthly_essentials = monthly_income * 0.5 
+    disposable_income = max(0, monthly_income - monthly_essentials)
+    
+    plans = []
+    
+    # --- Plan A: Aggressive (Lump Sum Settlement) ---
+    # Pay 50% now
+    pay_now_a = amount_due * 0.5
+    waiver_amount = amount_due * 0.1 # As per prompt example
+    
+    plans.append(NegotiationPlan(
+        title="Immediate Settlement",
+        amount_highlight=f"₹{pay_now_a:,.0f}",
+        script=f"Clear half your debt today (₹{pay_now_a:,.0f}), and we will instantly waive ₹{waiver_amount:,.0f} in late fees.",
+        details={
+            "Upfront Payment": f"₹{pay_now_a:,.0f}",
+            "Waiver Unlocked": f"₹{waiver_amount:,.0f}",
+            "Savings": "~10%"
+        },
+        theme="green"
+    ))
+    
+    # --- Plan B: Steady (Sustainable EMI) ---
+    # Weekly payment = 30% of Disposable
+    weekly_capacity = (disposable_income * 0.30) / 4
+    # Safety floor: at least 500
+    weekly_payment = max(500, round(weekly_capacity, -2))
+    
+    duration_weeks = int(amount_due / weekly_payment)
+    if duration_weeks > 52: duration_weeks = 52 # Cap at 1 year for display sanity
+    
+    plans.append(NegotiationPlan(
+        title="Smart EMI",
+        amount_highlight=f"₹{weekly_payment:,.0f}/wk",
+        script=f"Based on your spending, you can comfortably afford ₹{weekly_payment:,.0f}/week. You'll be debt-free in {duration_weeks} weeks.",
+        details={
+            "Weekly Pay": f"₹{weekly_payment:,.0f}",
+            "Duration": f"{duration_weeks} Weeks",
+            "Interest": "0%"
+        },
+        theme="blue"
+    ))
+    
+    # --- Plan C: Flexible (Deferment/Relief) ---
+    # Token amount = 5% of due
+    token_amount = round(amount_due * 0.05, -2)
+    next_month = amount_due - token_amount
+    
+    plans.append(NegotiationPlan(
+        title="Relief Plan",
+        amount_highlight=f"₹{token_amount:,.0f}",
+        script=f"Tight month? Pay just ₹{token_amount:,.0f} now to keep your account green. Settle the rest next month.",
+        details={
+            "Token Amount": f"₹{token_amount:,.0f}",
+            "Deferred": f"₹{next_month:,.0f}",
+            "Status": "Safe"
+        },
+        theme="orange"
+    ))
+    
+    return NegotiationResponse(
+        customer_name=row['customer_name'],
+        plans=plans
+    )
+
 if __name__ == "__main__":
     import uvicorn
     print("=" * 60)

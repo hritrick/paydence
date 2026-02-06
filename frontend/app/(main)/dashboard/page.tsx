@@ -14,7 +14,8 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { IndianRupee, AlertTriangle, Loader2, Eye, User } from "lucide-react";
+import { IndianRupee, AlertTriangle, Loader2, Eye, User, Sparkles } from "lucide-react";
+import NegotiationModal from "@/components/NegotiationModal";
 
 interface CustomerSummary {
     id: number;
@@ -41,6 +42,7 @@ export default function DashboardPage() {
     const [customers, setCustomers] = useState<CustomerSummary[]>([]);
     const [loading, setLoading] = useState(true);
     const [stats, setStats] = useState({ recovered: 0, activeRisks: 0 });
+    const [negotiatingWith, setNegotiatingWith] = useState<number | null>(null);
 
     useEffect(() => {
         const fetchCustomers = async () => {
@@ -188,6 +190,14 @@ export default function DashboardPage() {
                                             {getRiskBadge(customer.risk_category)}
                                         </TableCell>
                                         <TableCell className="text-right">
+                                            <Button
+                                                className="mr-3 bg-purple-100 text-purple-700 hover:bg-purple-200 shadow-sm border border-purple-200 font-bold"
+                                                size="sm"
+                                                onClick={() => setNegotiatingWith(customer.id)}
+                                            >
+                                                <Sparkles className="mr-2 h-3 w-3" />
+                                                AI Plans
+                                            </Button>
                                             <Link href={`/customers/${customer.id}`}>
                                                 <Button
                                                     className="bg-brand-teal hover:bg-brand-navy text-white shadow-sm"
@@ -205,6 +215,13 @@ export default function DashboardPage() {
                     </div>
                 </CardContent>
             </Card>
-        </div>
+
+
+            <NegotiationModal
+                customerId={negotiatingWith}
+                isOpen={!!negotiatingWith}
+                onClose={() => setNegotiatingWith(null)}
+            />
+        </div >
     );
 }
