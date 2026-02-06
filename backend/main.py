@@ -5,7 +5,7 @@ Serves the XGBoost debt collection prediction model via REST API.
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 import joblib
 import pandas as pd
 import numpy as np
@@ -69,7 +69,15 @@ class PredictionResponse(BaseModel):
 class PlanGenerationRequest(BaseModel):
     amount_due: int = Field(..., gt=0, description="Amount due in INR")
     risk_score: float = Field(..., ge=0, le=100, description="Risk score percentage (0-100)")
-    income: int = Field(..., gt=0, description="Estimated annual income in INR")
+    income: int = Field(..., ge=0, description="Estimated annual income in INR")
+
+    @field_validator('income')
+    @classmethod
+    def ensure_non_zero_income(cls, v):
+        """Ensure income is never zero to prevent division errors."""
+        if v == 0:
+            return 100000  # Default fallback income
+        return v
 
     class Config:
         json_schema_extra = {
@@ -265,11 +273,13 @@ async def generate_payment_plans(request: PlanGenerationRequest):
         )
         
         # Customer context for reference
+        # Safety check: ensure income is never zero for division
+        safe_income = max(request.income, 1)
         customer_context = {
             "amount_due": amount_due,
             "risk_score": request.risk_score,
             "income": request.income,
-            "debt_to_income_ratio": round((amount_due / request.income) * 100, 2)
+            "debt_to_income_ratio": round((amount_due / safe_income) * 100, 2)
         }
         
         return PlanGenerationResponse(

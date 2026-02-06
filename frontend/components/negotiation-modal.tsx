@@ -41,33 +41,63 @@ export function NegotiationModal({
     const [copied, setCopied] = useState(false);
     const [open, setOpen] = useState(false);
 
+    // Helper function to sanitize numeric inputs
+    const sanitizeNumericInput = (value: number | string): number => {
+        if (typeof value === "number") return value;
+        // Remove ₹, commas, %, and other non-numeric characters except decimal point
+        const cleaned = String(value).replace(/[₹,\s%]/g, "");
+        const parsed = parseFloat(cleaned);
+        return isNaN(parsed) ? 0 : parsed;
+    };
+
     const fetchPlans = async () => {
         setLoading(true);
         setError("");
 
         try {
-            const response = await fetch("http://localhost:8000/generate-plans", {
+            // Use environment variable for API URL with fallback
+            const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+            // Sanitize inputs before sending
+            const sanitizedData = {
+                amount_due: sanitizeNumericInput(amountDue),
+                risk_score: sanitizeNumericInput(riskScore),
+                income: sanitizeNumericInput(income),
+            };
+
+            console.log("Sending request to:", `${API_URL}/generate-plans`);
+            console.log("Request data:", sanitizedData);
+
+            const response = await fetch(`${API_URL}/generate-plans`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({
-                    amount_due: amountDue,
-                    risk_score: riskScore,
-                    income: income,
-                }),
+                body: JSON.stringify(sanitizedData),
             });
 
+            console.log("Response status:", response.status);
+
             if (!response.ok) {
-                throw new Error("Failed to generate payment plans");
+                const errorText = await response.text();
+                console.error("API Error Response:", errorText);
+                throw new Error(`Failed to generate payment plans: ${response.status}`);
             }
 
             const data = await response.json();
+            console.log("Response data:", data);
+
+            if (!data.plans || data.plans.length === 0) {
+                throw new Error("No plans returned from API");
+            }
+
             setPlans(data.plans);
             setSelectedPlan(data.plans[0]); // Auto-select first plan
         } catch (err) {
+            const errorMessage = err instanceof Error ? err.message : "Unknown error";
             setError("Unable to generate plans. Please ensure the backend is running.");
-            console.error(err);
+            console.error("API Error:", errorMessage);
+            console.error("Full error:", err);
         } finally {
             setLoading(false);
         }
@@ -164,8 +194,8 @@ export function NegotiationModal({
                                     className={`cursor-pointer border-2 transition-all ${getPlanBorder(
                                         plan.plan_type
                                     )} ${selectedPlan?.plan_type === plan.plan_type
-                                            ? "ring-2 ring-offset-2 ring-brand-teal"
-                                            : ""
+                                        ? "ring-2 ring-offset-2 ring-brand-teal"
+                                        : ""
                                         }`}
                                     onClick={() => setSelectedPlan(plan)}
                                 >

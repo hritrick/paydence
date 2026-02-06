@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2, AlertCircle } from "lucide-react";
-import { signup } from "./actions";
+import { signup } from "./signup-actions";
 
 export default function SignUpPage() {
     const [error, setError] = useState<string>("");
