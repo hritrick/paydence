@@ -37,7 +37,7 @@ export function Sidebar() {
     const pathname = usePathname();
 
     return (
-        <div className="fixed left-0 top-0 z-50 h-full w-64 border-r bg-white dark:bg-gray-950">
+        <div className="fixed left-0 top-0 z-50 h-full w-64 border-r bg-white ">
             {/* Logo Section */}
             <div className="flex items-center gap-3 border-b p-6">
                 <Image
@@ -48,7 +48,7 @@ export function Sidebar() {
                     className="h-12 w-12"
                 />
                 <div>
-                    <h1 className="text-xl font-bold text-brand-navy dark:text-white">
+                    <h1 className="text-xl font-bold text-brand-navy ">
                         Paydence
                     </h1>
                     <p className="text-xs text-gray-500">Debt Collection AI</p>
@@ -67,7 +67,7 @@ export function Sidebar() {
                             href={item.href}
                             className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${isActive
                                     ? "bg-brand-teal/10 text-brand-teal"
-                                    : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                                    : "text-gray-700 hover:bg-gray-100  "
                                 }`}
                         >
                             <Icon className="h-5 w-5" />
@@ -84,7 +84,7 @@ export function Sidebar() {
                         <span className="text-sm font-medium">AD</span>
                     </div>
                     <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900 dark:text-white">
+                        <p className="text-sm font-medium text-gray-900 ">
                             Admin User
                         </p>
                         <p className="text-xs text-gray-500">admin@paydence.ai</p>

@@ -31,7 +31,7 @@ export default function SettingsPage() {
         <div className="space-y-8">
             {/* Header */}
             <div>
-                <h1 className="text-3xl font-bold text-brand-navy dark:text-white">
+                <h1 className="text-3xl font-bold text-[#2B3674]">
                     Settings
                 </h1>
                 <p className="text-gray-500">
@@ -43,7 +43,7 @@ export default function SettingsPage() {
                 {/* Profile Section */}
                 <Card>
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-brand-navy dark:text-white">
+                        <CardTitle className="flex items-center gap-2 text-[#2B3674]">
                             <User className="h-5 w-5 text-brand-teal" />
                             Profile Information
                         </CardTitle>
@@ -88,7 +88,7 @@ export default function SettingsPage() {
                 {/* Notifications Section */}
                 <Card>
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-brand-navy dark:text-white">
+                        <CardTitle className="flex items-center gap-2 text-[#2B3674]">
                             <Bell className="h-5 w-5 text-brand-navy" />
                             Notifications
                         </CardTitle>
@@ -146,7 +146,7 @@ export default function SettingsPage() {
             {/* Risk Thresholds Section */}
             <Card>
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-brand-navy dark:text-white">
+                    <CardTitle className="flex items-center gap-2 text-[#2B3674]">
                         <Sliders className="h-5 w-5 text-yellow-500" />
                         Risk Score Thresholds
                     </CardTitle>
@@ -161,7 +161,7 @@ export default function SettingsPage() {
                             <Label htmlFor="high-risk-threshold" className="text-base font-medium">
                                 High Risk Threshold
                             </Label>
-                            <span className="rounded-md bg-red-100 px-3 py-1 text-sm font-semibold text-red-700 dark:bg-red-900/20">
+                            <span className="rounded-md bg-red-100 px-3 py-1 text-sm font-semibold text-red-700 ">
                                 Below {highRiskThreshold[0]}%
                             </span>
                         </div>
@@ -189,7 +189,7 @@ export default function SettingsPage() {
                             <Label htmlFor="low-risk-threshold" className="text-base font-medium">
                                 Low Risk Threshold
                             </Label>
-                            <span className="rounded-md bg-green-100 px-3 py-1 text-sm font-semibold text-green-700 dark:bg-green-900/20">
+                            <span className="rounded-md bg-green-100 px-3 py-1 text-sm font-semibold text-green-700 ">
                                 Above {lowRiskThreshold[0]}%
                             </span>
                         </div>
@@ -212,8 +212,8 @@ export default function SettingsPage() {
                     </div>
 
                     {/* Info Box */}
-                    <div className="rounded-lg bg-blue-50 p-4 dark:bg-blue-900/10">
-                        <p className="text-sm text-blue-900 dark:text-blue-200">
+                    <div className="rounded-lg bg-blue-50 p-4 ">
+                        <p className="text-sm text-blue-900 ">
                             <strong>Current Configuration:</strong> Customers with payment likelihood below{" "}
                             {highRiskThreshold[0]}% are <span className="font-semibold text-red-600">High Risk</span>,
                             between {highRiskThreshold[0]}% and {lowRiskThreshold[0]}% are{" "}

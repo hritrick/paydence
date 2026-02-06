@@ -4,11 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-    LayoutDashboard,
+    LayoutGrid, // Changed from LayoutDashboard
     Users,
-    TrendingUp,
+    BarChart3, // Changed from TrendingUp
     Settings,
 } from "lucide-react";
+import type { User } from "@supabase/supabase-js";
 
 import {
     Sidebar,
@@ -23,12 +24,13 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from "@/components/ui/sidebar";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const navigationItems = [
     {
         name: "Dashboard",
         href: "/dashboard",
-        icon: LayoutDashboard,
+        icon: LayoutGrid, // Updated icon
     },
     {
         name: "Customers",
@@ -38,7 +40,7 @@ const navigationItems = [
     {
         name: "Analytics",
         href: "/analytics",
-        icon: TrendingUp,
+        icon: BarChart3, // Updated icon
     },
     {
         name: "Settings",
@@ -47,43 +49,59 @@ const navigationItems = [
     },
 ];
 
-export function AppSidebar() {
+interface AppSidebarProps {
+    user: User | null;
+    onItemClick?: () => void;
+}
+
+export function AppSidebar({ user, onItemClick }: AppSidebarProps) {
     const pathname = usePathname();
     const { setOpen } = useSidebar();
 
+    // Generate user initials from full name
+    const getInitials = (fullName: string | undefined) => {
+        if (!fullName) return "U";
+        return fullName
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
+            .toUpperCase()
+            .substring(0, 2);
+    };
+
+    const userName = user?.user_metadata?.full_name || "User";
+    const userEmail = user?.email || "";
+    const userInitials = getInitials(user?.user_metadata?.full_name);
+
     return (
         <Sidebar
-            collapsible="icon"
-            onMouseEnter={() => setOpen(true)}
-            onMouseLeave={() => setOpen(false)}
+            collapsible="none"
+            className="bg-white border-r border-gray-100 h-screen"
         >
-            {/* Logo Header */}
-            <SidebarHeader className="p-4 group-data-[collapsible=icon]:p-2">
-                <div className="flex items-center gap-2 group-data-[collapsible=icon]:justify-center">
+            {/* Logo Header - Hidden on mobile, shown on desktop */}
+            <SidebarHeader className="p-4 hidden lg:block">
+                <div className="flex items-center gap-2">
                     <Image
                         src="/logo.png"
                         alt="Paydence"
                         width={32}
                         height={32}
-                        className="h-7 w-7 shrink-0 group-data-[collapsible=icon]:h-7 group-data-[collapsible=icon]:w-7"
+                        className="h-7 w-7 shrink-0"
                     />
-                    <div className="flex flex-col opacity-100 transition-opacity duration-200 group-data-[collapsible=icon]:hidden">
-                        <span className="text-xl font-bold leading-none tracking-tight">
-                            <span className="text-black dark:text-white">Pay</span>
-                            <span className="text-cyan-500">dence</span>
+                    <div className="flex flex-col opacity-100 transition-opacity duration-200">
+                        <span className="text-2xl font-bold leading-none tracking-tight font-sans">
+                            <span className="text-brand-navy">Pay</span>
+                            <span className="text-brand-teal">dence</span>
                         </span>
                     </div>
                 </div>
             </SidebarHeader>
 
             {/* Navigation Content */}
-            <SidebarContent>
+            <SidebarContent className="flex-1">
                 <SidebarGroup>
-                    <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">
-                        Navigation
-                    </SidebarGroupLabel>
                     <SidebarGroupContent>
-                        <SidebarMenu>
+                        <SidebarMenu className="gap-1">
                             {navigationItems.map((item) => {
                                 const isActive = pathname === item.href;
                                 const Icon = item.icon;
@@ -94,11 +112,28 @@ export function AppSidebar() {
                                             asChild
                                             isActive={isActive}
                                             tooltip={item.name}
-                                            className={isActive ? "bg-brand-teal/10 text-brand-teal" : ""}
+                                            onClick={onItemClick}
+                                            className={`h-14 transition-all duration-200 group relative hover:bg-transparent ${isActive
+                                                ? "bg-transparent"
+                                                : "bg-transparent"
+                                                }`}
                                         >
-                                            <Link href={item.href}>
-                                                <Icon className="h-7 w-7" />
-                                                <span>{item.name}</span>
+                                            <Link href={item.href} className="flex items-center gap-3 px-4 py-3">
+                                                {/* Active Indicator - Left Border */}
+                                                {isActive && (
+                                                    <div className="absolute left-0 h-full w-1.5 rounded-r-full bg-[#00BFA5]" />
+                                                )}
+
+                                                <Icon className={`h-5 w-5 ${isActive
+                                                    ? "text-[#00BFA5]"
+                                                    : "text-[#A3AED0] group-hover:text-[#00BFA5]"
+                                                    }`} />
+                                                <span className={`text-sm ${isActive
+                                                    ? "text-[#2B3674] font-bold"
+                                                    : "text-[#A3AED0] font-medium group-hover:text-[#2B3674]"
+                                                    }`}>
+                                                    {item.name}
+                                                </span>
                                             </Link>
                                         </SidebarMenuButton>
                                     </SidebarMenuItem>
@@ -109,30 +144,37 @@ export function AppSidebar() {
                 </SidebarGroup>
             </SidebarContent>
 
-            {/* Footer with Toggle and User Info */}
-            <SidebarFooter className="border-t">
-                {/* User Info */}
-                <div className="p-4 group-data-[collapsible=icon]:hidden">
-                    <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-navy text-white">
-                            <span className="text-sm font-medium">AD</span>
+            {/* Footer with User Info - Pushed to bottom */}
+            <SidebarFooter className="mt-auto border-t border-gray-100">
+                {user ? (
+                    <>
+                        {/* User Info */}
+                        <div className="p-2">
+                            <div className="flex items-center gap-2">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light-blue text-brand-indigo font-bold">
+                                    <span className="text-sm">{userInitials}</span>
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <p className="text-sm font-bold text-[#2B3674] truncate">
+                                        {userName}
+                                    </p>
+                                    <p className="text-xs text-[#A3AED0] truncate">{userEmail}</p>
+                                </div>
+                            </div>
                         </div>
-                        <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
-                                Admin User
-                            </p>
-                            <p className="text-xs text-gray-500 truncate">admin@paydence.ai</p>
+                    </>
+                ) : (
+                    // Skeleton loader if user is null
+                    <div className="p-4">
+                        <div className="flex items-center gap-3">
+                            <Skeleton className="h-10 w-10 rounded-full" />
+                            <div className="flex-1 space-y-2">
+                                <Skeleton className="h-4 w-24" />
+                                <Skeleton className="h-3 w-32" />
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                {/* Collapsed user icon */}
-                <div className="hidden p-2 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy text-white">
-                        <span className="text-sm font-medium">AD</span>
-                    </div>
-                </div>
-
+                )}
             </SidebarFooter>
         </Sidebar>
     );

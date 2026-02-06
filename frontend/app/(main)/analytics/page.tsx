@@ -1,260 +1,372 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import React, { useEffect, useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import {
-    LineChart,
-    Line,
+    Activity,
+    TrendingUp,
+    Target,
+    PhoneCall,
+    Download,
+    PieChart,
+    BarChart3,
+    ArrowDownRight
+} from "lucide-react";
+import {
     BarChart,
     Bar,
-    PieChart,
-    Pie,
-    Cell,
     XAxis,
     YAxis,
     CartesianGrid,
     Tooltip,
-    Legend,
     ResponsiveContainer,
+    AreaChart,
+    Area,
+    ScatterChart,
+    Scatter,
+    ZAxis,
+    ReferenceLine,
+    Cell,
+    PieChart as RePieChart,
+    Pie,
+    Legend
 } from "recharts";
-import { TrendingUp, MapPin, PieChartIcon } from "lucide-react";
 
-// Mock data for Recovery Rate Trend (last 6 months)
-const recoveryTrendData = [
-    { month: "Aug 2025", rate: 58 },
-    { month: "Sep 2025", rate: 62 },
-    { month: "Oct 2025", rate: 59 },
-    { month: "Nov 2025", rate: 65 },
-    { month: "Dec 2025", rate: 61 },
-    { month: "Jan 2026", rate: 67 },
-];
+// Interfaces for API response
+interface AnalyticsData {
+    kpis: {
+        total_active_debt: number;
+        recovery_rate: number;
+        avg_calls_per_case: number;
+        ai_accuracy: number;
+    };
+    risk_distribution: Array<{ name: string; value: number; color: string }>;
+    quadrant_data: Array<{
+        id: number;
+        name: string;
+        ability_score: number;
+        intent_score: number;
+        risk_category: string;
+    }>;
+    recovery_trends: Array<{ month: string; recovered: number; target: number }>;
+    action_distribution: Array<{ name: string; value: number }>;
+}
 
-// Mock data for Debt by Region (Indian cities)
-const debtByRegionData = [
-    { city: "Mumbai", debt: 45200000 },
-    { city: "Delhi", debt: 38500000 },
-    { city: "Bangalore", debt: 32800000 },
-    { city: "Hyderabad", debt: 28300000 },
-    { city: "Chennai", debt: 24700000 },
-    { city: "Kolkata", debt: 21500000 },
-];
-
-// Mock data for Risk Distribution
-const riskDistributionData = [
-    { name: "High Risk", value: 35, color: "#EF4444" },
-    { name: "Medium Risk", value: 42, color: "#EAB308" },
-    { name: "Low Risk", value: 23, color: "#22C55E" },
-];
-
-const formatINR = (value: number) => {
-    if (value >= 10000000) {
-        return `₹${(value / 10000000).toFixed(1)}Cr`;
-    } else if (value >= 100000) {
-        return `₹${(value / 100000).toFixed(1)}L`;
-    }
-    return `₹${value.toLocaleString('en-IN')}`;
+// Fallback data for when API is unavailable
+const FALLBACK_DATA: AnalyticsData = {
+    kpis: {
+        total_active_debt: 45000000,
+        recovery_rate: 72,
+        avg_calls_per_case: 3.2,
+        ai_accuracy: 89
+    },
+    risk_distribution: [
+        { name: "High Risk", value: 35, color: "#ef4444" },
+        { name: "Medium Risk", value: 45, color: "#f59e0b" },
+        { name: "Low Risk", value: 20, color: "#10b981" }
+    ],
+    quadrant_data: [
+        { id: 1, name: "Rahul S.", ability_score: 75, intent_score: 25, risk_category: "High Risk" },
+        { id: 2, name: "Priya P.", ability_score: 60, intent_score: 55, risk_category: "Medium Risk" },
+        { id: 3, name: "Amit V.", ability_score: 85, intent_score: 80, risk_category: "Low Risk" },
+        { id: 4, name: "Sneha I.", ability_score: 30, intent_score: 20, risk_category: "High Risk" },
+        { id: 5, name: "Vikram S.", ability_score: 90, intent_score: 85, risk_category: "Low Risk" },
+        { id: 6, name: "Anjali G.", ability_score: 45, intent_score: 60, risk_category: "Medium Risk" },
+        { id: 7, name: "Rajesh K.", ability_score: 80, intent_score: 30, risk_category: "High Risk" },
+        { id: 8, name: "Pooja R.", ability_score: 70, intent_score: 75, risk_category: "Low Risk" }
+    ],
+    recovery_trends: [
+        { month: "Jan", recovered: 850000, target: 900000 },
+        { month: "Feb", recovered: 920000, target: 950000 },
+        { month: "Mar", recovered: 1050000, target: 1000000 },
+        { month: "Apr", recovered: 1150000, target: 1100000 },
+        { month: "May", recovered: 1280000, target: 1200000 }
+    ],
+    action_distribution: [
+        { name: "SMS Reminder", value: 120 },
+        { name: "Call", value: 85 },
+        { name: "WhatsApp", value: 95 },
+        { name: "Legal Notice", value: 25 }
+    ]
 };
 
-export default function AnalyticsPage() {
+const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+
+const AnalyticsPage = () => {
+    const [data, setData] = useState<AnalyticsData | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const res = await fetch('http://localhost:8000/analytics/dashboard');
+                if (res.ok) {
+                    const json = await res.json();
+                    setData(json);
+                } else {
+                    // Use fallback data if API fails
+                    setData(FALLBACK_DATA);
+                }
+            } catch (err) {
+                console.error("API Error, using fallback data:", err);
+                setData(FALLBACK_DATA);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchData();
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="flex h-screen items-center justify-center">
+                <div className="text-center space-y-4">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+                    <p className="text-gray-500">Loading Intelligence Dashboard...</p>
+                </div>
+            </div>
+        );
+    }
+
+    if (!data) return null;
+
     return (
-        <div className="space-y-8">
+        <div className="space-y-8 animate-in fade-in duration-500">
+
             {/* Header */}
-            <div>
-                <h1 className="text-3xl font-bold text-brand-navy dark:text-white">
-                    Analytics
-                </h1>
-                <p className="text-gray-500">
-                    Executive insights and performance metrics
-                </p>
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div>
+                    <h1 className="text-3xl font-bold text-[#2B3674] flex items-center gap-3">
+                        Analytics
+                    </h1>
+                    <p className="text-gray-500 mt-2">
+                        Real-time oversight of debt collection performance and AI strategy.
+                    </p>
+                </div>
+                <Button className="bg-primary text-white hover:bg-primary/90 shadow-lg">
+                    <Download className="h-4 w-4" /> Download Report
+                </Button>
             </div>
 
-            {/* Summary Stats */}
-            <div className="grid gap-6 md:grid-cols-3">
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Outstanding</CardTitle>
-                        <MapPin className="h-4 w-4 text-gray-500" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold text-brand-navy">₹191Cr</div>
-                        <p className="text-xs text-gray-500">Across 6 major cities</p>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Avg Recovery Rate</CardTitle>
-                        <TrendingUp className="h-4 w-4 text-green-500" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold text-green-600">62%</div>
-                        <p className="text-xs text-gray-500">+5% from last quarter</p>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">High Risk Accounts</CardTitle>
-                        <PieChartIcon className="h-4 w-4 text-red-500" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold text-red-600">35%</div>
-                        <p className="text-xs text-gray-500">Require immediate action</p>
-                    </CardContent>
-                </Card>
+            {/* KPI Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <KPICard
+                    title="Total Active Debt"
+                    value={`₹${(data.kpis.total_active_debt / 10000000).toFixed(2)} Cr`}
+                    icon={Activity}
+                    trend="portfolio value"
+                    trendType="neutral"
+                />
+                <KPICard
+                    title="Recovery Rate"
+                    value={`${data.kpis.recovery_rate}%`}
+                    icon={TrendingUp}
+                    trend="+4.2% vs last month"
+                    trendType="positive"
+                />
+                <KPICard
+                    title="Avg Calls / Case"
+                    value={data.kpis.avg_calls_per_case.toString()}
+                    icon={PhoneCall}
+                    trend="▼ 12% efficient"
+                    trendType="positive"
+                />
+                <KPICard
+                    title="AI Accuracy"
+                    value={`${data.kpis.ai_accuracy}%`}
+                    icon={Target}
+                    trend="risk prediction"
+                    trendType="neutral"
+                />
             </div>
 
-            {/* Charts Grid */}
-            <div className="grid gap-6 md:grid-cols-2">
-                {/* Recovery Rate Trend */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-brand-navy dark:text-white">
-                            <TrendingUp className="h-5 w-5 text-brand-teal" />
-                            Recovery Rate Trend
-                        </CardTitle>
-                        <CardDescription>
-                            Monthly recovery percentage over the last 6 months
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <ResponsiveContainer width="100%" height={300}>
-                            <LineChart data={recoveryTrendData}>
-                                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                                <XAxis
-                                    dataKey="month"
-                                    tick={{ fill: "#6b7280", fontSize: 12 }}
-                                    tickLine={{ stroke: "#d1d5db" }}
-                                />
-                                <YAxis
-                                    tick={{ fill: "#6b7280", fontSize: 12 }}
-                                    tickLine={{ stroke: "#d1d5db" }}
-                                    domain={[0, 100]}
-                                    label={{ value: 'Recovery %', angle: -90, position: 'insideLeft', style: { fill: '#6b7280', fontSize: 12 } }}
-                                />
-                                <Tooltip
-                                    contentStyle={{
-                                        backgroundColor: "#fff",
-                                        border: "1px solid #e5e7eb",
-                                        borderRadius: "8px",
-                                    }}
-                                    formatter={(value: any) => [`${value}%`, "Recovery Rate"]}
-                                />
-                                <Line
-                                    type="monotone"
-                                    dataKey="rate"
-                                    stroke="#2AA9A8"
-                                    strokeWidth={3}
-                                    dot={{ fill: "#2AA9A8", r: 5 }}
-                                    activeDot={{ r: 7 }}
-                                />
-                            </LineChart>
-                        </ResponsiveContainer>
-                    </CardContent>
-                </Card>
+            {/* Main Visuals Grid - Bento Style */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-                {/* Debt by Region */}
-                <Card>
+                {/* 1. Strategic Quadrant (Scatter) - Large */}
+                <Card className="lg:col-span-8 shadow-md border-t-4 border-t-primary">
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-brand-navy dark:text-white">
-                            <MapPin className="h-5 w-5 text-brand-navy" />
-                            Debt by Region
+                        <CardTitle className="flex items-center gap-2">
+                            <Target className="h-5 w-5 text-gray-500" />
+                            Strategic Quadrant Analysis
                         </CardTitle>
                         <CardDescription>
-                            Outstanding debt distribution across major Indian cities
+                            Mapping customers by <strong>Financial Ability</strong> vs <strong>Willingness to Pay</strong>.
                         </CardDescription>
                     </CardHeader>
-                    <CardContent>
-                        <ResponsiveContainer width="100%" height={300}>
-                            <BarChart data={debtByRegionData} layout="horizontal">
-                                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                    <CardContent className="h-[400px]">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+                                <CartesianGrid strokeDasharray="3 3" />
                                 <XAxis
                                     type="number"
-                                    tick={{ fill: "#6b7280", fontSize: 12 }}
-                                    tickLine={{ stroke: "#d1d5db" }}
-                                    tickFormatter={formatINR}
+                                    dataKey="ability_score"
+                                    name="Ability"
+                                    label={{ value: 'Financial Ability (0-100)', position: 'bottom', offset: 0 }}
+                                    domain={[0, 100]}
                                 />
                                 <YAxis
-                                    type="category"
-                                    dataKey="city"
-                                    tick={{ fill: "#6b7280", fontSize: 12 }}
-                                    tickLine={{ stroke: "#d1d5db" }}
-                                    width={80}
+                                    type="number"
+                                    dataKey="intent_score"
+                                    name="Intent"
+                                    label={{ value: 'Willingness to Pay', angle: -90, position: 'left' }}
+                                    domain={[0, 100]}
                                 />
                                 <Tooltip
-                                    contentStyle={{
-                                        backgroundColor: "#fff",
-                                        border: "1px solid #e5e7eb",
-                                        borderRadius: "8px",
+                                    cursor={{ strokeDasharray: '3 3' }}
+                                    content={({ active, payload }) => {
+                                        if (active && payload && payload.length) {
+                                            const d = payload[0].payload;
+                                            return (
+                                                <div className="bg-[#2B3674] p-3 border rounded shadow-lg ">
+                                                    <p className="font-bold text-white">{d.name}</p>
+                                                    <p className="text-sm text-white">Risk: {d.risk_category}</p>
+                                                    <p className="text-xs text-white">Ability: {d.ability_score} | Intent: {d.intent_score}</p>
+                                                </div>
+                                            );
+                                        }
+                                        return null;
                                     }}
-                                    formatter={(value: any) => [formatINR(value), "Outstanding Debt"]}
                                 />
-                                <Bar dataKey="debt" fill="#1E3A5F" radius={[0, 4, 4, 0]} />
+                                {/* Quadrant Dividers */}
+                                <ReferenceLine x={50} stroke="#cbd5e1" strokeWidth={2} />
+                                <ReferenceLine y={50} stroke="#cbd5e1" strokeWidth={2} />
+
+                                {/* Labels for Quadrants */}
+                                <Scatter name="Customers" data={data.quadrant_data} fill="#8884d8">
+                                    {data.quadrant_data.map((entry, index) => (
+                                        <Cell
+                                            key={`cell-${index}`}
+                                            fill={entry.risk_category === 'High Risk' ? '#ef4444' : entry.risk_category === 'Medium Risk' ? '#f59e0b' : '#10b981'}
+                                        />
+                                    ))}
+                                </Scatter>
+                            </ScatterChart>
+                        </ResponsiveContainer>
+
+                        {/* Overlay Labels for Quadrants - Absolute positioning would be ideal, using simple CSS grid here for demo */}
+                        <div className="grid grid-cols-2 text-xs font-bold text-gray-400 text-center mt-[-435px] h-[450px] pointer-events-none relative z-0 opacity-50">
+                            <div className="flex items-start justify-start p-4">DISTRESSED<br />(Cant Pay)</div>
+                            <div className="flex items-start justify-end p-4">PRIME<br />RECOVERY</div>
+                            <div className="flex items-end justify-start p-4">LOST CAUSE</div>
+                            <div className="flex items-end justify-end p-4">LAZY PAYERS<br />(Wont Pay)</div>
+                        </div>
+                    </CardContent>
+                </Card>
+
+                {/* 2. Risk Distribution (Bar) - Right Col */}
+                <Card className="lg:col-span-4 shadow-md">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <BarChart3 className="h-5 w-5 text-gray-500" />
+                            Risk Profile
+                        </CardTitle>
+                        <CardDescription>Portfolio Breakdown</CardDescription>
+                    </CardHeader>
+                    <CardContent className="h-[400px]">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <BarChart data={data.risk_distribution} layout="vertical" margin={{ left: 20 }}>
+                                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                                <XAxis type="number" hide />
+                                <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 12 }} />
+                                <Tooltip cursor={{ fill: 'transparent' }} />
+                                <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={40}>
+                                    {data.risk_distribution.map((entry, index) => (
+                                        <Cell key={`cell-${index}`} fill={entry.color} />
+                                    ))}
+                                </Bar>
                             </BarChart>
                         </ResponsiveContainer>
                     </CardContent>
                 </Card>
-            </div>
 
-            {/* Risk Distribution Pie Chart */}
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-brand-navy dark:text-white">
-                        <PieChartIcon className="h-5 w-5 text-yellow-500" />
-                        Risk Distribution
-                    </CardTitle>
-                    <CardDescription>
-                        Breakdown of customer accounts by risk category
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="flex flex-col items-center md:flex-row md:justify-around">
-                        <ResponsiveContainer width="100%" height={350}>
-                            <PieChart>
+                {/* 3. Recovery Trends (Area) - Bottom Left */}
+                <Card className="lg:col-span-7 shadow-md">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <TrendingUp className="h-5 w-5 text-gray-500" />
+                            Recovery Trajectory
+                        </CardTitle>
+                        <CardDescription>Projected vs Actual Collections</CardDescription>
+                    </CardHeader>
+                    <CardContent className="h-[300px]">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <AreaChart data={data.recovery_trends} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                                <defs>
+                                    <linearGradient id="colorRecovered" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="5%" stopColor="#0d9488" stopOpacity={0.3} />
+                                        <stop offset="95%" stopColor="#0d9488" stopOpacity={0} />
+                                    </linearGradient>
+                                </defs>
+                                <XAxis dataKey="month" />
+                                <YAxis tickFormatter={(val) => `₹${val / 1000}k`} />
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                                <Tooltip formatter={(value: any) => `₹${Number(value).toLocaleString()}`} />
+                                <Legend />
+                                <Area type="monotone" dataKey="recovered" stroke="#0d9488" fillOpacity={1} fill="url(#colorRecovered)" name="Actual Recovered" />
+                                <Area type="monotone" dataKey="target" stroke="#94a3b8" fill="transparent" strokeDasharray="5 5" name="Target" />
+                            </AreaChart>
+                        </ResponsiveContainer>
+                    </CardContent>
+                </Card>
+
+                {/* 4. Action Distribution (Donut) - Bottom Right */}
+                <Card className="lg:col-span-5 shadow-md">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <PieChart className="h-5 w-5 text-gray-500" />
+                            Strategy Deployment
+                        </CardTitle>
+                        <CardDescription>AI Recommended Actions</CardDescription>
+                    </CardHeader>
+                    <CardContent className="h-[300px]">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <RePieChart>
                                 <Pie
-                                    data={riskDistributionData}
+                                    data={data.action_distribution}
                                     cx="50%"
                                     cy="50%"
-                                    labelLine={false}
-                                    label={({ name, percent }) => `${name}: ${((percent ?? 0) * 100).toFixed(0)}%`}
-                                    outerRadius={120}
+                                    innerRadius={60}
+                                    outerRadius={80}
                                     fill="#8884d8"
+                                    paddingAngle={5}
                                     dataKey="value"
                                 >
-                                    {riskDistributionData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={entry.color} />
+                                    {data.action_distribution.map((entry, index) => (
+                                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                     ))}
                                 </Pie>
-                                <Tooltip
-                                    contentStyle={{
-                                        backgroundColor: "#fff",
-                                        border: "1px solid #e5e7eb",
-                                        borderRadius: "8px",
-                                    }}
-                                    formatter={(value: any) => [`${value}%`, "Percentage"]}
-                                />
-                            </PieChart>
+                                <Tooltip />
+                                <Legend layout="vertical" verticalAlign="middle" align="right" />
+                            </RePieChart>
                         </ResponsiveContainer>
+                    </CardContent>
+                </Card>
 
-                        {/* Legend */}
-                        <div className="mt-6 space-y-4 md:mt-0">
-                            {riskDistributionData.map((item) => (
-                                <div key={item.name} className="flex items-center gap-3">
-                                    <div
-                                        className="h-4 w-4 rounded-sm"
-                                        style={{ backgroundColor: item.color }}
-                                    />
-                                    <div>
-                                        <div className="font-medium text-brand-navy dark:text-white">
-                                            {item.name}
-                                        </div>
-                                        <div className="text-sm text-gray-500">{item.value}% of accounts</div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
+            </div>
         </div>
     );
-}
+};
+
+// Helper Component for KPI Cards
+const KPICard = ({ title, value, icon: Icon, trend, trendType }: { title: string, value: string, icon: any, trend: string, trendType: 'positive' | 'negative' | 'neutral' }) => {
+    return (
+        <Card className="shadow-sm hover:shadow-md transition-shadow">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-gray-500">{title}</CardTitle>
+                <Icon className="h-4 w-4 text-gray-400" />
+            </CardHeader>
+            <CardContent>
+                <div className="text-2xl font-bold text-[#2B3674]">{value}</div>
+                <p className={`text-xs mt-1 ${trendType === 'positive' ? 'text-green-600' :
+                    trendType === 'negative' ? 'text-red-600' : 'text-gray-500'
+                    }`}>
+                    {trend}
+                </p>
+            </CardContent>
+        </Card>
+    );
+};
+
+export default AnalyticsPage;

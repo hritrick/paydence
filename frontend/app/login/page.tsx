@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -83,6 +84,16 @@ export default function LoginPage() {
                             )}
                         </Button>
                     </form>
+
+                    <div className="mt-4 text-center text-sm">
+                        <span className="text-gray-600">Don't have an account? </span>
+                        <Link
+                            href="/signup"
+                            className="text-brand-teal hover:text-brand-navy font-medium"
+                        >
+                            Sign Up
+                        </Link>
+                    </div>
                 </CardContent>
             </Card>
         </div>

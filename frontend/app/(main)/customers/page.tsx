@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
     Table,
@@ -20,25 +20,187 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { Search, Eye } from "lucide-react";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+} from "@/components/ui/hover-card";
+import { Search, Eye, Sparkles, ArrowUpDown, Loader2, Scale } from "lucide-react";
+import { NegotiationModal } from "@/components/negotiation-modal";
 
-// Mock Indian customer data
-const allCustomers = [
-    { id: 1, name: "Rahul Sharma", amount_due: 350000, days_overdue: 120, risk: "High", risk_score: 7.7 },
-    { id: 2, name: "Priya Patel", amount_due: 108000, days_overdue: 45, risk: "Medium", risk_score: 42.3 },
-    { id: 3, name: "Amit Verma", amount_due: 45000, days_overdue: 15, risk: "Low", risk_score: 76.4 },
-    { id: 4, name: "Sneha Iyer", amount_due: 378000, days_overdue: 95, risk: "High", risk_score: 18.2 },
-    { id: 5, name: "Priyank Patel", amount_due: 765000, days_overdue: 180, risk: "High", risk_score: 5.9 },
-    { id: 6, name: "Anjali Nair", amount_due: 225000, days_overdue: 60, risk: "Medium", risk_score: 51.2 },
-    { id: 7, name: "Rajesh Kumar", amount_due: 89000, days_overdue: 25, risk: "Low", risk_score: 82.1 },
-    { id: 8, name: "Kavita Singh", amount_due: 450000, days_overdue: 110, risk: "High", risk_score: 12.4 },
-    { id: 9, name: "Vikram Reddy", amount_due: 156000, days_overdue: 50, risk: "Medium", risk_score: 48.6 },
-    { id: 10, name: "Pooja Desai", amount_due: 67000, days_overdue: 20, risk: "Low", risk_score: 79.3 },
-    { id: 11, name: "Sanjay Gupta", amount_due: 520000, days_overdue: 135, risk: "High", risk_score: 9.1 },
-    { id: 12, name: "Deepika Malhotra", amount_due: 198000, days_overdue: 55, risk: "Medium", risk_score: 45.8 },
-    { id: 13, name: "Arjun Chopra", amount_due: 73000, days_overdue: 18, risk: "Low", risk_score: 84.5 },
-    { id: 14, name: "Neha Banerjee", amount_due: 412000, days_overdue: 100, risk: "High", risk_score: 15.7 },
-    { id: 15, name: "Rohan Agarwal", amount_due: 285000, days_overdue: 70, risk: "Medium", risk_score: 38.9 },
+interface Customer {
+    id: number;
+    name: string;
+    amount_due: number;
+    days_overdue: number;
+    missed_payments: number;
+    response_rate: string;
+    income: number;
+    last_payment_amount?: number;
+    calls_made?: number;
+    risk_score: number;
+    risk_category: string;
+    risk_factors: string[];
+    recommended_action: string;
+    sub_segment?: string | null;
+    sub_segment_reasoning?: string[];
+}
+
+// Fallback data for demo purposes
+const FALLBACK_CUSTOMERS: Customer[] = [
+    {
+        id: 1,
+        name: "Rahul Sharma",
+        amount_due: 350000,
+        days_overdue: 120,
+        missed_payments: 3,
+        response_rate: "Low",
+        income: 800000,
+        risk_score: 85,
+        risk_category: "High Risk",
+        risk_factors: ["High DTI", "Missed 3 Payments"],
+        recommended_action: "Legal Notice",
+        sub_segment: "WONT_PAY",
+        sub_segment_reasoning: ["Ghosting calls", "High Income"]
+    },
+    {
+        id: 2,
+        name: "Priya Patel",
+        amount_due: 120000,
+        days_overdue: 45,
+        missed_payments: 1,
+        response_rate: "Medium",
+        income: 1200000,
+        risk_score: 45,
+        risk_category: "Medium Risk",
+        risk_factors: ["Occasional Delays"],
+        recommended_action: "WhatsApp Reminder",
+        sub_segment: "CANT_PAY",
+        sub_segment_reasoning: ["Medical Emergency", "Promised Payment"]
+    },
+    {
+        id: 3,
+        name: "Amit Verma",
+        amount_due: 45000,
+        days_overdue: 15,
+        missed_payments: 0,
+        response_rate: "High",
+        income: 1500000,
+        risk_score: 20,
+        risk_category: "Low Risk",
+        risk_factors: ["Late Fees Only"],
+        recommended_action: "No Action",
+        sub_segment: null
+    },
+    {
+        id: 4,
+        name: "Sneha Iyer",
+        amount_due: 500000,
+        days_overdue: 180,
+        missed_payments: 6,
+        response_rate: "None",
+        income: 600000,
+        risk_score: 92,
+        risk_category: "High Risk",
+        risk_factors: ["Unreachable", "Defaulted Previously"],
+        recommended_action: "Legal Action",
+        sub_segment: "WONT_PAY",
+        sub_segment_reasoning: ["Intentional Default"]
+    },
+    {
+        id: 5,
+        name: "Vikram Singh",
+        amount_due: 25000,
+        days_overdue: 5,
+        missed_payments: 0,
+        response_rate: "High",
+        income: 900000,
+        risk_score: 10,
+        risk_category: "Low Risk",
+        risk_factors: [],
+        recommended_action: "No Action",
+        sub_segment: null
+    },
+    {
+        id: 6,
+        name: "Anjali Gupta",
+        amount_due: 210000,
+        days_overdue: 60,
+        missed_payments: 2,
+        response_rate: "Medium",
+        income: 500000,
+        risk_score: 65,
+        risk_category: "Medium Risk",
+        risk_factors: ["Job Loss"],
+        recommended_action: "Restructuring",
+        sub_segment: "CANT_PAY",
+        sub_segment_reasoning: ["Unemployed", "Willing to Pay"]
+    },
+    {
+        id: 7,
+        name: "Rajesh Kumar",
+        amount_due: 850000,
+        days_overdue: 210,
+        missed_payments: 8,
+        response_rate: "Low",
+        income: 2000000,
+        risk_score: 95,
+        risk_category: "High Risk",
+        risk_factors: ["Assets Hidden", "Frequent Defaulter"],
+        recommended_action: "Seizure",
+        sub_segment: "WONT_PAY",
+        sub_segment_reasoning: ["Strategic Defaulter"]
+    },
+    {
+        id: 8,
+        name: "Pooja Reddy",
+        amount_due: 15000,
+        days_overdue: 2,
+        missed_payments: 0,
+        response_rate: "High",
+        income: 750000,
+        risk_score: 15,
+        risk_category: "Low Risk",
+        risk_factors: [],
+        recommended_action: "SMS Reminder",
+        sub_segment: null
+    },
+    {
+        id: 9,
+        name: "Manish Malhotra",
+        amount_due: 67000,
+        days_overdue: 30,
+        missed_payments: 1,
+        response_rate: "Medium",
+        income: 1100000,
+        risk_score: 35,
+        risk_category: "Medium Risk",
+        risk_factors: ["Forgetful"],
+        recommended_action: "Call Reminder",
+        sub_segment: "CANT_PAY",
+        sub_segment_reasoning: ["Cash Flow Issue"]
+    },
+    {
+        id: 10,
+        name: "Suresh Raina",
+        amount_due: 125000,
+        days_overdue: 90,
+        missed_payments: 3,
+        response_rate: "Low",
+        income: 400000,
+        risk_score: 75,
+        risk_category: "High Risk",
+        risk_factors: ["High Expenses"],
+        recommended_action: "Settlement",
+        sub_segment: "CANT_PAY",
+        sub_segment_reasoning: ["Overleveraged"]
+    }
 ];
 
 const formatINR = (amount: number) => {
@@ -50,40 +212,167 @@ const formatINR = (amount: number) => {
 };
 
 export default function CustomersPage() {
+    const [customers, setCustomers] = useState<Customer[]>([]);
+    const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
     const [filterRisk, setFilterRisk] = useState("all");
-
-    // Filter customers based on search and risk filter
-    const filteredCustomers = allCustomers.filter((customer) => {
-        const matchesSearch = customer.name.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesFilter = filterRisk === "all" || customer.risk.toLowerCase() === filterRisk.toLowerCase();
-        return matchesSearch && matchesFilter;
+    const [sortConfig, setSortConfig] = useState<{ key: string; direction: 'asc' | 'desc' }>({
+        key: 'risk_score',
+        direction: 'desc' // Default: highest risk first
     });
 
-    const getRiskBadge = (risk: string) => {
-        if (risk === "High") {
-            return <Badge className="bg-red-500 text-white hover:bg-red-600">High Risk</Badge>;
-        } else if (risk === "Low") {
-            return <Badge className="bg-green-500 text-white hover:bg-green-600">Low Risk</Badge>;
-        } else {
-            return <Badge className="bg-yellow-500 text-white hover:bg-yellow-600">Medium Risk</Badge>;
+    useEffect(() => {
+        fetchCustomers();
+    }, []);
+
+    const fetchCustomers = async () => {
+        setLoading(true);
+        try {
+            const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+            const response = await fetch(`${API_URL}/customers`);
+
+            if (!response.ok) {
+                console.warn("API failed, using fallback data");
+                setCustomers(FALLBACK_CUSTOMERS);
+                return;
+            }
+
+            const data = await response.json();
+            if (Array.isArray(data) && data.length > 0) {
+                setCustomers(data);
+            } else {
+                setCustomers(FALLBACK_CUSTOMERS);
+            }
+        } catch (error) {
+            console.error("Error fetching customers:", error);
+            setCustomers(FALLBACK_CUSTOMERS);
+        } finally {
+            setLoading(false);
         }
     };
 
+    // Filter customers based on search and risk filter
+    const filteredCustomers = customers.filter((customer) => {
+        const matchesSearch = customer.name.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesFilter = filterRisk === "all" ||
+            customer.risk_category.toLowerCase().replace(" risk", "") === filterRisk.toLowerCase();
+        return matchesSearch && matchesFilter;
+    });
+
+    // Sort customers
+    const sortedCustomers = useMemo(() => {
+        const sorted = [...filteredCustomers];
+        sorted.sort((a, b) => {
+            const aValue = a[sortConfig.key as keyof Customer];
+            const bValue = b[sortConfig.key as keyof Customer];
+
+            if (typeof aValue === 'number' && typeof bValue === 'number') {
+                return sortConfig.direction === 'asc' ? aValue - bValue : bValue - aValue;
+            }
+
+            return 0;
+        });
+        return sorted;
+    }, [filteredCustomers, sortConfig]);
+
+    const handleSort = (key: string) => {
+        setSortConfig(prev => ({
+            key,
+            direction: prev.key === key && prev.direction === 'desc' ? 'asc' : 'desc'
+        }));
+    };
+
+    const getRiskBadge = (risk: string, score: number) => {
+        if (risk === "High Risk") {
+            return (
+                <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200 hover:bg-red-100">
+                    {score}
+                </Badge>
+            );
+        } else if (risk === "Low Risk") {
+            return (
+                <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 hover:bg-green-100">
+                    {score}
+                </Badge>
+            );
+        } else {
+            return (
+                <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200 hover:bg-yellow-100">
+                    {score}
+                </Badge>
+            );
+        }
+    };
+
+    const getSubSegmentBadge = (subSegment: string | null | undefined, reasoning: string[] = []) => {
+        if (!subSegment) return null;
+
+        if (subSegment === "CANT_PAY") {
+            return (
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Badge className="bg-teal-100 text-teal-700 border-teal-300 hover:bg-teal-200 cursor-help">
+                            🔧 Restructure
+                        </Badge>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                        <div className="space-y-2">
+                            <p className="font-semibold text-sm">Can't Pay - Ability Issue</p>
+                            <ul className="list-disc pl-4 text-xs space-y-1">
+                                {reasoning.map((r, i) => <li key={i}>{r}</li>)}
+                            </ul>
+                        </div>
+                    </TooltipContent>
+                </Tooltip>
+            );
+        }
+
+        if (subSegment === "WONT_PAY") {
+            return (
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Badge className="bg-gray-900 text-white border-red-600 hover:bg-gray-800 cursor-help">
+                            ⚖️ Legal Action
+                        </Badge>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                        <div className="space-y-2">
+                            <p className="font-semibold text-sm">Won't Pay - Intent Issue</p>
+                            <ul className="list-disc pl-4 text-xs space-y-1">
+                                {reasoning.map((r, i) => <li key={i}>{r}</li>)}
+                            </ul>
+                        </div>
+                    </TooltipContent>
+                </Tooltip>
+            );
+        }
+
+        return null;
+    };
+
     const getRiskStats = () => {
-        const high = allCustomers.filter(c => c.risk === "High").length;
-        const medium = allCustomers.filter(c => c.risk === "Medium").length;
-        const low = allCustomers.filter(c => c.risk === "Low").length;
+        const high = customers.filter(c => c.risk_category === "High Risk").length;
+        const medium = customers.filter(c => c.risk_category === "Medium Risk").length;
+        const low = customers.filter(c => c.risk_category === "Low Risk").length;
         return { high, medium, low };
     };
 
     const stats = getRiskStats();
 
+    if (loading) {
+        return (
+            <div className="flex items-center justify-center min-h-[400px]">
+                <Loader2 className="h-8 w-8 animate-spin text-brand-teal" />
+                <span className="ml-3 text-gray-600">Loading customers...</span>
+            </div>
+        );
+    }
+
     return (
         <div className="space-y-8">
             {/* Header */}
             <div>
-                <h1 className="text-3xl font-bold text-brand-navy dark:text-white">
+                <h1 className="text-3xl font-bold text-[#2B3674]">
                     Customers
                 </h1>
                 <p className="text-gray-500">
@@ -92,7 +381,7 @@ export default function CustomersPage() {
             </div>
 
             {/* Stats Cards */}
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-3">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle className="text-sm font-medium">High Risk</CardTitle>
@@ -128,8 +417,8 @@ export default function CustomersPage() {
             <Card>
                 <CardHeader>
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <CardTitle className="text-brand-navy dark:text-white">
-                            All Customers ({filteredCustomers.length})
+                        <CardTitle className="text-brand-navy">
+                            All Customers ({sortedCustomers.length})
                         </CardTitle>
 
                         <div className="flex flex-col gap-2 sm:flex-row">
@@ -160,44 +449,96 @@ export default function CustomersPage() {
                     </div>
                 </CardHeader>
                 <CardContent>
+                    {/* Table Wrapper with Horizontal Scroll for Mobile */}
                     <div className="overflow-x-auto">
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>Customer Name</TableHead>
-                                    <TableHead>Amount Due</TableHead>
-                                    <TableHead>Days Overdue</TableHead>
-                                    <TableHead>Risk Score</TableHead>
-                                    <TableHead>Risk Level</TableHead>
-                                    <TableHead className="text-right">Actions</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs whitespace-nowrap">Customer Name</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs whitespace-nowrap">Amount Due</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs whitespace-nowrap">Days Overdue</TableHead>
+                                    <TableHead
+                                        className="cursor-pointer hover:bg-gray-50 text-[10px] md:text-xs whitespace-nowrap"
+                                        onClick={() => handleSort('risk_score')}
+                                    >
+                                        <div className="flex items-center gap-2">
+                                            Risk Score
+                                            <ArrowUpDown className="h-3 w-3 md:h-4 md:w-4" />
+                                        </div>
+                                    </TableHead>
+                                    <TableHead className="text-[10px] md:text-xs whitespace-nowrap">Risk Level</TableHead>
+                                    <TableHead className="text-right text-[10px] md:text-xs whitespace-nowrap">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {filteredCustomers.length > 0 ? (
-                                    filteredCustomers.map((customer) => (
+                                {sortedCustomers.length > 0 ? (
+                                    sortedCustomers.map((customer) => (
                                         <TableRow key={customer.id}>
-                                            <TableCell className="font-medium">
+                                            <TableCell className="font-medium py-3 md:py-4 text-xs md:text-sm whitespace-nowrap">
                                                 {customer.name}
                                             </TableCell>
-                                            <TableCell className="whitespace-nowrap">
+                                            <TableCell className="whitespace-nowrap py-3 md:py-4 text-xs md:text-sm">
                                                 {formatINR(customer.amount_due)}
                                             </TableCell>
-                                            <TableCell>{customer.days_overdue} days</TableCell>
-                                            <TableCell>
-                                                <span className="text-sm font-medium">
-                                                    {customer.risk_score.toFixed(1)}%
-                                                </span>
+                                            <TableCell className="py-3 md:py-4 text-xs md:text-sm whitespace-nowrap">{customer.days_overdue} days</TableCell>
+                                            <TableCell className="py-3 md:py-4">
+                                                <HoverCard>
+                                                    <HoverCardTrigger asChild>
+                                                        <div className="cursor-help inline-block">
+                                                            {getRiskBadge(customer.risk_category, customer.risk_score)}
+                                                        </div>
+                                                    </HoverCardTrigger>
+                                                    <HoverCardContent className="w-80">
+                                                        <div className="space-y-3">
+                                                            <h4 className="font-semibold text-brand-navy">
+                                                                {customer.recommended_action}
+                                                            </h4>
+                                                            <div className="text-sm">
+                                                                <p className="font-medium mb-2 text-gray-700">
+                                                                    Risk Factors:
+                                                                </p>
+                                                                <ul className="list-disc pl-4 space-y-1 text-gray-600">
+                                                                    {customer.risk_factors.map((factor, i) => (
+                                                                        <li key={i}>{factor}</li>
+                                                                    ))}
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </HoverCardContent>
+                                                </HoverCard>
                                             </TableCell>
-                                            <TableCell>{getRiskBadge(customer.risk)}</TableCell>
-                                            <TableCell className="text-right">
-                                                <Button
-                                                    variant="ghost"
-                                                    size="sm"
-                                                    className="text-brand-teal hover:bg-brand-teal/10"
-                                                >
-                                                    <Eye className="mr-2 h-4 w-4" />
-                                                    View Profile
-                                                </Button>
+                                            <TableCell className="py-4">
+                                                <Badge variant="outline" className={
+                                                    customer.risk_category === "High Risk"
+                                                        ? "bg-red-50 text-red-700 border-red-200"
+                                                        : customer.risk_category === "Low Risk"
+                                                            ? "bg-green-50 text-green-700 border-green-200"
+                                                            : "bg-yellow-50 text-yellow-700 border-yellow-200"
+                                                }>
+                                                    {customer.risk_category}
+                                                </Badge>
+                                            </TableCell>
+                                            <TableCell className="text-right py-4">
+                                                <TooltipProvider>
+                                                    {/* View Profile - only action */}
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <Button
+                                                                variant="ghost"
+                                                                size="icon"
+                                                                className="h-8 w-8 text-primary hover:bg-primary/10"
+                                                                asChild
+                                                            >
+                                                                <a href={`/customers/${customer.id}`}>
+                                                                    <Eye className="h-4 w-4" />
+                                                                </a>
+                                                            </Button>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent>
+                                                            <p>View Profile</p>
+                                                        </TooltipContent>
+                                                    </Tooltip>
+                                                </TooltipProvider>
                                             </TableCell>
                                         </TableRow>
                                     ))
