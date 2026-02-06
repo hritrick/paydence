@@ -134,10 +134,10 @@ export default function DashboardPage() {
     const activeRisks = 23;
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-6 xs:space-y-8 p-4 xs:p-6 md:p-8">
             {/* Header */}
             <div>
-                <h1 className="text-3xl font-bold text-brand-navy dark:text-white">
+                <h1 className="text-2xl xs:text-3xl font-bold text-brand-navy dark:text-white">
                     Dashboard
                 </h1>
                 <p className="text-gray-500">
@@ -146,7 +146,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Top Stats Cards */}
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-4 xs:gap-6 grid-cols-1 xs:grid-cols-2">
                 <Card className="border-l-4 border-l-green-500">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle className="text-sm font-medium">
@@ -155,7 +155,7 @@ export default function DashboardPage() {
                         <IndianRupee className="h-5 w-5 text-green-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-3xl font-bold text-green-600">
+                        <div className="text-2xl xs:text-3xl font-bold text-green-600">
                             {totalRecovered}
                         </div>
                         <p className="text-xs text-gray-500">+12.5% from last month</p>
@@ -168,7 +168,7 @@ export default function DashboardPage() {
                         <AlertTriangle className="h-5 w-5 text-red-500" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-3xl font-bold text-red-600">{activeRisks}</div>
+                        <div className="text-2xl xs:text-3xl font-bold text-red-600">{activeRisks}</div>
                         <p className="text-xs text-gray-500">Customers requiring attention</p>
                     </CardContent>
                 </Card>
@@ -182,7 +182,7 @@ export default function DashboardPage() {
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <div className="overflow-x-auto">
+                    <div className="overflow-x-auto min-w-0">
                         <Table>
                             <TableHeader>
                                 <TableRow>
@@ -190,8 +190,8 @@ export default function DashboardPage() {
                                     <TableHead>Days Overdue</TableHead>
                                     <TableHead>Amount Due</TableHead>
                                     <TableHead>Calls Made</TableHead>
-                                    <TableHead>Last Payment</TableHead>
-                                    <TableHead>Annual Income</TableHead>
+                                    <TableHead className="hidden xs:table-cell">Last Payment</TableHead>
+                                    <TableHead className="hidden xs:table-cell">Annual Income</TableHead>
                                     <TableHead>Risk Score</TableHead>
                                     <TableHead>Action</TableHead>
                                 </TableRow>
@@ -211,10 +211,10 @@ export default function DashboardPage() {
                                                 {formatINR(customer.amount_due)}
                                             </TableCell>
                                             <TableCell>{customer.calls_made}</TableCell>
-                                            <TableCell className="whitespace-nowrap">
+                                            <TableCell className="hidden xs:table-cell whitespace-nowrap">
                                                 {formatINR(customer.last_payment_amount)}
                                             </TableCell>
-                                            <TableCell className="whitespace-nowrap">
+                                            <TableCell className="hidden xs:table-cell whitespace-nowrap">
                                                 {formatINR(customer.estimated_annual_income)}
                                             </TableCell>
                                             <TableCell>
