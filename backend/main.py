@@ -23,6 +23,14 @@ app.add_middleware(
     allow_headers=["*"],  # Allow all headers
 )
 
+@app.middleware("http")
+async def add_no_cache_header(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+    return response
+
 # Global variable to store the dataset
 DF_CUSTOMERS = None
 
@@ -235,12 +243,15 @@ async def get_customer_profile(customer_id: int):
     if DF_CUSTOMERS is None or DF_CUSTOMERS.empty:
         raise HTTPException(status_code=503, detail="Dataset not ready")
     
+    print(f"[DEBUG] Fetching Profile for ID: {customer_id}")
     customer = DF_CUSTOMERS[DF_CUSTOMERS['id'] == customer_id]
     
     if customer.empty:
+        print(f"[DEBUG] ID {customer_id} NOT FOUND")
         raise HTTPException(status_code=404, detail="Customer not found")
         
     row = customer.iloc[0]
+    print(f"[DEBUG] Found Customer: {row['customer_name']} (ID: {row['id']})")
     
     return CustomerProfile(
         id=row['id'],

@@ -87,6 +87,10 @@ export default function CustomerProfilePage() {
     useEffect(() => {
         if (!id) return;
 
+        // Reset state when ID changes to prevent showing previous customer data
+        setLoading(true);
+        setCustomer(null);
+
         const fetchData = async () => {
             try {
                 const profileRes = await fetch(`http://localhost:8000/api/customers/${id}`);
@@ -166,7 +170,7 @@ export default function CustomerProfilePage() {
                                         strokeWidth="12"
                                         fill="transparent"
                                         strokeDasharray={471}
-                                        strokeDashoffset={471 - (471 * Math.max(0, customer.risk_score - 5)) / 100}
+                                        strokeDashoffset={471 - (471 * customer.risk_score) / 100}
                                         strokeLinecap="round"
                                         className="transition-all duration-1000 ease-out"
                                     />
@@ -178,7 +182,7 @@ export default function CustomerProfilePage() {
                                     </defs>
                                 </svg>
                                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                    <span className="text-5xl font-black text-[#1A1A1A]">{Math.max(0, customer.risk_score - 5)}</span>
+                                    <span className="text-5xl font-black text-[#1A1A1A]">{customer.risk_score}</span>
                                     <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Risk Score</span>
                                 </div>
                             </div>

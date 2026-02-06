@@ -47,7 +47,7 @@ export default function DashboardPage() {
     useEffect(() => {
         const fetchCustomers = async () => {
             try {
-                const response = await fetch("http://localhost:8000/api/customers");
+                const response = await fetch(`http://localhost:8000/api/customers?_t=${new Date().getTime()}`);
                 if (!response.ok) throw new Error("Failed to fetch customers");
                 const data: CustomerSummary[] = await response.json();
 
