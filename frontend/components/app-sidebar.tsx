@@ -90,8 +90,8 @@ export function AppSidebar({ user }: AppSidebarProps) {
                     />
                     <div className="flex flex-col opacity-100 transition-opacity duration-200 group-data-[collapsible=icon]:hidden">
                         <span className="text-xl font-bold leading-none tracking-tight">
-                            <span className="text-black dark:text-white">Pay</span>
-                            <span className="text-cyan-500">dence</span>
+                            <span className="text-white">Pay</span>
+                            <span className="text-primary drop-shadow-[0_0_8px_rgba(0,229,255,0.5)]">dence</span>
                         </span>
                     </div>
                 </div>
@@ -100,7 +100,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
             {/* Navigation Content */}
             <SidebarContent>
                 <SidebarGroup>
-                    <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">
+                    <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden text-gray-400">
                         Navigation
                     </SidebarGroupLabel>
                     <SidebarGroupContent>
@@ -115,10 +115,13 @@ export function AppSidebar({ user }: AppSidebarProps) {
                                             asChild
                                             isActive={isActive}
                                             tooltip={item.name}
-                                            className={isActive ? "bg-brand-teal/10 text-brand-teal" : ""}
+                                            className={`transition-all duration-300 ${isActive
+                                                ? "bg-primary/20 text-primary shadow-[0_0_15px_rgba(0,229,255,0.3)] border-l-2 border-primary"
+                                                : "text-muted-foreground hover:text-white hover:bg-white/5"
+                                                }`}
                                         >
                                             <Link href={item.href}>
-                                                <Icon className="h-7 w-7" />
+                                                <Icon className={`h-5 w-5 ${isActive ? "text-primary drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]" : ""}`} />
                                                 <span>{item.name}</span>
                                             </Link>
                                         </SidebarMenuButton>

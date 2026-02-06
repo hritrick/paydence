@@ -16,17 +16,17 @@ export default async function MainLayout({
             <AppSidebar user={user} />
             <SidebarInset>
                 {/* Mobile-Only Header - Hidden on Desktop */}
-                <header className="flex h-14 items-center gap-4 border-b bg-white px-4 md:hidden dark:bg-gray-950">
-                    <SidebarTrigger className="h-7 w-7" />
+                <header className="flex h-14 items-center gap-4 border-b border-border bg-card px-4 md:hidden">
+                    <SidebarTrigger className="h-7 w-7 text-primary" />
                     <div className="flex items-center gap-2">
-                        <span className="text-lg font-bold text-black dark:text-white">
-                            Pay<span className="text-cyan-500">dence</span>
+                        <span className="text-lg font-bold text-white">
+                            Pay<span className="text-primary drop-shadow-[0_0_8px_rgba(0,229,255,0.5)]">dence</span>
                         </span>
                     </div>
                 </header>
 
                 {/* Main Content */}
-                <main className="flex-1 overflow-y-auto bg-gray-50 p-8 dark:bg-gray-900">
+                <main className="flex-1 overflow-y-auto bg-background bg-gradient-mesh p-8">
                     {children}
                 </main>
             </SidebarInset>

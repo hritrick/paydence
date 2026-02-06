@@ -37,9 +37,21 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --color-brand-teal: #2AA9A8;
-  --color-brand-navy: #1E3A5F;
+
+  /* Cyberpunk Brand Colors */
+  --color-brand-cyan: #00E5FF;
+  --color-brand-purple: #7C4DFF;
+  --color-brand-dark: #0B0E16;
+  --color-brand-card: #121624;
+  /* Legacy mapping for existing code */
+  --color-brand-teal: #00E5FF;
+  --color-brand-navy: #121624;
+
   --breakpoint-xs: 475px;
+
+  --shadow-neon-blue: 0 0 20px -5px rgba(0, 229, 255, 0.5);
+  --shadow-neon-purple: 0 0 20px -5px rgba(124, 77, 255, 0.5);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -49,73 +61,98 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
+/* 
+  Cyberpunk Fintech Theme 
+  Mode: Deep Dark Mode Only
+*/
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Base Colors - Deep Dark */
+  --background: #0B0E16;
+  --foreground: #FFFFFF;
+
+  /* Card / Surfaces */
+  --card: #121624;
+  --card-foreground: #FFFFFF;
+  --popover: #121624;
+  --popover-foreground: #FFFFFF;
+
+  /* Primary Accent - Neon Cyan */
+  --primary: #00E5FF;
+  --primary-foreground: #000000;
+
+  /* Secondary Accent - Neon Purple */
+  --secondary: #7C4DFF;
+  --secondary-foreground: #FFFFFF;
+
+  /* Muted / Neutral */
+  --muted: #1A1F35;
+  --muted-foreground: #A0AEC0;
+
+  /* Accent / States */
+  --accent: #1A1F35;
+  --accent-foreground: #00E5FF;
+
+  --destructive: #FF3B30;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #1E2538;
+  --input: #1E2538;
+  --ring: #00E5FF;
+
+  /* Charts */
+  --chart-1: #00E5FF;
+  --chart-2: #7C4DFF;
+  --chart-3: #2979FF;
+  --chart-4: #00B0FF;
+  --chart-5: #651FFF;
+
+  /* Sidebar */
+  --sidebar: #121624;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #00E5FF;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #1A1F35;
+  --sidebar-accent-foreground: #00E5FF;
+  --sidebar-border: #1E2538;
+  --sidebar-ring: #00E5FF;
 }
 
+/* Force dark theme variables even if .dark class is used, but ideally we just use :root since it's dark-only now */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #0B0E16;
+  --foreground: #FFFFFF;
+  --card: #121624;
+  --card-foreground: #FFFFFF;
+  --popover: #121624;
+  --popover-foreground: #FFFFFF;
+  --primary: #00E5FF;
+  --primary-foreground: #000000;
+  --secondary: #7C4DFF;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1A1F35;
+  --muted-foreground: #A0AEC0;
+  --accent: #1A1F35;
+  --accent-foreground: #00E5FF;
+  --destructive: #FF3B30;
+  --destructive-foreground: #FFFFFF;
+  --border: #1E2538;
+  --input: #1E2538;
+  --ring: #00E5FF;
+  --chart-1: #00E5FF;
+  --chart-2: #7C4DFF;
+  --chart-3: #2979FF;
+  --chart-4: #00B0FF;
+  --chart-5: #651FFF;
+  --sidebar: #121624;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #00E5FF;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #1A1F35;
+  --sidebar-accent-foreground: #00E5FF;
+  --sidebar-border: #1E2538;
+  --sidebar-ring: #00E5FF;
 }
 
 @layer base {
@@ -125,5 +162,17 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-mesh {
+    background: radial-gradient(circle at 50% 10%, rgba(124, 77, 255, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 0%, rgba(0, 229, 255, 0.1) 0%, transparent 30%),
+      var(--background);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
   }
 }
