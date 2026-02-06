@@ -1,0 +1,1001 @@
+customer_name,risk_score,risk_category,risk_explanation,recommended_action,days_overdue,amount_due,missed_payments,response_rate,partial_payment_flag,payment_consistency_score,calls_made
+Gaurav Kulkarni,58,Medium Risk,"Main drivers: 106 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,106,1838553,3,0.0,True,0.3539,21
+Ashok Malhotra,8,Low Risk,"Main drivers: 20 days overdue, Low payment consistency, Low response rate",Gentle reminder via SMS,20,4097657,0,0.7477,True,0.8689,19
+Harsh Das,79,High Risk,"Main drivers: 177 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,177,3050341,5,0.1319,True,0.4004,23
+Manish Kumar,74,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Priority call with escalation,160,1048504,5,0.7497,True,0.2266,10
+Aditya Chopra,11,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,6,4096810,0,0.102,True,0.9411,24
+Sanjay Gupta,41,Medium Risk,"Main drivers: 2 missed payments, 69 days overdue, Low payment consistency",Scheduled follow-up call,69,2114058,2,0.2676,True,0.4714,3
+Divya Mishra,60,Medium Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Scheduled follow-up call,126,1684843,4,0.6645,True,0.3869,5
+Priyanka Das,68,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,142,43701,4,0.3548,True,0.2953,0
+Divya Verma,82,High Risk,"Main drivers: 5 missed payments, 159 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,159,3238028,5,0.0,True,0.1853,19
+Riya Mishra,71,High Risk,"Main drivers: 147 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,147,1730610,4,0.657,True,0.0,22
+Priya Sinha,74,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,142,2189712,4,0.0164,True,0.1657,15
+Kritika Ghosh,81,High Risk,"Main drivers: 5 missed payments, 175 days overdue, Low payment consistency",Priority call with escalation,175,2348767,5,0.2563,True,0.2223,14
+Preeti Patel,65,High Risk,"Main drivers: 148 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,148,2623235,4,0.2232,True,0.5498,16
+Manish Sharma,77,High Risk,"Main drivers: 5 missed payments, 169 days overdue, Low payment consistency",Priority call with escalation,169,500036,5,0.6831,True,0.1997,7
+Deepika Mehta,74,High Risk,"Main drivers: 5 missed payments, 153 days overdue, Low payment consistency",Priority call with escalation,153,336304,5,0.2017,True,0.4181,11
+Riya Pillai,57,Medium Risk,"Main drivers: 119 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,119,2471616,3,0.1676,True,0.4359,21
+Kritika Bhat,70,High Risk,"Main drivers: 4 missed payments, 127 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,127,2719241,4,0.0,True,0.2222,20
+Yash Kapoor,69,High Risk,"Main drivers: 141 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,141,3442803,4,0.1804,True,0.2781,9
+Geeta Saxena,30,Low Risk,"Main drivers: 56 days overdue, Low response rate, Low payment consistency",Gentle reminder via SMS,56,1151953,1,0.2346,True,0.6372,14
+Meera Malhotra,84,High Risk,"Main drivers: 5 missed payments, 164 days overdue, Low payment consistency",Priority call with escalation,164,3970352,5,0.0302,True,0.1145,8
+Sachin Ghosh,24,Low Risk,"Main drivers: 57 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,57,3987702,1,0.843,True,0.6234,1
+Abhishek Menon,14,Low Risk,"Main drivers: Low payment consistency, 20 days overdue, Low response rate",Gentle reminder via SMS,20,4068175,0,0.6949,True,0.604,4
+Vishal Kulkarni,37,Medium Risk,"Main drivers: 81 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,81,335916,2,0.723,True,0.5381,5
+Amit Khan,36,Medium Risk,"Main drivers: 2 missed payments, 68 days overdue, Low payment consistency",Scheduled follow-up call,68,3606706,2,0.7316,True,0.4779,6
+Abhishek Kumar,69,High Risk,"Main drivers: 4 missed payments, 130 days overdue, Low payment consistency",Priority call with escalation,130,614409,4,0.1833,True,0.2267,20
+Manish Reddy,38,Medium Risk,"Main drivers: 86 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,86,1083135,2,0.6563,True,0.5734,24
+Gaurav Chauhan,76,High Risk,"Main drivers: 5 missed payments, 164 days overdue, Low payment consistency",Priority call with escalation,164,2998179,5,0.7499,True,0.1584,0
+Sneha Bhat,26,Low Risk,"Main drivers: Low payment consistency, 48 days overdue, 1 missed payments",Gentle reminder via SMS,48,1734690,1,0.6086,True,0.5749,22
+Neha Chauhan,63,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,146,3289772,4,0.7881,True,0.3155,6
+Vikram Mehta,52,Medium Risk,"Main drivers: 114 days overdue, 3 missed payments, Low response rate",Scheduled follow-up call,114,4166893,3,0.1587,True,0.644,19
+Krishna Patel,41,Medium Risk,"Main drivers: 88 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,88,412119,2,0.6119,True,0.4599,24
+Shreya Saxena,44,Medium Risk,"Main drivers: 84 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,84,4175769,2,0.1689,True,0.4921,11
+Sachin Saxena,68,High Risk,"Main drivers: 4 missed payments, 127 days overdue, Low payment consistency",Priority call with escalation,127,4329295,4,0.019,True,0.3265,15
+Rajesh Menon,70,High Risk,"Main drivers: 4 missed payments, 139 days overdue, Low payment consistency",Priority call with escalation,139,411732,4,0.0,True,0.3356,15
+Kavita Malhotra,75,High Risk,"Main drivers: 5 missed payments, 168 days overdue, Low payment consistency",Priority call with escalation,168,515079,5,0.8414,True,0.1997,10
+Akash Joshi,75,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Priority call with escalation,160,1959013,5,0.7021,True,0.1892,20
+Karan Iyer,83,High Risk,"Main drivers: 177 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,177,2632836,5,0.172,True,0.1743,3
+Shweta Das,57,Medium Risk,"Main drivers: 116 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,116,1141658,3,0.1974,True,0.4052,12
+Sneha Patel,61,High Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Priority call with escalation,126,1994209,4,0.8111,True,0.257,6
+Anjali Pandey,38,Medium Risk,"Main drivers: Low payment consistency, 70 days overdue, 2 missed payments",Scheduled follow-up call,70,4331626,2,0.78,True,0.3684,3
+Geeta Iyer,39,Medium Risk,"Main drivers: 85 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,85,665951,2,0.5905,True,0.538,14
+Pallavi Pillai,29,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 32 days overdue",Gentle reminder via SMS,32,20303,1,0.6438,True,0.2904,18
+Isha Mehta,41,Medium Risk,"Main drivers: 80 days overdue, Low payment consistency, 2 missed payments",Scheduled follow-up call,80,1219209,2,0.6286,True,0.3867,8
+Kritika Patel,80,High Risk,"Main drivers: 5 missed payments, 151 days overdue, Low payment consistency",Priority call with escalation,151,3488591,5,0.1878,True,0.1304,10
+Pooja Ghosh,38,Medium Risk,"Main drivers: 2 missed payments, 60 days overdue, Low payment consistency",Scheduled follow-up call,60,2375610,2,0.2958,True,0.547,7
+Priyanka Joshi,31,Medium Risk,"Main drivers: 2 missed payments, 60 days overdue, Low payment consistency",Scheduled follow-up call,60,4189303,2,0.8656,True,0.6118,0
+Varun Agarwal,55,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,97,1077199,3,0.0,True,0.4148,22
+Rohan Das,15,Low Risk,"Main drivers: Low payment consistency, 27 days overdue, Low response rate",Gentle reminder via SMS,27,4185224,0,0.59,True,0.6658,24
+Neha Chopra,30,Low Risk,"Main drivers: Low response rate, Low payment consistency, 42 days overdue",Gentle reminder via SMS,42,467298,1,0.131,True,0.5761,23
+Swati Mishra,81,High Risk,"Main drivers: 5 missed payments, 168 days overdue, Low payment consistency",Priority call with escalation,168,1056343,5,0.0364,True,0.2798,7
+Meera Rao,81,High Risk,"Main drivers: 5 missed payments, 166 days overdue, Low payment consistency",Priority call with escalation,166,114228,5,0.2424,True,0.1831,12
+Isha Malhotra,40,Medium Risk,"Main drivers: 85 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,85,1764692,2,0.6838,True,0.4637,21
+Krishna Sinha,81,High Risk,"Main drivers: 176 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,176,893056,5,0.3517,True,0.1921,3
+Lakshmi Bhat,11,Low Risk,"Main drivers: Low payment consistency, 16 days overdue, Low response rate",Gentle reminder via SMS,16,1739228,0,0.8537,True,0.6512,7
+Naveen Reddy,47,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low payment consistency",Scheduled follow-up call,97,1955793,3,0.8295,True,0.4073,2
+Ashok Malhotra,54,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low payment consistency",Scheduled follow-up call,97,1578123,3,0.1252,True,0.4124,8
+Naveen Sharma,35,Medium Risk,"Main drivers: 2 missed payments, 64 days overdue, Low payment consistency",Scheduled follow-up call,64,3288269,2,0.7121,True,0.511,1
+Suresh Kumar,37,Medium Risk,"Main drivers: 73 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,73,1735470,2,0.739,True,0.4815,1
+Vikram Sinha,40,Medium Risk,"Main drivers: 84 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,84,3349420,2,0.5913,True,0.4913,12
+Rahul Menon,17,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,4,57874,0,0.1483,True,0.625,14
+Kavita Sinha,15,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,1,1631572,0,0.1421,True,0.7112,22
+Sanjay Desai,16,Low Risk,"Main drivers: Low response rate, Low payment consistency, 21 days overdue",Gentle reminder via SMS,21,3229281,0,0.2852,True,0.708,11
+Karan Das,56,Medium Risk,"Main drivers: 111 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,111,2698784,3,0.3005,True,0.3385,3
+Akash Verma,29,Low Risk,"Main drivers: 56 days overdue, Low response rate, 1 missed payments",Gentle reminder via SMS,56,718662,1,0.1553,True,0.7529,7
+Ravi Kapoor,41,Medium Risk,"Main drivers: 2 missed payments, 65 days overdue, Low payment consistency",Scheduled follow-up call,65,479452,2,0.1464,True,0.5143,8
+Vikas Nair,38,Medium Risk,"Main drivers: 73 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,73,2148686,2,0.6157,True,0.4655,22
+Gaurav Mehta,49,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low payment consistency",Scheduled follow-up call,97,2601670,3,0.6952,True,0.3729,4
+Sunil Saxena,71,High Risk,"Main drivers: 143 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,143,451061,4,0.0,True,0.3321,23
+Rajesh Reddy,53,Medium Risk,"Main drivers: 111 days overdue, 3 missed payments, Low response rate",Pause outreach – potential contact fatigue detected,111,3343732,3,0.0164,True,0.619,19
+Kavita Menon,86,High Risk,"Main drivers: 178 days overdue, 5 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,178,3770675,5,0.0162,True,0.1259,17
+Nisha Sharma,59,Medium Risk,"Main drivers: 4 missed payments, 124 days overdue, Low payment consistency",Scheduled follow-up call,124,2270286,4,0.7931,True,0.356,10
+Megha Chopra,77,High Risk,"Main drivers: 5 missed payments, 166 days overdue, Low payment consistency",Priority call with escalation,166,497972,5,0.6097,True,0.1753,14
+Nikhil Ghosh,40,Medium Risk,"Main drivers: 85 days overdue, 2 missed payments, Low response rate",Pause outreach – potential contact fatigue detected,85,1132994,2,0.0,True,0.7924,21
+Divya Khan,44,Medium Risk,"Main drivers: 75 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,75,3090328,2,0.0254,True,0.5113,8
+Akash Menon,41,Medium Risk,"Main drivers: 87 days overdue, Low payment consistency, 2 missed payments",Scheduled follow-up call,87,4107064,2,0.7167,True,0.4129,16
+Swati Pandey,74,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Priority call with escalation,167,2626703,5,0.7723,True,0.2793,11
+Vivek Verma,17,Low Risk,"Main drivers: 37 days overdue, 1 missed payments, Low payment consistency",Gentle reminder via SMS,37,172038,1,0.8328,True,0.8177,6
+Rahul Verma,31,Medium Risk,"Main drivers: 58 days overdue, Low response rate, Low payment consistency",Scheduled follow-up call,58,3972735,1,0.2139,True,0.637,9
+Manoj Malhotra,64,High Risk,"Main drivers: 4 missed payments, 137 days overdue, Low payment consistency",Priority call with escalation,137,1383572,4,0.5496,True,0.3323,24
+Neha Verma,55,Medium Risk,"Main drivers: 3 missed payments, 98 days overdue, Low payment consistency",Scheduled follow-up call,98,2364874,3,0.145,True,0.3602,24
+Rahul Khan,35,Medium Risk,"Main drivers: 2 missed payments, Low payment consistency, 62 days overdue",Scheduled follow-up call,62,609530,2,0.8258,True,0.4576,9
+Lakshmi Chopra,24,Low Risk,"Main drivers: 48 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,48,3657966,1,0.7358,True,0.6408,12
+Neha Kumar,29,Low Risk,"Main drivers: Low response rate, Low payment consistency, 1 missed payments",Pause outreach – potential contact fatigue detected,31,1086833,1,0.0453,True,0.5939,18
+Vivek Reddy,64,High Risk,"Main drivers: 4 missed payments, 134 days overdue, Low payment consistency",Priority call with escalation,134,2586640,4,0.6159,True,0.2856,10
+Rohan Malhotra,17,Low Risk,"Main drivers: Low response rate, Low payment consistency, 20 days overdue",Gentle reminder via SMS,20,444423,0,0.2634,True,0.66,12
+Lakshmi Nair,14,Low Risk,"Main drivers: Low response rate, 19 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,19,1201929,0,0.0402,True,0.9149,20
+Arjun Desai,77,High Risk,"Main drivers: 5 missed payments, 153 days overdue, Low payment consistency",Priority call with escalation,153,332390,5,0.214,True,0.2624,7
+Simran Kumar,62,High Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Priority call with escalation,126,1673221,4,0.7894,True,0.2465,7
+Yash Kulkarni,34,Medium Risk,"Main drivers: 2 missed payments, 67 days overdue, Low payment consistency",Scheduled follow-up call,67,4077316,2,0.8918,True,0.5156,3
+Simran Iyer,49,Medium Risk,"Main drivers: 109 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,109,1665671,3,0.6781,True,0.482,14
+Ananya Khan,56,Medium Risk,"Main drivers: 115 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,115,147563,3,0.2828,True,0.4058,10
+Nikhil Kumar,68,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,142,792066,4,0.1949,True,0.3296,10
+Naveen Malhotra,57,Medium Risk,"Main drivers: 119 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,119,1563623,3,0.2823,True,0.352,0
+Harsh Pillai,44,Medium Risk,"Main drivers: 78 days overdue, 2 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,78,4064957,2,0.0938,True,0.5063,16
+Priyanka Rao,58,Medium Risk,"Main drivers: 115 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,115,606897,3,0.0292,True,0.4034,14
+Simran Kumar,54,Medium Risk,"Main drivers: 3 missed payments, 91 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,91,3950237,3,0.0,True,0.4581,19
+Abhishek Pandey,5,Low Risk,"Main drivers: Low response rate, 13 days overdue, Low payment consistency",Gentle reminder via SMS,13,781800,0,0.7807,True,0.9432,5
+Tanvi Patel,78,High Risk,"Main drivers: 5 missed payments, 154 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,154,2051999,5,0.0,True,0.3414,23
+Geeta Rao,66,High Risk,"Main drivers: 4 missed payments, 124 days overdue, Low payment consistency",Priority call with escalation,124,3531554,4,0.1239,True,0.3218,21
+Krishna Singh,74,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Priority call with escalation,167,3668985,5,0.487,True,0.4208,24
+Tanvi Saxena,23,Low Risk,"Main drivers: 57 days overdue, 1 missed payments, Low response rate",Gentle reminder via SMS,57,1911897,1,0.5679,True,0.8205,14
+Kritika Menon,13,Low Risk,"Main drivers: Low payment consistency, 27 days overdue, Low response rate",Gentle reminder via SMS,27,3585511,0,0.7791,True,0.684,8
+Shreya Ghosh,17,Low Risk,"Main drivers: Low response rate, Low payment consistency, 25 days overdue",Gentle reminder via SMS,25,1172950,0,0.2351,True,0.7322,13
+Sanjay Mehta,48,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,112,558148,3,0.6571,True,0.5999,17
+Vishal Saxena,40,Medium Risk,"Main drivers: 2 missed payments, 65 days overdue, Low payment consistency",Scheduled follow-up call,65,2782707,2,0.2385,True,0.5138,16
+Suresh Kumar,79,High Risk,"Main drivers: 5 missed payments, 152 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,152,2782939,5,0.0,True,0.2637,17
+Ravi Sharma,68,High Risk,"Main drivers: 4 missed payments, 130 days overdue, Low payment consistency",Priority call with escalation,130,1944740,4,0.1789,True,0.2596,4
+Vivek Ghosh,23,Low Risk,"Main drivers: 43 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,43,3443955,1,0.6989,True,0.672,19
+Aarti Rao,53,Medium Risk,"Main drivers: 3 missed payments, 96 days overdue, Low payment consistency",Scheduled follow-up call,96,2754226,3,0.1188,True,0.4523,19
+Sunil Verma,31,Medium Risk,"Main drivers: Low response rate, Low payment consistency, 41 days overdue",Scheduled follow-up call,41,3186326,1,0.0662,True,0.5648,8
+Gaurav Singh,8,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,5,1563510,0,0.6724,True,0.7972,10
+Kavita Kapoor,84,High Risk,"Main drivers: 5 missed payments, 166 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,166,1839815,5,0.0,True,0.1616,23
+Vikram Ghosh,83,High Risk,"Main drivers: 179 days overdue, 5 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,179,3772122,5,0.0,True,0.2811,21
+Manoj Sharma,11,Low Risk,"Main drivers: Low payment consistency, 22 days overdue",Gentle reminder via SMS,22,2395378,0,0.902,True,0.691,0
+Abhishek Nair,40,Medium Risk,"Main drivers: 88 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,88,4430590,2,0.6884,True,0.456,17
+Kritika Sinha,66,High Risk,"Main drivers: 4 missed payments, 122 days overdue, Low payment consistency",Priority call with escalation,122,2543937,4,0.224,True,0.2522,5
+Rohan Kapoor,75,High Risk,"Main drivers: 177 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,177,3166473,5,0.8909,True,0.2519,1
+Pallavi Sinha,76,High Risk,"Main drivers: 5 missed payments, 170 days overdue, Low payment consistency",Priority call with escalation,170,821461,5,0.2232,True,0.443,14
+Sunil Kulkarni,72,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,146,4436036,4,0.0,True,0.2964,20
+Yash Ghosh,25,Low Risk,"Main drivers: 50 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,50,4064555,1,0.7048,True,0.5955,13
+Yash Mehta,9,Low Risk,"Main drivers: Low payment consistency, 10 days overdue, Low response rate",Gentle reminder via SMS,10,1727224,0,0.8619,True,0.6892,4
+Aarti Menon,10,Low Risk,"Main drivers: Low payment consistency, 11 days overdue, Low response rate",Gentle reminder via SMS,11,2719626,0,0.874,True,0.6666,5
+Gaurav Patel,35,Medium Risk,"Main drivers: 73 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,73,933044,2,0.7295,True,0.5766,5
+Amit Banerjee,12,Low Risk,"Main drivers: Low payment consistency, Low response rate, 7 days overdue",Gentle reminder via SMS,7,2990352,0,0.5175,True,0.6999,21
+Manoj Banerjee,78,High Risk,"Main drivers: 5 missed payments, 151 days overdue, Low payment consistency",Priority call with escalation,151,1395652,5,0.1266,True,0.268,17
+Sunita Banerjee,23,Low Risk,"Main drivers: Low response rate, 40 days overdue, 1 missed payments",Gentle reminder via SMS,40,294555,1,0.1353,True,0.8865,13
+Yash Patel,73,High Risk,"Main drivers: 5 missed payments, 163 days overdue, Low payment consistency",Priority call with escalation,163,453191,5,0.8145,True,0.246,9
+Priya Saxena,45,Medium Risk,"Main drivers: 84 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,84,1511337,2,0.0925,True,0.4805,13
+Pallavi Chopra,37,Medium Risk,"Main drivers: 71 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,71,3495669,2,0.5817,True,0.5344,12
+Manoj Sharma,24,Low Risk,"Main drivers: 54 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,54,929597,1,0.8077,True,0.6139,2
+Rahul Desai,68,High Risk,"Main drivers: 4 missed payments, 136 days overdue, Low payment consistency",Priority call with escalation,136,2052338,4,0.267,True,0.2545,5
+Priya Mishra,29,Low Risk,"Main drivers: Low response rate, 46 days overdue, Low payment consistency",Gentle reminder via SMS,46,3731946,1,0.1788,True,0.6244,7
+Kritika Mehta,72,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,142,1495205,4,0.0143,True,0.246,11
+Simran Singh,76,High Risk,"Main drivers: 5 missed payments, 175 days overdue, Low payment consistency",Priority call with escalation,175,2874899,5,0.6644,True,0.2664,12
+Simran Chopra,49,Medium Risk,"Main drivers: 3 missed payments, 103 days overdue, Low payment consistency",Scheduled follow-up call,103,233695,3,0.8357,True,0.3634,10
+Sneha Chopra,26,Low Risk,"Main drivers: Low response rate, 41 days overdue, 1 missed payments",Gentle reminder via SMS,41,2990467,1,0.0128,True,0.8183,11
+Sanjay Sinha,25,Low Risk,"Main drivers: 59 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,59,3450628,1,0.8297,True,0.5989,0
+Karan Thakur,11,Low Risk,"Main drivers: Low payment consistency, Low response rate, 11 days overdue",Gentle reminder via SMS,11,1110844,0,0.7158,True,0.6616,16
+Preeti Sinha,74,High Risk,"Main drivers: 4 missed payments, 129 days overdue, Low payment consistency",Priority call with escalation,129,1419706,4,0.0942,True,0.0,15
+Vikas Kulkarni,16,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,6,3349216,0,0.1777,True,0.6577,10
+Nisha Singh,42,Medium Risk,"Main drivers: 79 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,79,3842284,2,0.2274,True,0.5304,12
+Riya Gupta,64,High Risk,"Main drivers: 4 missed payments, 130 days overdue, Low payment consistency",Priority call with escalation,130,1856865,4,0.5929,True,0.243,17
+Megha Agarwal,51,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low response rate",Scheduled follow-up call,108,928484,3,0.2034,True,0.6149,10
+Ravi Reddy,7,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,2,4026136,0,0.6652,True,0.8091,11
+Anjali Agarwal,14,Low Risk,"Main drivers: Low payment consistency, 26 days overdue, Low response rate",Gentle reminder via SMS,26,353855,0,0.7212,True,0.6612,5
+Ashok Verma,56,Medium Risk,"Main drivers: 113 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,113,1083961,3,0.2836,True,0.382,8
+Shreya Saxena,50,Medium Risk,"Main drivers: 106 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,106,3570963,3,0.7024,True,0.4229,15
+Priyanka Desai,22,Low Risk,"Main drivers: Low payment consistency, 39 days overdue, 1 missed payments",Gentle reminder via SMS,39,2386935,1,0.7957,True,0.5961,3
+Lakshmi Verma,74,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Priority call with escalation,160,1143106,5,0.3352,True,0.4183,2
+Aditya Kulkarni,66,High Risk,"Main drivers: 4 missed payments, 128 days overdue, Low payment consistency",Priority call with escalation,128,4487011,4,0.2102,True,0.3331,15
+Simran Kumar,10,Low Risk,"Main drivers: Low payment consistency, Low response rate, 7 days overdue",Gentle reminder via SMS,7,2483968,0,0.6971,True,0.7065,23
+Aarti Reddy,54,Medium Risk,"Main drivers: 3 missed payments, 100 days overdue, Low payment consistency",Scheduled follow-up call,100,2451266,3,0.1111,True,0.4705,24
+Ravi Das,80,High Risk,"Main drivers: 5 missed payments, 159 days overdue, Low payment consistency",Priority call with escalation,159,4446677,5,0.1992,True,0.1985,11
+Gaurav Chauhan,67,High Risk,"Main drivers: 4 missed payments, 123 days overdue, Low payment consistency",Priority call with escalation,123,1227758,4,0.204,True,0.2526,10
+Swati Sharma,82,High Risk,"Main drivers: 5 missed payments, 175 days overdue, Low payment consistency",Priority call with escalation,175,1664743,5,0.2456,True,0.2059,4
+Sanjay Saxena,54,Medium Risk,"Main drivers: 106 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,106,3986019,3,0.0858,True,0.5093,24
+Suresh Chauhan,56,Medium Risk,"Main drivers: 3 missed payments, 100 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,100,3077281,3,0.0,True,0.3939,17
+Nikhil Thakur,15,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,3,527349,0,0.1843,True,0.6612,18
+Ananya Nair,51,Medium Risk,"Main drivers: 109 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,109,2890990,3,0.5394,True,0.462,22
+Akash Kumar,13,Low Risk,"Main drivers: Low payment consistency, Low response rate, 18 days overdue",Gentle reminder via SMS,18,806968,0,0.6621,True,0.6859,22
+Meera Mehta,28,Low Risk,"Main drivers: Low payment consistency, Low response rate, 1 missed payments",Gentle reminder via SMS,31,88083,1,0.2977,True,0.4982,5
+Megha Bhat,70,High Risk,"Main drivers: 4 missed payments, 136 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,136,2664971,4,0.0,True,0.3155,21
+Aarti Saxena,25,Low Risk,"Main drivers: Low payment consistency, Low response rate, 11 days overdue",Pause outreach – potential contact fatigue detected,11,4006615,0,0.0305,True,0.3314,17
+Yash Patel,64,High Risk,"Main drivers: 4 missed payments, 138 days overdue, Low payment consistency",Priority call with escalation,138,2883299,4,0.2731,True,0.4978,5
+Rahul Agarwal,30,Low Risk,"Main drivers: Low response rate, Low payment consistency, 45 days overdue",Gentle reminder via SMS,45,1813673,1,0.1182,True,0.6086,3
+Deepika Khan,57,Medium Risk,"Main drivers: 118 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,118,2947199,3,0.2354,True,0.4129,11
+Manoj Kapoor,12,Low Risk,"Main drivers: Low payment consistency, Low response rate, 15 days overdue",Gentle reminder via SMS,15,618996,0,0.6002,True,0.7271,18
+Vishal Reddy,62,High Risk,"Main drivers: 4 missed payments, 128 days overdue, Low payment consistency",Priority call with escalation,128,787513,4,0.7366,True,0.2838,1
+Sunil Verma,41,Medium Risk,"Main drivers: 2 missed payments, 62 days overdue, Low response rate",Pause outreach – potential contact fatigue detected,62,3312389,2,0.0,True,0.5328,16
+Aditya Agarwal,57,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,108,4363385,3,0.0861,True,0.3852,10
+Meera Verma,56,Medium Risk,"Main drivers: 118 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,118,397590,3,0.1851,True,0.4522,10
+Shreya Sinha,13,Low Risk,"Main drivers: Low payment consistency, Low response rate, 20 days overdue",Gentle reminder via SMS,20,1774982,0,0.5041,True,0.7428,20
+Pallavi Sinha,76,High Risk,"Main drivers: 5 missed payments, 157 days overdue, Low payment consistency",Priority call with escalation,157,2787655,5,0.678,True,0.1318,15
+Ravi Sinha,9,Low Risk,"Main drivers: Low payment consistency, Low response rate, 12 days overdue",Gentle reminder via SMS,12,3160882,0,0.7466,True,0.7699,1
+Aarti Gupta,80,High Risk,"Main drivers: 5 missed payments, 161 days overdue, Low payment consistency",Priority call with escalation,161,3219016,5,0.2802,True,0.1765,1
+Yash Das,11,Low Risk,Main drivers: Low response rate,Pause outreach – potential contact fatigue detected,3,2388877,0,0.042,True,0.9508,22
+Priyanka Singh,72,High Risk,"Main drivers: 5 missed payments, 155 days overdue, Low payment consistency",Priority call with escalation,155,2398383,5,0.8027,True,0.2286,7
+Swati Kulkarni,62,High Risk,"Main drivers: 3 missed payments, Low payment consistency, 101 days overdue",Priority call with escalation,101,173053,3,0.0121,True,0.1314,12
+Akash Agarwal,25,Low Risk,"Main drivers: 58 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,58,1445536,1,0.8442,True,0.5968,9
+Suresh Verma,67,High Risk,"Main drivers: 4 missed payments, 127 days overdue, Low payment consistency",Priority call with escalation,127,2551637,4,0.1924,True,0.2804,7
+Suresh Pillai,13,Low Risk,"Main drivers: Low payment consistency, 26 days overdue, Low response rate",Gentle reminder via SMS,26,3399926,0,0.7553,True,0.6897,3
+Isha Joshi,37,Medium Risk,"Main drivers: 2 missed payments, 68 days overdue, Low payment consistency",Scheduled follow-up call,68,3622263,2,0.5884,True,0.4913,14
+Isha Patel,10,Low Risk,"Main drivers: Low payment consistency, 24 days overdue",Gentle reminder via SMS,24,4167549,0,0.9312,True,0.7374,0
+Pallavi Verma,72,High Risk,"Main drivers: 4 missed payments, 130 days overdue, Low payment consistency",Priority call with escalation,130,1355208,4,0.2796,True,0.0,10
+Meera Pillai,56,Medium Risk,"Main drivers: 3 missed payments, 96 days overdue, Low payment consistency",Scheduled follow-up call,96,1787599,3,0.0708,True,0.3326,6
+Sunil Iyer,14,Low Risk,"Main drivers: Low payment consistency, 24 days overdue, Low response rate",Gentle reminder via SMS,24,31431,0,0.705,True,0.6528,16
+Ravi Iyer,70,High Risk,"Main drivers: 147 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,147,1252131,4,0.1164,True,0.3259,19
+Ravi Joshi,76,High Risk,"Main drivers: 5 missed payments, 161 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,161,656008,5,0.0,True,0.4973,23
+Manish Agarwal,81,High Risk,"Main drivers: 5 missed payments, 153 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,153,582441,5,0.0203,True,0.1914,17
+Shreya Sinha,67,High Risk,"Main drivers: 4 missed payments, 125 days overdue, Low payment consistency",Priority call with escalation,125,4471816,4,0.1025,True,0.287,21
+Kavita Kumar,70,High Risk,"Main drivers: 4 missed payments, 132 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,132,4379380,4,0.0,True,0.2886,21
+Amit Banerjee,8,Low Risk,"Main drivers: Low payment consistency, Low response rate, 8 days overdue",Gentle reminder via SMS,8,2058949,0,0.8143,True,0.7598,11
+Ravi Agarwal,51,Medium Risk,"Main drivers: 115 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,115,1277300,3,0.8451,True,0.3682,8
+Deepika Kapoor,76,High Risk,"Main drivers: 177 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,177,1956763,5,0.8183,True,0.2116,4
+Abhishek Pandey,61,High Risk,"Main drivers: 4 missed payments, 133 days overdue, Low payment consistency",Priority call with escalation,133,1638849,4,0.6948,True,0.363,9
+Vishal Pandey,26,Low Risk,"Main drivers: 59 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,59,1894077,1,0.7573,True,0.5955,3
+Aditi Ghosh,80,High Risk,"Main drivers: 5 missed payments, 171 days overdue, Low payment consistency",Priority call with escalation,171,3891149,5,0.352,True,0.2055,4
+Preeti Singh,58,Medium Risk,"Main drivers: 4 missed payments, 120 days overdue, Low payment consistency",Scheduled follow-up call,120,59861,4,0.8343,True,0.339,9
+Naveen Desai,65,High Risk,"Main drivers: 4 missed payments, 138 days overdue, Low payment consistency",Priority call with escalation,138,4009737,4,0.8218,True,0.1471,10
+Pallavi Das,80,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,174,730001,5,0.0,True,0.4129,20
+Vivek Kapoor,51,Medium Risk,"Main drivers: 107 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,107,2000083,3,0.6305,True,0.3784,23
+Nisha Mishra,53,Medium Risk,"Main drivers: 107 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,107,1632911,3,0.631,True,0.3248,9
+Ananya Sharma,62,High Risk,"Main drivers: 4 missed payments, 130 days overdue, Low payment consistency",Priority call with escalation,130,1452717,4,0.6704,True,0.3253,7
+Tanvi Malhotra,33,Medium Risk,"Main drivers: 75 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,75,4418352,2,0.9146,True,0.5777,1
+Ravi Khan,22,Low Risk,"Main drivers: Low response rate, Low payment consistency, 29 days overdue",Pause outreach – potential contact fatigue detected,29,2866733,0,0.0266,True,0.6412,22
+Megha Desai,13,Low Risk,"Main drivers: Low payment consistency, Low response rate, 20 days overdue",Gentle reminder via SMS,20,1214663,0,0.6323,True,0.7185,7
+Sneha Verma,83,High Risk,"Main drivers: 5 missed payments, 155 days overdue, Low payment consistency",Priority call with escalation,155,42320,5,0.155,False,0.2961,15
+Yash Banerjee,86,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,160,336025,5,0.0238,True,0.0,21
+Kritika Saxena,79,High Risk,"Main drivers: 5 missed payments, 162 days overdue, Low payment consistency",Priority call with escalation,162,373359,5,0.1421,True,0.2942,4
+Ananya Pillai,87,High Risk,"Main drivers: 179 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,179,1317507,5,0.1591,True,0.0,24
+Aditi Mishra,28,Low Risk,"Main drivers: Low payment consistency, Low response rate, 1 missed payments",Gentle reminder via SMS,33,4075621,1,0.2079,True,0.5768,2
+Anjali Verma,31,Medium Risk,"Main drivers: Low payment consistency, Low response rate, 40 days overdue",Scheduled follow-up call,40,952187,1,0.1254,True,0.5305,11
+Sunil Khan,25,Low Risk,"Main drivers: 50 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,50,4002710,1,0.743,True,0.5857,12
+Divya Pillai,83,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Priority call with escalation,174,1606690,5,0.2184,True,0.1611,12
+Yash Joshi,41,Medium Risk,"Main drivers: 81 days overdue, 2 missed payments, Low response rate",Scheduled follow-up call,81,109734,2,0.2181,True,0.6119,9
+Krishna Thakur,26,Low Risk,"Main drivers: 57 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,57,166702,1,0.7293,True,0.5889,3
+Akash Saxena,37,Medium Risk,"Main drivers: 74 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,74,2860274,2,0.7013,True,0.5083,8
+Ravi Kulkarni,18,Low Risk,"Main drivers: Low response rate, Low payment consistency, 22 days overdue",Pause outreach – potential contact fatigue detected,22,1234811,0,0.0941,True,0.741,21
+Manish Chopra,84,High Risk,"Main drivers: 5 missed payments, 175 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,175,1156087,5,0.0664,True,0.2047,23
+Ravi Verma,60,Medium Risk,"Main drivers: 4 missed payments, 127 days overdue, Low payment consistency",Scheduled follow-up call,127,3090091,4,0.6923,True,0.3856,22
+Isha Bhat,65,High Risk,"Main drivers: 149 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,149,3838049,4,0.3753,True,0.4566,1
+Geeta Thakur,12,Low Risk,"Main drivers: Low payment consistency, Low response rate, 16 days overdue",Gentle reminder via SMS,16,2712381,0,0.6621,True,0.7027,18
+Pallavi Mehta,41,Medium Risk,"Main drivers: 2 missed payments, 68 days overdue, Low payment consistency",Scheduled follow-up call,68,1877670,2,0.2297,True,0.4646,0
+Amit Das,53,Medium Risk,"Main drivers: 107 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,107,4302122,3,0.5519,True,0.3487,24
+Aditi Sinha,64,High Risk,"Main drivers: 4 missed payments, 138 days overdue, Low payment consistency",Priority call with escalation,138,4355664,4,0.7063,True,0.2711,6
+Shweta Malhotra,54,Medium Risk,"Main drivers: 3 missed payments, 93 days overdue, Low payment consistency",Scheduled follow-up call,93,941817,3,0.1316,True,0.3705,16
+Riya Chopra,9,Low Risk,"Main drivers: Low payment consistency, 14 days overdue",Gentle reminder via SMS,14,4344702,0,0.9233,True,0.6866,2
+Priya Thakur,55,Medium Risk,"Main drivers: 3 missed payments, 90 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,90,3287360,3,0.0,True,0.365,19
+Vivek Nair,81,High Risk,"Main drivers: 5 missed payments, 162 days overdue, Low payment consistency",Priority call with escalation,162,2971732,5,0.2052,True,0.1357,19
+Priya Mehta,22,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 32 days overdue",Gentle reminder via SMS,32,2189338,1,0.6578,True,0.6077,20
+Karan Das,62,High Risk,"Main drivers: 4 missed payments, 124 days overdue, Low payment consistency",Priority call with escalation,124,2001825,4,0.3482,True,0.4398,2
+Ravi Reddy,10,Low Risk,"Main drivers: Low payment consistency, 15 days overdue, Low response rate",Gentle reminder via SMS,15,3841978,0,0.8057,True,0.7413,2
+Harsh Pandey,82,High Risk,"Main drivers: 5 missed payments, 161 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,161,4124811,5,0.0039,True,0.1945,16
+Megha Kumar,36,Medium Risk,"Main drivers: 2 missed payments, Low payment consistency, 65 days overdue",Scheduled follow-up call,65,603604,2,0.7631,True,0.4278,6
+Ashok Nair,78,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Priority call with escalation,167,2058927,5,0.1655,True,0.3821,13
+Vishal Mehta,81,High Risk,"Main drivers: 5 missed payments, 155 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,155,3183108,5,0.0506,True,0.1582,16
+Akash Chauhan,29,Low Risk,"Main drivers: Low response rate, 46 days overdue, Low payment consistency",Gentle reminder via SMS,46,2740638,1,0.1893,True,0.6178,17
+Suresh Sinha,80,High Risk,"Main drivers: 5 missed payments, 166 days overdue, Low payment consistency",Priority call with escalation,166,273500,5,0.122,True,0.2704,12
+Arjun Saxena,69,High Risk,"Main drivers: 147 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,147,2176478,4,0.2005,True,0.3557,19
+Rajesh Bhat,67,High Risk,"Main drivers: 4 missed payments, 123 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,123,2985031,4,0.0,True,0.318,19
+Priyanka Rao,15,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,0,648282,0,0.1606,True,0.693,20
+Shreya Sharma,44,Medium Risk,"Main drivers: Low payment consistency, 86 days overdue, 2 missed payments",Scheduled follow-up call,86,2912633,2,0.7685,True,0.1986,17
+Kavita Joshi,65,High Risk,"Main drivers: 4 missed payments, 127 days overdue, Low payment consistency",Priority call with escalation,127,1949369,4,0.3013,True,0.317,3
+Meera Joshi,35,Medium Risk,"Main drivers: 2 missed payments, 66 days overdue, Low payment consistency",Scheduled follow-up call,66,3957242,2,0.7925,True,0.4681,0
+Deepika Desai,15,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,3,1226060,0,0.1583,True,0.6976,17
+Nikhil Malhotra,79,High Risk,"Main drivers: 5 missed payments, 152 days overdue, Low payment consistency",Priority call with escalation,152,1040519,5,0.2879,True,0.1554,0
+Tanvi Patel,30,Low Risk,"Main drivers: Low response rate, 46 days overdue, Low payment consistency",Gentle reminder via SMS,46,798352,1,0.0194,True,0.6691,12
+Priya Chopra,22,Low Risk,"Main drivers: Low payment consistency, 37 days overdue, 1 missed payments",Gentle reminder via SMS,37,1399281,1,0.7517,True,0.613,19
+Riya Desai,62,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,142,3950106,4,0.7509,True,0.3882,19
+Suresh Mehta,12,Low Risk,"Main drivers: Low payment consistency, 20 days overdue, Low response rate",Gentle reminder via SMS,20,2331466,0,0.6933,True,0.7059,22
+Riya Mehta,27,Low Risk,"Main drivers: 56 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,56,1860317,1,0.6836,True,0.5692,9
+Riya Banerjee,54,Medium Risk,"Main drivers: 116 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,116,1955830,3,0.6963,True,0.3077,10
+Aarti Nair,94,High Risk,"Main drivers: 6 missed payments, 180 days overdue, Low payment consistency",Priority call with escalation,180,2623150,6,0.0552,True,0.0,8
+Anjali Malhotra,26,Low Risk,"Main drivers: Low payment consistency, 45 days overdue, 1 missed payments",Gentle reminder via SMS,45,1577560,1,0.6992,True,0.528,8
+Pallavi Gupta,68,High Risk,"Main drivers: 141 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,141,2614214,4,0.2657,True,0.306,4
+Manoj Sharma,69,High Risk,"Main drivers: 144 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,144,2238180,4,0.2291,True,0.3002,0
+Kavita Mishra,24,Low Risk,"Main drivers: Low payment consistency, 38 days overdue, 1 missed payments",Gentle reminder via SMS,38,2337599,1,0.774,True,0.5369,16
+Kritika Menon,69,High Risk,"Main drivers: 4 missed payments, 136 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,136,1004843,4,0.0375,True,0.3353,21
+Vikas Kumar,48,Medium Risk,"Main drivers: 3 missed payments, 98 days overdue, Low payment consistency",Scheduled follow-up call,98,4197891,3,0.8325,True,0.3859,1
+Sneha Singh,40,Medium Risk,"Main drivers: 76 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,76,635045,2,0.4943,True,0.4857,23
+Naveen Kulkarni,56,Medium Risk,"Main drivers: 114 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,114,4040419,3,0.0607,True,0.4884,12
+Ananya Malhotra,66,High Risk,"Main drivers: 4 missed payments, 133 days overdue, Low payment consistency",Priority call with escalation,133,1433945,4,0.2593,True,0.3482,8
+Akash Chopra,73,High Risk,"Main drivers: 5 missed payments, 150 days overdue, Low payment consistency",Priority call with escalation,150,1400538,5,0.705,True,0.1874,3
+Swati Kulkarni,47,Medium Risk,"Main drivers: 3 missed payments, 90 days overdue, Low payment consistency",Scheduled follow-up call,90,2372999,3,0.7896,True,0.3646,4
+Meera Rao,57,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low payment consistency",Scheduled follow-up call,97,729488,3,0.0035,True,0.3083,10
+Shweta Saxena,53,Medium Risk,"Main drivers: 119 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,119,428065,3,0.6552,True,0.3649,23
+Geeta Ghosh,31,Medium Risk,"Main drivers: Low response rate, Low payment consistency, 45 days overdue",Pause outreach – potential contact fatigue detected,45,2793372,1,0.0377,True,0.5854,18
+Aditya Banerjee,30,Low Risk,"Main drivers: Low response rate, Low payment consistency, 37 days overdue",Pause outreach – potential contact fatigue detected,37,4234889,1,0.044,True,0.5603,20
+Sunita Thakur,68,High Risk,"Main drivers: 141 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,141,1472807,4,0.26,True,0.3088,2
+Aditya Saxena,49,Medium Risk,"Main drivers: 3 missed payments, 99 days overdue, Low payment consistency",Scheduled follow-up call,99,3101195,3,0.6634,True,0.407,11
+Vishal Mehta,36,Medium Risk,"Main drivers: 71 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,71,1625449,2,0.7223,True,0.4931,18
+Manoj Mehta,30,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 34 days overdue",Gentle reminder via SMS,34,298102,1,0.7225,True,0.2364,18
+Krishna Ghosh,69,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,146,1345737,4,0.214,True,0.3163,12
+Nikhil Thakur,12,Low Risk,"Main drivers: Low payment consistency, 29 days overdue, Low response rate",Gentle reminder via SMS,29,3069006,0,0.8683,True,0.684,6
+Vikram Menon,38,Medium Risk,"Main drivers: 77 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,77,2386074,2,0.6878,True,0.4604,14
+Krishna Sharma,44,Medium Risk,"Main drivers: 83 days overdue, 2 missed payments, Low response rate",Pause outreach – potential contact fatigue detected,83,2806753,2,0.0,True,0.5781,22
+Rahul Malhotra,57,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,112,1099805,3,0.1126,True,0.4099,6
+Nisha Ghosh,12,Low Risk,"Main drivers: Low payment consistency, 24 days overdue, Low response rate",Gentle reminder via SMS,24,4452778,0,0.7925,True,0.7158,7
+Pallavi Agarwal,74,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Priority call with escalation,167,4171065,5,0.8355,True,0.2335,4
+Suresh Das,39,Medium Risk,"Main drivers: 87 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,87,3019087,2,0.6989,True,0.5222,20
+Naveen Mishra,9,Low Risk,"Main drivers: Low payment consistency, 13 days overdue, Low response rate",Gentle reminder via SMS,13,269116,0,0.7925,True,0.7518,13
+Rahul Agarwal,78,High Risk,"Main drivers: 5 missed payments, 153 days overdue, Low payment consistency",Priority call with escalation,153,2977462,5,0.2807,True,0.2062,3
+Gaurav Thakur,56,Medium Risk,"Main drivers: 3 missed payments, 101 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,101,3051146,3,0.0479,True,0.3724,22
+Vikas Pandey,71,High Risk,"Main drivers: 149 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,149,2627137,4,0.0129,True,0.3288,9
+Ashok Chopra,82,High Risk,"Main drivers: 5 missed payments, 175 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,175,4223279,5,0.0079,True,0.3286,19
+Amit Menon,39,Medium Risk,"Main drivers: 82 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,82,4361099,2,0.569,True,0.5148,14
+Lakshmi Agarwal,58,Medium Risk,"Main drivers: 109 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,109,3571223,3,0.0,True,0.401,17
+Abhishek Khan,78,High Risk,"Main drivers: 178 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,178,1266949,5,0.6457,True,0.2059,19
+Riya Bhat,69,High Risk,"Main drivers: 4 missed payments, 130 days overdue, Low payment consistency",Priority call with escalation,130,2980981,4,0.0,True,0.2969,12
+Ashok Joshi,77,High Risk,"Main drivers: 5 missed payments, 169 days overdue, Low payment consistency",Priority call with escalation,169,3859241,5,0.7777,True,0.1209,7
+Tanvi Khan,13,Low Risk,"Main drivers: Low payment consistency, Low response rate, 18 days overdue",Gentle reminder via SMS,18,3968076,0,0.6276,True,0.6813,8
+Sachin Banerjee,15,Low Risk,"Main drivers: Low payment consistency, 27 days overdue, Low response rate",Gentle reminder via SMS,27,3743340,0,0.5593,True,0.7178,15
+Ananya Joshi,83,High Risk,"Main drivers: 5 missed payments, 172 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,172,3330765,5,0.0903,True,0.2034,18
+Aarti Khan,43,Medium Risk,"Main drivers: 70 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,70,397076,2,0.1568,True,0.4592,15
+Deepika Agarwal,34,Medium Risk,"Main drivers: 2 missed payments, 62 days overdue, Low payment consistency",Scheduled follow-up call,62,3118244,2,0.6718,True,0.5776,6
+Lakshmi Mehta,38,Medium Risk,"Main drivers: 72 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,72,2207611,2,0.7006,True,0.4502,13
+Megha Mishra,67,High Risk,"Main drivers: 4 missed payments, 123 days overdue, Low payment consistency",Priority call with escalation,123,1969826,4,0.0202,True,0.3443,13
+Gaurav Iyer,59,Medium Risk,"Main drivers: 118 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,118,2853664,3,0.0,True,0.416,24
+Ravi Ghosh,56,Medium Risk,"Main drivers: 4 missed payments, 120 days overdue, Low payment consistency",Scheduled follow-up call,120,2622275,4,0.8257,True,0.4365,3
+Ananya Khan,15,Low Risk,"Main drivers: Low response rate, Low payment consistency, 18 days overdue",Gentle reminder via SMS,18,1387369,0,0.1719,True,0.8032,14
+Nikhil Mehta,85,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Priority call with escalation,174,2432970,5,0.0895,True,0.1279,2
+Pooja Pandey,66,High Risk,"Main drivers: 141 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,141,2099212,4,0.3409,True,0.3601,4
+Vikas Iyer,57,Medium Risk,"Main drivers: 119 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,119,4180774,3,0.1156,True,0.4613,0
+Nisha Kulkarni,75,High Risk,"Main drivers: 5 missed payments, 165 days overdue, Low payment consistency",Priority call with escalation,165,2250984,5,0.8394,True,0.1781,2
+Varun Nair,90,High Risk,"Main drivers: 6 missed payments, 180 days overdue, Low payment consistency",Priority call with escalation,180,161999,6,0.1727,True,0.159,14
+Aditya Mehta,37,Medium Risk,"Main drivers: 2 missed payments, 60 days overdue, Low response rate",Scheduled follow-up call,60,70367,2,0.1313,True,0.6849,23
+Simran Sharma,75,High Risk,"Main drivers: 5 missed payments, 163 days overdue, Low payment consistency",Priority call with escalation,163,762315,5,0.7591,True,0.2112,7
+Sunita Khan,75,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Priority call with escalation,167,3014334,5,0.7507,True,0.2019,3
+Naveen Iyer,12,Low Risk,"Main drivers: Low payment consistency, 29 days overdue, Low response rate",Gentle reminder via SMS,29,2863190,0,0.8888,True,0.6872,1
+Meera Sinha,11,Low Risk,"Main drivers: Low payment consistency, Low response rate, 8 days overdue",Gentle reminder via SMS,8,1293382,0,0.5377,True,0.7346,23
+Meera Chopra,37,Medium Risk,"Main drivers: 2 missed payments, 63 days overdue, Low response rate",Pause outreach – potential contact fatigue detected,63,3862321,2,0.0,True,0.7554,23
+Priya Banerjee,77,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Priority call with escalation,160,2663837,5,0.6296,True,0.1269,9
+Tanvi Kapoor,56,Medium Risk,"Main drivers: 119 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,119,3493239,3,0.2343,True,0.4673,3
+Shreya Sinha,24,Low Risk,"Main drivers: Low payment consistency, 51 days overdue, 1 missed payments",Gentle reminder via SMS,51,1051377,1,0.9207,True,0.5314,2
+Deepika Chauhan,43,Medium Risk,"Main drivers: 88 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,88,3266181,2,0.2257,True,0.561,1
+Akash Saxena,76,High Risk,"Main drivers: 141 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,141,932780,4,0.0531,True,0.0216,24
+Ravi Sharma,33,Medium Risk,"Main drivers: Low payment consistency, Low response rate, 52 days overdue",Pause outreach – potential contact fatigue detected,52,2875451,1,0.0979,True,0.5313,16
+Abhishek Gupta,44,Medium Risk,"Main drivers: 77 days overdue, 2 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,77,2477152,2,0.0995,True,0.4814,22
+Manoj Menon,32,Medium Risk,"Main drivers: Low response rate, Low payment consistency, 40 days overdue",Pause outreach – potential contact fatigue detected,40,4416871,1,0.0,True,0.5312,20
+Amit Sharma,37,Medium Risk,"Main drivers: 2 missed payments, 67 days overdue, Low payment consistency",Scheduled follow-up call,67,1951811,2,0.5326,True,0.5047,23
+Ravi Das,11,Low Risk,"Main drivers: Low payment consistency, Low response rate, 7 days overdue",Gentle reminder via SMS,7,307090,0,0.6473,True,0.6993,19
+Pooja Gupta,15,Low Risk,"Main drivers: Low response rate, Low payment consistency",Pause outreach – potential contact fatigue detected,1,326348,0,0.0,True,0.748,22
+Kritika Pillai,54,Medium Risk,"Main drivers: 3 missed payments, 104 days overdue, Low payment consistency",Scheduled follow-up call,104,1335283,3,0.2415,True,0.417,12
+Arjun Menon,65,High Risk,"Main drivers: 4 missed payments, 124 days overdue, Low payment consistency",Priority call with escalation,124,101324,4,0.1258,True,0.3679,4
+Varun Joshi,51,Medium Risk,"Main drivers: 109 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,109,2329688,3,0.7387,True,0.373,20
+Priya Pillai,38,Medium Risk,"Main drivers: 85 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,85,1814808,2,0.8045,True,0.4916,8
+Abhishek Chauhan,85,High Risk,"Main drivers: 5 missed payments, 168 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,168,1329567,5,0.0,True,0.114,24
+Akash Chopra,59,Medium Risk,"Main drivers: 119 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,119,4229459,3,0.0969,True,0.3515,24
+Karan Mehta,66,High Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,126,4024470,4,0.0876,True,0.3634,21
+Kavita Pillai,15,Low Risk,"Main drivers: Low response rate, Low payment consistency, 15 days overdue",Gentle reminder via SMS,15,3286419,0,0.1995,True,0.7921,5
+Lakshmi Nair,36,Medium Risk,"Main drivers: 2 missed payments, Low payment consistency, 61 days overdue",Scheduled follow-up call,61,3631138,2,0.749,True,0.4364,4
+Lakshmi Ghosh,52,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,112,2549476,3,0.6495,True,0.3686,24
+Nisha Desai,78,High Risk,"Main drivers: 5 missed payments, 175 days overdue, Low payment consistency",Priority call with escalation,175,4238011,5,0.6136,True,0.202,9
+Sunil Kumar,78,High Risk,"Main drivers: 5 missed payments, 157 days overdue, Low payment consistency",Priority call with escalation,157,946841,5,0.3289,True,0.1941,7
+Sneha Mehta,12,Low Risk,"Main drivers: Low payment consistency, Low response rate, 11 days overdue",Gentle reminder via SMS,11,1576053,0,0.6515,True,0.6705,6
+Krishna Chauhan,22,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 34 days overdue",Gentle reminder via SMS,34,1925545,1,0.6502,True,0.6278,6
+Naveen Gupta,10,Low Risk,"Main drivers: Low payment consistency, 10 days overdue, Low response rate",Gentle reminder via SMS,10,2852940,0,0.8639,True,0.6621,5
+Ashok Sinha,35,Medium Risk,"Main drivers: 2 missed payments, 63 days overdue, Low payment consistency",Scheduled follow-up call,63,3941441,2,0.6759,True,0.512,20
+Priyanka Bhat,31,Medium Risk,"Main drivers: Low response rate, 49 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,49,1216068,1,0.0,True,0.6321,19
+Manish Pillai,65,High Risk,"Main drivers: 148 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,148,4373406,4,0.7045,True,0.2733,2
+Priyanka Nair,37,Medium Risk,"Main drivers: 2 missed payments, 68 days overdue, Low payment consistency",Scheduled follow-up call,68,403274,2,0.6429,True,0.4868,18
+Manoj Reddy,26,Low Risk,"Main drivers: Low payment consistency, 47 days overdue, 1 missed payments",Gentle reminder via SMS,47,4420589,1,0.6084,True,0.5997,21
+Divya Verma,17,Low Risk,"Main drivers: Low response rate, Low payment consistency, 19 days overdue",Gentle reminder via SMS,19,1395980,0,0.2205,True,0.7105,14
+Yash Verma,54,Medium Risk,"Main drivers: 3 missed payments, 100 days overdue, Low payment consistency",Scheduled follow-up call,100,1217052,3,0.2882,True,0.3626,3
+Megha Iyer,82,High Risk,"Main drivers: 5 missed payments, 171 days overdue, Low payment consistency",Priority call with escalation,171,2864994,5,0.2128,True,0.1874,11
+Isha Banerjee,73,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Priority call with escalation,160,2956762,5,0.804,True,0.2641,5
+Gaurav Sinha,69,High Risk,"Main drivers: 4 missed payments, 136 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,136,2402293,4,0.0238,True,0.3397,18
+Nikhil Ghosh,41,Medium Risk,"Main drivers: 2 missed payments, 67 days overdue, Low payment consistency",Scheduled follow-up call,67,3049267,2,0.1813,True,0.4849,3
+Simran Khan,26,Low Risk,"Main drivers: Low response rate, Low payment consistency, 1 missed payments",Gentle reminder via SMS,34,3851323,1,0.2563,True,0.6473,14
+Deepika Banerjee,35,Medium Risk,"Main drivers: 2 missed payments, 64 days overdue, Low payment consistency",Scheduled follow-up call,64,1306076,2,0.7765,True,0.4973,8
+Vishal Rao,8,Low Risk,"Main drivers: Low payment consistency, Low response rate, 7 days overdue",Gentle reminder via SMS,7,1189887,0,0.7858,True,0.7687,4
+Nikhil Bhat,23,Low Risk,"Main drivers: Low payment consistency, 44 days overdue, 1 missed payments",Gentle reminder via SMS,44,1816610,1,0.7941,True,0.6281,12
+Akash Reddy,40,Medium Risk,"Main drivers: 86 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,86,4448850,2,0.6447,True,0.4937,22
+Ananya Banerjee,82,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Priority call with escalation,174,2757385,5,0.1476,True,0.2298,17
+Yash Ghosh,78,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Priority call with escalation,167,3724288,5,0.6776,True,0.1269,4
+Shreya Agarwal,39,Medium Risk,"Main drivers: 75 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,75,1933401,2,0.6206,True,0.4558,24
+Suresh Pandey,40,Medium Risk,"Main drivers: 75 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,75,1905220,2,0.5566,True,0.432,15
+Arjun Kapoor,77,High Risk,"Main drivers: 5 missed payments, 173 days overdue, Low payment consistency",Priority call with escalation,173,3147744,5,0.6664,True,0.1995,18
+Aditya Banerjee,29,Low Risk,"Main drivers: Low payment consistency, 46 days overdue, 1 missed payments",Gentle reminder via SMS,46,155470,1,0.8051,True,0.3237,13
+Priyanka Menon,10,Low Risk,"Main drivers: Low response rate, Low payment consistency, 14 days overdue",Gentle reminder via SMS,14,1376223,0,0.6039,True,0.822,24
+Sunil Desai,54,Medium Risk,"Main drivers: 3 missed payments, 104 days overdue, Low payment consistency",Scheduled follow-up call,104,1064146,3,0.2237,True,0.4479,15
+Deepika Reddy,67,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low response rate",Priority call with escalation,146,2437081,4,0.0232,True,0.5211,14
+Rajesh Saxena,22,Low Risk,"Main drivers: Low response rate, Low payment consistency, 25 days overdue",Pause outreach – potential contact fatigue detected,25,3688126,0,0.0769,True,0.5873,21
+Neha Thakur,25,Low Risk,"Main drivers: 51 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,51,3653843,1,0.8064,True,0.5803,3
+Aarti Desai,53,Medium Risk,"Main drivers: 3 missed payments, 92 days overdue, Low payment consistency",Scheduled follow-up call,92,4282445,3,0.2599,True,0.369,6
+Sachin Agarwal,73,High Risk,"Main drivers: 149 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,149,4215419,4,0.0,True,0.268,15
+Krishna Khan,19,Low Risk,"Main drivers: Low response rate, Low payment consistency, 20 days overdue",Pause outreach – potential contact fatigue detected,20,3193790,0,0.0847,True,0.6934,23
+Akash Menon,26,Low Risk,"Main drivers: Low payment consistency, 50 days overdue, 1 missed payments",Gentle reminder via SMS,50,2915495,1,0.7163,True,0.5637,21
+Suresh Kulkarni,27,Low Risk,"Main drivers: Low payment consistency, 37 days overdue, 1 missed payments",Gentle reminder via SMS,37,4150363,1,0.5489,True,0.4752,20
+Manish Iyer,13,Low Risk,"Main drivers: Low payment consistency, Low response rate, 19 days overdue",Gentle reminder via SMS,19,1583833,0,0.5073,True,0.7518,21
+Krishna Chopra,77,High Risk,"Main drivers: 5 missed payments, 156 days overdue, Low payment consistency",Priority call with escalation,156,2936337,5,0.5252,True,0.1547,20
+Meera Bhat,83,High Risk,"Main drivers: 178 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,178,2057891,5,0.0843,True,0.2275,7
+Gaurav Rao,65,High Risk,"Main drivers: 4 missed payments, 131 days overdue, Low payment consistency",Priority call with escalation,131,1179439,4,0.1963,True,0.4192,16
+Krishna Nair,26,Low Risk,"Main drivers: 54 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,54,3655804,1,0.7208,True,0.568,15
+Gaurav Joshi,57,Medium Risk,"Main drivers: 3 missed payments, 91 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,91,656296,3,0.0,True,0.2832,22
+Varun Mehta,14,Low Risk,"Main drivers: Low payment consistency, 27 days overdue, Low response rate",Gentle reminder via SMS,27,1558302,0,0.6897,True,0.6951,9
+Vikas Verma,7,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,3,3131951,0,0.8212,True,0.7598,9
+Nikhil Pillai,69,High Risk,"Main drivers: 149 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,149,1687687,4,0.2444,True,0.3547,1
+Harsh Gupta,44,Medium Risk,"Main drivers: Low payment consistency, 75 days overdue, 2 missed payments",Scheduled follow-up call,75,809101,2,0.8236,True,0.0879,8
+Isha Malhotra,83,High Risk,"Main drivers: 5 missed payments, 172 days overdue, Low payment consistency",Priority call with escalation,172,4109612,5,0.1179,True,0.1989,16
+Deepika Reddy,42,Medium Risk,"Main drivers: 2 missed payments, 66 days overdue, Low payment consistency",Scheduled follow-up call,66,1968406,2,0.0491,True,0.4878,10
+Pooja Mehta,38,Medium Risk,"Main drivers: 85 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,85,973918,2,0.7842,True,0.4862,9
+Kritika Banerjee,78,High Risk,"Main drivers: 5 missed payments, 161 days overdue, Low payment consistency",Priority call with escalation,161,505758,5,0.1808,True,0.3246,21
+Preeti Kumar,62,High Risk,"Main drivers: Low payment consistency, 3 missed payments, 90 days overdue",Pause outreach – potential contact fatigue detected,90,37625,3,0.0,True,0.0,24
+Aditi Rao,55,Medium Risk,"Main drivers: 3 missed payments, 104 days overdue, Low payment consistency",Scheduled follow-up call,104,2842552,3,0.137,True,0.4211,16
+Swati Nair,8,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,0,3440961,0,0.8709,True,0.6767,3
+Vikram Chauhan,41,Medium Risk,"Main drivers: 71 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,71,1285647,2,0.182,True,0.5536,15
+Vivek Mehta,40,Medium Risk,"Main drivers: 86 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,86,4051608,2,0.5544,True,0.5058,19
+Priya Khan,80,High Risk,"Main drivers: 5 missed payments, 165 days overdue, Low payment consistency",Priority call with escalation,165,2536576,5,0.2509,True,0.2119,14
+Ashok Khan,10,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,5,325205,0,0.6617,True,0.6954,24
+Preeti Desai,76,High Risk,"Main drivers: 5 missed payments, 152 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,152,3054315,5,0.0,True,0.4296,20
+Kavita Agarwal,67,High Risk,"Main drivers: 144 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,144,3153480,4,0.082,True,0.4968,4
+Naveen Sharma,35,Medium Risk,"Main drivers: 2 missed payments, Low payment consistency, 60 days overdue",Scheduled follow-up call,60,4304680,2,0.743,True,0.485,5
+Riya Kulkarni,11,Low Risk,"Main drivers: Low payment consistency, Low response rate, 11 days overdue",Gentle reminder via SMS,11,3579834,0,0.7341,True,0.6743,16
+Karan Thakur,9,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,5,2939639,0,0.7852,True,0.6835,0
+Rajesh Bhat,16,Low Risk,"Main drivers: Low response rate, 26 days overdue, Low payment consistency",Gentle reminder via SMS,26,2873781,0,0.1087,True,0.85,24
+Naveen Iyer,68,High Risk,"Main drivers: 4 missed payments, 135 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,135,4114519,4,0.0493,True,0.351,18
+Priyanka Singh,63,High Risk,"Main drivers: 4 missed payments, 123 days overdue, Low payment consistency",Priority call with escalation,123,3626860,4,0.1446,True,0.4825,3
+Varun Desai,57,Medium Risk,"Main drivers: 105 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,105,4361360,3,0.1251,True,0.3134,16
+Kritika Pandey,51,Medium Risk,"Main drivers: 3 missed payments, 92 days overdue, Low payment consistency",Scheduled follow-up call,92,3949285,3,0.232,True,0.4696,8
+Gaurav Kapoor,59,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,108,2636144,3,0.0,True,0.3329,23
+Pooja Mehta,47,Medium Risk,"Main drivers: 3 missed payments, 98 days overdue, Low payment consistency",Scheduled follow-up call,98,2834896,3,0.9156,True,0.376,1
+Aditya Kumar,84,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Priority call with escalation,167,2047540,5,0.041,True,0.1525,7
+Amit Rao,68,High Risk,"Main drivers: 141 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,141,2748956,4,0.1809,True,0.3468,14
+Arjun Chauhan,20,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 34 days overdue",Gentle reminder via SMS,34,2628980,1,0.72,True,0.6904,6
+Tanvi Ghosh,73,High Risk,"Main drivers: 5 missed payments, 175 days overdue, Low payment consistency",Priority call with escalation,175,730384,5,0.8739,True,0.3385,5
+Shreya Saxena,36,Medium Risk,"Main drivers: 83 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,83,528777,2,0.7973,True,0.5683,0
+Kavita Pillai,31,Medium Risk,"Main drivers: 55 days overdue, Low response rate, Low payment consistency",Scheduled follow-up call,55,3708181,1,0.2017,True,0.6147,14
+Sunil Kumar,84,High Risk,"Main drivers: 176 days overdue, 5 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,176,2896698,5,0.0556,True,0.2011,22
+Rahul Verma,68,High Risk,"Main drivers: 140 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,140,4239625,4,0.3005,True,0.3027,6
+Arjun Saxena,26,Low Risk,"Main drivers: 48 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,48,2441593,1,0.5398,True,0.6309,24
+Yash Bhat,23,Low Risk,"Main drivers: 45 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,45,4037812,1,0.7775,True,0.6317,16
+Sunita Sharma,48,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,112,4040464,3,0.9277,True,0.4195,1
+Preeti Mishra,70,High Risk,"Main drivers: 4 missed payments, 135 days overdue, Low payment consistency",Priority call with escalation,135,3399742,4,0.0371,True,0.2836,8
+Anjali Mehta,23,Low Risk,"Main drivers: Low payment consistency, 42 days overdue, 1 missed payments",Gentle reminder via SMS,42,165498,1,0.778,True,0.5966,8
+Kritika Rao,70,High Risk,"Main drivers: 147 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,147,2896296,4,0.261,True,0.2757,12
+Simran Rao,67,High Risk,"Main drivers: 4 missed payments, 123 days overdue, Low payment consistency",Priority call with escalation,123,2745582,4,0.0618,True,0.3067,5
+Sachin Mishra,54,Medium Risk,"Main drivers: 3 missed payments, 96 days overdue, Low payment consistency",Scheduled follow-up call,96,1109500,3,0.0866,True,0.4455,5
+Meera Pandey,39,Medium Risk,"Main drivers: 89 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,89,1585590,2,0.6781,True,0.5461,19
+Manish Gupta,31,Medium Risk,"Main drivers: Low payment consistency, Low response rate, 38 days overdue",Scheduled follow-up call,38,1970977,1,0.1902,True,0.4513,19
+Manoj Iyer,45,Medium Risk,"Main drivers: 84 days overdue, 2 missed payments, Low response rate",Pause outreach – potential contact fatigue detected,84,4041654,2,0.0,True,0.5372,20
+Akash Desai,75,High Risk,"Main drivers: 176 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,176,673468,5,0.8774,True,0.2159,2
+Shreya Bhat,36,Medium Risk,"Main drivers: 2 missed payments, 61 days overdue, Low payment consistency",Scheduled follow-up call,61,3369160,2,0.5628,True,0.51,16
+Isha Malhotra,58,Medium Risk,"Main drivers: 105 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,105,3294727,3,0.0,True,0.3676,16
+Sunil Banerjee,53,Medium Risk,"Main drivers: 106 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,106,889112,3,0.286,True,0.4714,11
+Neha Malhotra,25,Low Risk,"Main drivers: 53 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,53,3046099,1,0.6874,True,0.6459,15
+Varun Sharma,69,High Risk,"Main drivers: 4 missed payments, 125 days overdue, Low payment consistency",Priority call with escalation,125,4283277,4,0.0,True,0.2607,14
+Krishna Pandey,15,Low Risk,"Main drivers: Low response rate, Low payment consistency, 8 days overdue",Gentle reminder via SMS,8,4004609,0,0.2655,True,0.7085,12
+Pallavi Verma,38,Medium Risk,"Main drivers: 87 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,87,2051823,2,0.5677,True,0.6455,22
+Meera Chopra,28,Low Risk,"Main drivers: Low payment consistency, Low response rate, 36 days overdue",Gentle reminder via SMS,36,1057173,1,0.3604,True,0.5178,0
+Sanjay Menon,33,Medium Risk,"Main drivers: Low payment consistency, 48 days overdue, 1 missed payments",Scheduled follow-up call,48,1511025,1,0.5757,True,0.2318,16
+Pooja Agarwal,21,Low Risk,"Main drivers: Low payment consistency, 40 days overdue, 1 missed payments",Gentle reminder via SMS,40,2600661,1,0.8704,True,0.6511,2
+Kavita Singh,11,Low Risk,"Main drivers: Low payment consistency, Low response rate, 16 days overdue",Gentle reminder via SMS,16,1921584,0,0.7146,True,0.7289,14
+Deepika Sinha,38,Medium Risk,"Main drivers: 87 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,87,3786538,2,0.6953,True,0.5384,3
+Tanvi Mishra,14,Low Risk,"Main drivers: Low response rate, 20 days overdue, Low payment consistency",Gentle reminder via SMS,20,234049,0,0.1119,True,0.9337,3
+Kavita Mehta,25,Low Risk,"Main drivers: 50 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,50,1326191,1,0.7052,True,0.6305,17
+Tanvi Iyer,30,Low Risk,"Main drivers: Low payment consistency, 58 days overdue, 1 missed payments",Gentle reminder via SMS,58,2870509,1,0.5582,True,0.5025,16
+Lakshmi Das,71,High Risk,"Main drivers: 5 missed payments, 166 days overdue, Low payment consistency",Priority call with escalation,166,756419,5,0.7255,True,0.4352,18
+Shweta Saxena,22,Low Risk,"Main drivers: Low payment consistency, 40 days overdue, 1 missed payments",Gentle reminder via SMS,40,1088924,1,0.7766,True,0.638,10
+Tanvi Khan,24,Low Risk,"Main drivers: Low payment consistency, 38 days overdue, 1 missed payments",Gentle reminder via SMS,38,2389932,1,0.5303,True,0.6525,19
+Sunil Iyer,66,High Risk,"Main drivers: 140 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,140,1663753,4,0.371,True,0.3275,2
+Vivek Pandey,8,Low Risk,"Main drivers: Low payment consistency, 10 days overdue, Low response rate",Gentle reminder via SMS,10,413772,0,0.8767,True,0.7442,7
+Karan Reddy,69,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,146,1724499,4,0.1718,True,0.3335,13
+Ravi Mishra,67,High Risk,"Main drivers: 4 missed payments, 138 days overdue, Low payment consistency",Priority call with escalation,138,580107,4,0.2331,True,0.3481,0
+Shreya Rao,43,Medium Risk,"Main drivers: Low payment consistency, 76 days overdue, 2 missed payments",Scheduled follow-up call,76,2084406,2,0.7732,True,0.1626,13
+Tanvi Agarwal,68,High Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Priority call with escalation,126,2526334,4,0.1431,True,0.2672,1
+Ashok Rao,24,Low Risk,"Main drivers: Low payment consistency, 45 days overdue, 1 missed payments",Gentle reminder via SMS,45,2095213,1,0.7265,True,0.6035,22
+Aditi Verma,20,Low Risk,"Main drivers: 44 days overdue, 1 missed payments, Low payment consistency",Gentle reminder via SMS,44,3367509,1,0.8583,True,0.7379,3
+Anjali Chauhan,11,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,0,2788499,0,0.5641,True,0.6654,23
+Abhishek Khan,82,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Priority call with escalation,167,1922722,5,0.125,True,0.2051,18
+Sachin Bhat,56,Medium Risk,"Main drivers: 107 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,107,2819860,3,0.1992,True,0.349,5
+Priya Nair,19,Low Risk,"Main drivers: Low response rate, Low payment consistency, 18 days overdue",Pause outreach – potential contact fatigue detected,18,557884,0,0.0454,True,0.6667,24
+Sunita Ghosh,38,Medium Risk,"Main drivers: 75 days overdue, Low payment consistency, 2 missed payments",Scheduled follow-up call,75,2008254,2,0.8061,True,0.4093,0
+Shweta Kapoor,42,Medium Risk,"Main drivers: 71 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,71,996471,2,0.1112,True,0.5191,16
+Naveen Khan,51,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,108,4262486,3,0.6578,True,0.3883,7
+Vishal Sinha,24,Low Risk,"Main drivers: Low payment consistency, Low response rate, 11 days overdue",Gentle reminder via SMS,11,4165532,0,0.1993,True,0.3071,18
+Ravi Pandey,80,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Priority call with escalation,160,1710667,5,0.1069,True,0.2199,20
+Rahul Chauhan,22,Low Risk,"Main drivers: 44 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,44,3626556,1,0.8172,True,0.6494,0
+Simran Malhotra,37,Medium Risk,"Main drivers: 89 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,89,2876340,2,0.6741,True,0.6356,4
+Yash Gupta,51,Medium Risk,"Main drivers: 3 missed payments, 102 days overdue, Low payment consistency",Scheduled follow-up call,102,267517,3,0.5797,True,0.3656,15
+Manish Mehta,11,Low Risk,"Main drivers: Low payment consistency, Low response rate, 7 days overdue",Gentle reminder via SMS,7,1366133,0,0.6794,True,0.6743,5
+Suresh Pandey,80,High Risk,"Main drivers: 5 missed payments, 152 days overdue, Low payment consistency",Priority call with escalation,152,714475,5,0.2254,True,0.1273,7
+Vivek Banerjee,46,Medium Risk,"Main drivers: 3 missed payments, 90 days overdue, Low payment consistency",Scheduled follow-up call,90,3948311,3,0.7665,True,0.4381,12
+Arjun Sharma,83,High Risk,"Main drivers: 5 missed payments, 173 days overdue, Low payment consistency",Priority call with escalation,173,757013,5,0.1474,True,0.186,15
+Nisha Reddy,37,Medium Risk,"Main drivers: 86 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,86,2797890,2,0.9205,True,0.4917,2
+Akash Thakur,84,High Risk,"Main drivers: 5 missed payments, 157 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,157,1261078,5,0.0,True,0.0868,18
+Rahul Mishra,77,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Priority call with escalation,174,4347843,5,0.6614,True,0.2404,11
+Megha Chopra,85,High Risk,"Main drivers: 176 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,176,433226,5,0.0721,True,0.1214,15
+Anjali Saxena,83,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Priority call with escalation,174,3676591,5,0.2612,True,0.1475,10
+Karan Khan,43,Medium Risk,"Main drivers: 83 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,83,3276727,2,0.2447,True,0.5195,9
+Varun Khan,39,Medium Risk,"Main drivers: 81 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,81,4126923,2,0.463,True,0.58,24
+Preeti Verma,65,High Risk,"Main drivers: 145 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,145,3612101,4,0.7525,True,0.2438,19
+Krishna Chopra,39,Medium Risk,"Main drivers: Low payment consistency, 2 missed payments, 67 days overdue",Scheduled follow-up call,67,707956,2,0.6808,True,0.3562,3
+Manoj Mishra,80,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Priority call with escalation,160,3910529,5,0.1112,True,0.2181,11
+Manoj Nair,66,High Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,126,3412096,4,0.0,True,0.4043,22
+Pooja Desai,72,High Risk,"Main drivers: 5 missed payments, 163 days overdue, Low payment consistency",Priority call with escalation,163,4289669,5,0.9382,True,0.2718,1
+Karan Mishra,40,Medium Risk,"Main drivers: 81 days overdue, 2 missed payments, Low response rate",Scheduled follow-up call,81,763950,2,0.1124,True,0.7169,23
+Neha Reddy,71,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,146,184211,4,0.1187,True,0.2824,21
+Aditi Sharma,78,High Risk,"Main drivers: 5 missed payments, 155 days overdue, Low payment consistency",Priority call with escalation,155,4101966,5,0.1593,True,0.256,18
+Abhishek Rao,84,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,167,4266950,5,0.0,True,0.1428,24
+Arjun Iyer,42,Medium Risk,"Main drivers: 83 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,83,274798,2,0.3054,True,0.5359,4
+Rahul Banerjee,50,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,112,1539814,3,0.8039,True,0.4301,7
+Swati Patel,41,Medium Risk,"Main drivers: 75 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,75,1892376,2,0.2033,True,0.5682,6
+Tanvi Thakur,65,High Risk,"Main drivers: 4 missed payments, 121 days overdue, Low payment consistency",Priority call with escalation,121,3900113,4,0.0,True,0.4158,13
+Kavita Kumar,71,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,142,3030097,4,0.0,True,0.3145,23
+Lakshmi Mehta,24,Low Risk,"Main drivers: Low payment consistency, 40 days overdue, 1 missed payments",Gentle reminder via SMS,40,164683,1,0.7053,True,0.581,22
+Nisha Pandey,76,High Risk,"Main drivers: 5 missed payments, 166 days overdue, Low payment consistency",Priority call with escalation,166,3012475,5,0.6914,True,0.2065,2
+Pallavi Verma,12,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,1,1996755,0,0.6002,True,0.6218,17
+Shweta Menon,13,Low Risk,"Main drivers: Low payment consistency, 28 days overdue, Low response rate",Gentle reminder via SMS,28,1915039,0,0.7876,True,0.6771,15
+Rahul Pandey,57,Medium Risk,"Main drivers: 3 missed payments, 104 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,104,1464465,3,0.0146,True,0.3695,22
+Kritika Khan,26,Low Risk,"Main drivers: 50 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,50,4201814,1,0.6339,True,0.5894,18
+Ananya Ghosh,43,Medium Risk,"Main drivers: 74 days overdue, 2 missed payments, Low response rate",Pause outreach – potential contact fatigue detected,74,1003170,2,0.032,True,0.5214,18
+Karan Agarwal,13,Low Risk,"Main drivers: Low payment consistency, Low response rate, 9 days overdue",Gentle reminder via SMS,9,2718644,0,0.5993,True,0.6141,17
+Sachin Chopra,70,High Risk,"Main drivers: 141 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,141,220830,4,0.0,True,0.3632,19
+Rohan Khan,31,Medium Risk,"Main drivers: Low response rate, 50 days overdue, Low payment consistency",Scheduled follow-up call,50,3571613,1,0.131,True,0.6098,15
+Manish Joshi,52,Medium Risk,"Main drivers: 117 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,117,3338049,3,0.7183,True,0.4088,7
+Priya Gupta,65,High Risk,"Main drivers: 4 missed payments, 120 days overdue, Low payment consistency",Priority call with escalation,120,530998,4,0.2858,True,0.2816,0
+Abhishek Kumar,30,Low Risk,"Main drivers: Low response rate, Low payment consistency, 38 days overdue",Pause outreach – potential contact fatigue detected,38,4069119,1,0.079,True,0.5915,16
+Preeti Saxena,18,Low Risk,"Main drivers: Low response rate, Low payment consistency, 27 days overdue",Gentle reminder via SMS,27,3755169,0,0.1039,True,0.7511,11
+Nisha Singh,9,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,2,84388,0,0.7466,True,0.672,20
+Shweta Patel,45,Medium Risk,"Main drivers: 83 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,83,1784767,2,0.1557,True,0.4579,10
+Isha Ghosh,83,High Risk,"Main drivers: 5 missed payments, 154 days overdue, Low payment consistency",Priority call with escalation,154,2338753,5,0.2038,True,0.0,4
+Rohan Kapoor,60,Medium Risk,"Main drivers: 116 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,116,1506618,3,0.0,True,0.3363,11
+Abhishek Thakur,9,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,1,4030080,0,0.7434,True,0.6695,16
+Nisha Kulkarni,53,Medium Risk,"Main drivers: 3 missed payments, 92 days overdue, Low payment consistency",Scheduled follow-up call,92,4437690,3,0.1641,True,0.3855,5
+Preeti Sharma,80,High Risk,"Main drivers: 5 missed payments, 165 days overdue, Low payment consistency",Priority call with escalation,165,3498443,5,0.2196,True,0.2401,0
+Divya Malhotra,60,Medium Risk,"Main drivers: 4 missed payments, 130 days overdue, Low payment consistency",Scheduled follow-up call,130,2567944,4,0.8877,True,0.3114,4
+Ananya Chopra,64,High Risk,"Main drivers: 143 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,143,510174,4,0.6656,True,0.3114,24
+Geeta Desai,53,Medium Risk,"Main drivers: 3 missed payments, 93 days overdue, Low payment consistency",Scheduled follow-up call,93,2890777,3,0.1524,True,0.4332,13
+Karan Khan,27,Low Risk,"Main drivers: Low payment consistency, Low response rate, 39 days overdue",Gentle reminder via SMS,39,2757996,1,0.2895,True,0.598,4
+Ashok Iyer,9,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,1,204246,0,0.6434,True,0.7161,21
+Pooja Sinha,39,Medium Risk,"Main drivers: 80 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,80,3705176,2,0.5746,True,0.4885,23
+Karan Nair,79,High Risk,"Main drivers: 5 missed payments, 168 days overdue, Low payment consistency",Priority call with escalation,168,2352394,5,0.3867,True,0.2198,0
+Karan Saxena,18,Low Risk,"Main drivers: Low response rate, Low payment consistency, 11 days overdue",Pause outreach – potential contact fatigue detected,11,520083,0,0.0,True,0.6745,17
+Shreya Sinha,84,High Risk,"Main drivers: 5 missed payments, 162 days overdue, Low payment consistency",Priority call with escalation,162,1021384,5,0.0087,True,0.0851,15
+Vikas Patel,36,Medium Risk,"Main drivers: 2 missed payments, 64 days overdue, Low payment consistency",Scheduled follow-up call,64,875964,2,0.6266,True,0.5034,8
+Anjali Mishra,30,Low Risk,"Main drivers: 54 days overdue, Low response rate, Low payment consistency",Gentle reminder via SMS,54,58104,1,0.1142,True,0.6654,18
+Priya Rao,29,Low Risk,"Main drivers: Low response rate, 44 days overdue, Low payment consistency",Gentle reminder via SMS,44,3065277,1,0.1594,True,0.652,21
+Harsh Gupta,46,Medium Risk,"Main drivers: 3 missed payments, 100 days overdue, Low payment consistency",Scheduled follow-up call,100,872663,3,0.9068,True,0.464,4
+Megha Gupta,33,Medium Risk,"Main drivers: 2 missed payments, 61 days overdue, Low payment consistency",Scheduled follow-up call,61,4409072,2,0.7276,True,0.5629,1
+Abhishek Malhotra,24,Low Risk,"Main drivers: 48 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,48,1215861,1,0.7085,True,0.6182,14
+Nikhil Chopra,61,High Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Priority call with escalation,126,3128612,4,0.7352,True,0.3229,6
+Meera Thakur,72,High Risk,"Main drivers: 5 missed payments, 152 days overdue, Low payment consistency",Priority call with escalation,152,2900005,5,0.9125,True,0.1542,3
+Sanjay Pandey,19,Low Risk,"Main drivers: Low response rate, Low payment consistency, 22 days overdue",Gentle reminder via SMS,22,266681,0,0.1304,True,0.6521,0
+Meera Das,68,High Risk,"Main drivers: 5 missed payments, 151 days overdue, Low payment consistency",Priority call with escalation,151,103018,5,0.7896,True,0.436,12
+Sneha Das,29,Low Risk,"Main drivers: Low response rate, Low payment consistency, 37 days overdue",Pause outreach – potential contact fatigue detected,37,2007197,1,0.0,True,0.645,19
+Sneha Sinha,14,Low Risk,"Main drivers: Low payment consistency, 27 days overdue, Low response rate",Gentle reminder via SMS,27,2063780,0,0.5937,True,0.7038,21
+Suresh Verma,12,Low Risk,"Main drivers: Low payment consistency, 20 days overdue, Low response rate",Gentle reminder via SMS,20,3448782,0,0.7084,True,0.6922,6
+Simran Verma,55,Medium Risk,"Main drivers: 106 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,106,4432408,3,0.2009,True,0.3906,14
+Vivek Pillai,64,High Risk,"Main drivers: 145 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,145,851186,4,0.6962,True,0.3449,22
+Simran Chauhan,83,High Risk,"Main drivers: 5 missed payments, 163 days overdue, Low payment consistency",Priority call with escalation,163,4396814,5,0.0634,True,0.1303,13
+Abhishek Desai,51,Medium Risk,"Main drivers: 3 missed payments, 98 days overdue, Low payment consistency",Scheduled follow-up call,98,1502293,3,0.7299,True,0.2882,22
+Manish Khan,86,High Risk,"Main drivers: 5 missed payments, 172 days overdue, Low payment consistency",Priority call with escalation,172,2560314,5,0.1348,True,0.0,18
+Isha Saxena,60,Medium Risk,"Main drivers: 118 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,118,1133905,3,0.0,True,0.342,21
+Geeta Pillai,38,Medium Risk,"Main drivers: 72 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,72,3114958,2,0.6622,True,0.4465,23
+Riya Mishra,93,High Risk,"Main drivers: 6 missed payments, 180 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,180,3267084,6,0.0,True,0.1041,19
+Anjali Sharma,68,High Risk,"Main drivers: 4 missed payments, 121 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,121,213451,4,0.0,True,0.2809,23
+Vikas Reddy,18,Low Risk,"Main drivers: Low response rate, 29 days overdue, Low payment consistency",Gentle reminder via SMS,29,1989290,0,0.1343,True,0.7862,17
+Deepika Mehta,50,Medium Risk,"Main drivers: 107 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,107,3433328,3,0.7226,True,0.4156,9
+Aditi Patel,50,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low response rate",Scheduled follow-up call,97,412322,3,0.1775,True,0.6062,8
+Yash Joshi,21,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 31 days overdue",Gentle reminder via SMS,31,4319796,1,0.6985,True,0.6354,24
+Lakshmi Rao,74,High Risk,"Main drivers: 5 missed payments, 155 days overdue, Low payment consistency",Priority call with escalation,155,4086716,5,0.7815,True,0.1447,7
+Vivek Reddy,81,High Risk,"Main drivers: 5 missed payments, 171 days overdue, Low payment consistency",Priority call with escalation,171,4368879,5,0.1802,True,0.257,9
+Lakshmi Bhat,38,Medium Risk,"Main drivers: 78 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,78,2099545,2,0.7079,True,0.4981,16
+Sachin Bhat,21,Low Risk,"Main drivers: Low payment consistency, 40 days overdue, 1 missed payments",Gentle reminder via SMS,40,1917802,1,0.8445,True,0.637,1
+Riya Malhotra,35,Medium Risk,"Main drivers: 2 missed payments, Low payment consistency, 62 days overdue",Scheduled follow-up call,62,1557075,2,0.7395,True,0.461,5
+Sunita Ghosh,14,Low Risk,"Main drivers: Low payment consistency, 22 days overdue, Low response rate",Gentle reminder via SMS,22,502948,0,0.6884,True,0.6317,4
+Harsh Thakur,54,Medium Risk,"Main drivers: 3 missed payments, 103 days overdue, Low payment consistency",Scheduled follow-up call,103,4177962,3,0.1851,True,0.454,8
+Megha Pillai,39,Medium Risk,"Main drivers: 74 days overdue, 2 missed payments, Low response rate",Scheduled follow-up call,74,3753085,2,0.073,True,0.7297,4
+Karan Mehta,32,Medium Risk,"Main drivers: Low payment consistency, Low response rate, 47 days overdue",Scheduled follow-up call,47,789641,1,0.1199,True,0.5405,17
+Priyanka Sharma,81,High Risk,"Main drivers: 5 missed payments, 159 days overdue, Low payment consistency",Priority call with escalation,159,4475134,5,0.1954,True,0.1402,19
+Kavita Banerjee,24,Low Risk,"Main drivers: 56 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,56,1563205,1,0.833,True,0.644,8
+Akash Pillai,58,Medium Risk,"Main drivers: 117 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,117,1713597,3,0.1858,True,0.3329,16
+Aarti Malhotra,59,Medium Risk,"Main drivers: 3 missed payments, Low payment consistency, 99 days overdue",Scheduled follow-up call,99,3774689,3,0.2053,True,0.1291,16
+Sachin Thakur,60,Medium Risk,"Main drivers: 4 missed payments, 123 days overdue, Low payment consistency",Scheduled follow-up call,123,2560331,4,0.8092,True,0.2695,11
+Sunita Pandey,80,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Priority call with escalation,160,3136748,5,0.1036,True,0.2167,6
+Neha Mehta,78,High Risk,"Main drivers: 5 missed payments, 151 days overdue, Low payment consistency",Priority call with escalation,151,844036,5,0.2633,True,0.1712,2
+Tanvi Chopra,81,High Risk,"Main drivers: 5 missed payments, 166 days overdue, Low payment consistency",Priority call with escalation,166,2378822,5,0.1333,True,0.2197,9
+Neha Sinha,26,Low Risk,"Main drivers: Low payment consistency, Low response rate, 1 missed payments",Gentle reminder via SMS,33,4010070,1,0.342,True,0.5808,1
+Priya Rao,80,High Risk,"Main drivers: 5 missed payments, 155 days overdue, Low payment consistency",Priority call with escalation,155,2397278,5,0.13,True,0.2063,24
+Lakshmi Joshi,74,High Risk,"Main drivers: 5 missed payments, 164 days overdue, Low payment consistency",Priority call with escalation,164,2892791,5,0.856,True,0.1906,2
+Sunita Desai,12,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,6,4189413,0,0.6032,True,0.6564,15
+Rajesh Verma,83,High Risk,"Main drivers: 5 missed payments, 164 days overdue, Low payment consistency",Priority call with escalation,164,3505605,5,0.3242,True,0.0,1
+Sachin Chopra,34,Medium Risk,"Main drivers: Low response rate, Low payment consistency, 55 days overdue",Pause outreach – potential contact fatigue detected,55,1314487,1,0.0,True,0.5395,23
+Aditi Gupta,35,Medium Risk,"Main drivers: 2 missed payments, 64 days overdue, Low payment consistency",Scheduled follow-up call,64,317623,2,0.6976,True,0.4948,9
+Sachin Saxena,24,Low Risk,"Main drivers: Low payment consistency, 46 days overdue, 1 missed payments",Gentle reminder via SMS,46,3656371,1,0.7975,True,0.5604,5
+Naveen Chauhan,73,High Risk,"Main drivers: 147 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,147,3305903,4,0.0903,True,0.1809,21
+Preeti Verma,8,Low Risk,"Main drivers: 18 days overdue, Low response rate, Low payment consistency",Gentle reminder via SMS,18,2277115,0,0.7094,True,0.9017,10
+Abhishek Malhotra,72,High Risk,"Main drivers: 5 missed payments, 156 days overdue, Low payment consistency",Priority call with escalation,156,1199402,5,0.706,True,0.3253,22
+Suresh Chopra,69,High Risk,"Main drivers: 145 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,145,1156116,4,0.1755,True,0.3155,6
+Manoj Saxena,81,High Risk,"Main drivers: 5 missed payments, 162 days overdue, Low payment consistency",Priority call with escalation,162,2965566,5,0.136,True,0.1992,14
+Pooja Kumar,83,High Risk,"Main drivers: 5 missed payments, 170 days overdue, Low payment consistency",Priority call with escalation,170,3781763,5,0.1004,True,0.194,5
+Karan Kumar,62,High Risk,"Main drivers: 4 missed payments, 125 days overdue, Low payment consistency",Priority call with escalation,125,319375,4,0.6091,True,0.3048,19
+Riya Mehta,63,High Risk,"Main drivers: 4 missed payments, 138 days overdue, Low payment consistency",Priority call with escalation,138,2135453,4,0.2788,True,0.5298,8
+Kritika Bhat,33,Medium Risk,"Main drivers: Low response rate, Low payment consistency, 48 days overdue",Pause outreach – potential contact fatigue detected,48,1280300,1,0.0,True,0.5477,21
+Karan Rao,53,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low response rate",Pause outreach – potential contact fatigue detected,112,3668731,3,0.0,True,0.6478,19
+Shreya Bhat,24,Low Risk,"Main drivers: Low payment consistency, 37 days overdue, 1 missed payments",Gentle reminder via SMS,37,4397087,1,0.6268,True,0.6076,11
+Sneha Nair,41,Medium Risk,"Main drivers: 2 missed payments, 63 days overdue, Low payment consistency",Scheduled follow-up call,63,3851411,2,0.1126,True,0.5081,18
+Amit Reddy,37,Medium Risk,"Main drivers: 2 missed payments, 68 days overdue, Low payment consistency",Scheduled follow-up call,68,1024416,2,0.633,True,0.4781,19
+Naveen Chauhan,68,High Risk,"Main drivers: 4 missed payments, 135 days overdue, Low payment consistency",Priority call with escalation,135,2323181,4,0.244,True,0.2904,2
+Sachin Iyer,74,High Risk,"Main drivers: 5 missed payments, 161 days overdue, Low payment consistency",Priority call with escalation,161,3413231,5,0.6748,True,0.2418,14
+Sachin Pandey,82,High Risk,"Main drivers: 5 missed payments, 175 days overdue, Low payment consistency",Priority call with escalation,175,3274696,5,0.2073,True,0.2163,1
+Nisha Malhotra,53,Medium Risk,"Main drivers: 115 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,115,4214003,3,0.6232,True,0.3729,20
+Kavita Das,36,Medium Risk,"Main drivers: 2 missed payments, Low payment consistency, 64 days overdue",Scheduled follow-up call,64,3350861,2,0.7722,True,0.4419,1
+Yash Menon,22,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 30 days overdue",Gentle reminder via SMS,30,2624804,1,0.6484,True,0.6212,21
+Aditya Nair,60,Medium Risk,"Main drivers: 4 missed payments, 131 days overdue, Low payment consistency",Scheduled follow-up call,131,4321717,4,0.74,True,0.3893,2
+Sunil Khan,57,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,112,1991243,3,0.2585,True,0.3538,5
+Anjali Kulkarni,53,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,108,1701128,3,0.5922,True,0.3256,14
+Lakshmi Patel,78,High Risk,"Main drivers: 177 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,177,3422654,5,0.642,True,0.2225,9
+Sunita Kapoor,36,Medium Risk,"Main drivers: 2 missed payments, 68 days overdue, Low payment consistency",Scheduled follow-up call,68,3279209,2,0.658,True,0.5166,8
+Naveen Singh,74,High Risk,"Main drivers: 5 missed payments, 157 days overdue, Low payment consistency",Priority call with escalation,157,224400,5,0.7347,True,0.2036,0
+Manoj Bhat,57,Medium Risk,"Main drivers: 119 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,119,2666025,3,0.2474,True,0.3774,15
+Ravi Mishra,39,Medium Risk,"Main drivers: 87 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,87,3333664,2,0.6955,True,0.4901,5
+Riya Mishra,34,Medium Risk,"Main drivers: 2 missed payments, 66 days overdue, Low payment consistency",Scheduled follow-up call,66,3603058,2,0.7064,True,0.5878,8
+Anjali Singh,33,Medium Risk,"Main drivers: 74 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,74,2144219,2,0.8942,True,0.6069,3
+Vishal Agarwal,24,Low Risk,"Main drivers: Low payment consistency, 44 days overdue, 1 missed payments",Gentle reminder via SMS,44,1755621,1,0.8085,True,0.571,1
+Sneha Ghosh,8,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,3,4221377,0,0.8369,True,0.7023,3
+Sanjay Ghosh,82,High Risk,"Main drivers: 5 missed payments, 153 days overdue, Low payment consistency",Priority call with escalation,153,4239339,5,0.1238,True,0.0925,0
+Ananya Thakur,82,High Risk,"Main drivers: 5 missed payments, 154 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,154,1253625,5,0.0,True,0.1408,18
+Divya Chopra,81,High Risk,"Main drivers: 5 missed payments, 173 days overdue, Low payment consistency",Priority call with escalation,173,242782,5,0.1283,True,0.2879,24
+Vikram Chopra,56,Medium Risk,"Main drivers: 106 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,106,3744466,3,0.0676,True,0.4084,9
+Amit Desai,26,Low Risk,"Main drivers: 50 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,50,1592246,1,0.5696,True,0.599,20
+Varun Das,33,Medium Risk,"Main drivers: Low response rate, Low payment consistency, 49 days overdue",Scheduled follow-up call,49,735331,1,0.028,True,0.5212,14
+Manoj Iyer,12,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,5,1803291,0,0.5122,True,0.6823,21
+Divya Thakur,28,Low Risk,"Main drivers: 58 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,58,3907606,1,0.5502,True,0.5894,18
+Anjali Patel,61,High Risk,"Main drivers: 4 missed payments, 124 days overdue, Low payment consistency",Priority call with escalation,124,2991448,4,0.6652,True,0.2982,15
+Shreya Saxena,70,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,142,2887117,4,0.0,True,0.3718,20
+Sanjay Iyer,20,Low Risk,"Main drivers: Low response rate, Low payment consistency, 29 days overdue",Gentle reminder via SMS,29,4490617,0,0.1101,True,0.7088,23
+Rohan Singh,85,High Risk,"Main drivers: 5 missed payments, 169 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,169,4290772,5,0.0,True,0.1137,21
+Pallavi Banerjee,59,Medium Risk,"Main drivers: 4 missed payments, 121 days overdue, Low payment consistency",Scheduled follow-up call,121,2052037,4,0.8426,True,0.3255,3
+Ananya Sinha,64,High Risk,"Main drivers: 4 missed payments, 124 days overdue, Low payment consistency",Priority call with escalation,124,4395007,4,0.354,True,0.3251,1
+Preeti Desai,22,Low Risk,"Main drivers: Low payment consistency, 36 days overdue, 1 missed payments",Gentle reminder via SMS,36,3742149,1,0.6599,True,0.6553,24
+Priya Malhotra,81,High Risk,"Main drivers: 5 missed payments, 169 days overdue, Low payment consistency",Priority call with escalation,169,3096821,5,0.1399,True,0.2655,12
+Sanjay Das,67,High Risk,"Main drivers: 4 missed payments, 123 days overdue, Low payment consistency",Priority call with escalation,123,2813802,4,0.1973,True,0.2651,0
+Lakshmi Desai,56,Medium Risk,"Main drivers: 3 missed payments, 100 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,100,4166263,3,0.0399,True,0.3758,16
+Naveen Menon,29,Low Risk,"Main drivers: Low payment consistency, Low response rate, 1 missed payments",Gentle reminder via SMS,34,4497198,1,0.1808,True,0.5332,12
+Vikas Singh,40,Medium Risk,"Main drivers: 86 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,86,1622325,2,0.6853,True,0.4776,3
+Lakshmi Pandey,62,High Risk,"Main drivers: 4 missed payments, 133 days overdue, Low payment consistency",Priority call with escalation,133,3621744,4,0.7092,True,0.3377,6
+Sneha Desai,17,Low Risk,"Main drivers: Low response rate, Low payment consistency, 17 days overdue",Gentle reminder via SMS,17,1135798,0,0.1073,True,0.7573,16
+Shreya Sharma,56,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,112,2742460,3,0.2392,True,0.39,8
+Shreya Banerjee,14,Low Risk,"Main drivers: Low payment consistency, 28 days overdue, Low response rate",Gentle reminder via SMS,28,4124362,0,0.7161,True,0.6756,3
+Deepika Malhotra,45,Medium Risk,"Main drivers: 76 days overdue, 2 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,76,1712377,2,0.0,True,0.4841,18
+Rahul Mehta,26,Low Risk,"Main drivers: 58 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,58,1261557,1,0.7926,True,0.5665,0
+Neha Singh,79,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Priority call with escalation,174,4307515,5,0.2973,True,0.3018,9
+Manoj Ghosh,69,High Risk,"Main drivers: 4 missed payments, 125 days overdue, Low payment consistency",Priority call with escalation,125,3341049,4,0.1226,True,0.2094,3
+Sanjay Thakur,64,High Risk,"Main drivers: 144 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,144,1499687,4,0.7122,True,0.3213,8
+Priyanka Rao,55,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,108,932160,3,0.0403,True,0.4905,12
+Harsh Verma,18,Low Risk,"Main drivers: Low response rate, Low payment consistency, 21 days overdue",Gentle reminder via SMS,21,4066025,0,0.1307,True,0.7155,13
+Ravi Singh,43,Medium Risk,"Main drivers: 2 missed payments, 67 days overdue, Low payment consistency",Scheduled follow-up call,67,3611684,2,0.039,True,0.4896,9
+Shweta Sinha,37,Medium Risk,"Main drivers: 2 missed payments, 68 days overdue, Low payment consistency",Scheduled follow-up call,68,2956893,2,0.7131,True,0.4404,5
+Pooja Khan,81,High Risk,"Main drivers: 5 missed payments, 164 days overdue, Low payment consistency",Priority call with escalation,164,3797963,5,0.1768,True,0.1681,15
+Nikhil Nair,21,Low Risk,"Main drivers: 48 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,48,3883910,1,0.8738,True,0.685,5
+Kritika Patel,71,High Risk,"Main drivers: 140 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,140,3160629,4,0.1395,True,0.2027,16
+Arjun Das,78,High Risk,"Main drivers: 5 missed payments, 161 days overdue, Low payment consistency",Priority call with escalation,161,2268776,5,0.2486,True,0.2805,9
+Priya Kulkarni,53,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,108,3377045,3,0.2082,True,0.5002,17
+Rahul Thakur,40,Medium Risk,"Main drivers: 85 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,85,4349092,2,0.6019,True,0.4856,21
+Manoj Reddy,26,Low Risk,"Main drivers: 52 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,52,2641578,1,0.6632,True,0.5806,17
+Karan Reddy,66,High Risk,"Main drivers: 4 missed payments, 122 days overdue, Low payment consistency",Priority call with escalation,122,977616,4,0.1257,True,0.3351,2
+Sanjay Malhotra,41,Medium Risk,"Main drivers: 86 days overdue, 2 missed payments, Low response rate",Scheduled follow-up call,86,4226733,2,0.2077,True,0.6351,19
+Divya Singh,82,High Risk,"Main drivers: 178 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,178,1259956,5,0.1781,True,0.2293,20
+Vishal Verma,67,High Risk,"Main drivers: 4 missed payments, 130 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,130,1499036,4,0.022,True,0.3754,24
+Ananya Thakur,23,Low Risk,"Main drivers: 41 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,41,2878729,1,0.6405,True,0.6724,14
+Yash Khan,55,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low payment consistency",Scheduled follow-up call,97,1818377,3,0.1163,True,0.3981,14
+Kritika Chauhan,80,High Risk,"Main drivers: 5 missed payments, 159 days overdue, Low payment consistency",Priority call with escalation,159,1074923,5,0.2571,True,0.1582,3
+Neha Mishra,57,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,108,1729856,3,0.0467,True,0.3986,8
+Sunita Gupta,25,Low Risk,"Main drivers: 50 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,50,565110,1,0.7426,True,0.6104,18
+Vikram Patel,40,Medium Risk,"Main drivers: 84 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,84,973163,2,0.6184,True,0.4732,23
+Deepika Verma,81,High Risk,"Main drivers: 5 missed payments, 173 days overdue, Low payment consistency",Priority call with escalation,173,3021539,5,0.1878,True,0.2393,16
+Akash Sharma,64,High Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Priority call with escalation,126,4211271,4,0.2346,True,0.4017,10
+Swati Pandey,14,Low Risk,"Main drivers: Low payment consistency, Low response rate, 20 days overdue",Gentle reminder via SMS,20,4051879,0,0.5846,True,0.6955,24
+Ashok Das,24,Low Risk,"Main drivers: 43 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,43,3690887,1,0.6417,True,0.6486,8
+Sanjay Reddy,68,High Risk,"Main drivers: 4 missed payments, 138 days overdue, Low payment consistency",Priority call with escalation,138,2331523,4,0.1009,True,0.3677,9
+Manoj Joshi,57,Medium Risk,"Main drivers: 3 missed payments, 102 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,102,3884358,3,0.0089,True,0.3501,17
+Ananya Verma,42,Medium Risk,"Main drivers: 2 missed payments, 67 days overdue, Low response rate",Pause outreach – potential contact fatigue detected,67,1222261,2,0.018,True,0.5272,19
+Manish Khan,67,High Risk,"Main drivers: 4 missed payments, 128 days overdue, Low payment consistency",Priority call with escalation,128,260537,4,0.0063,True,0.376,12
+Vikas Desai,48,Medium Risk,"Main drivers: 3 missed payments, 91 days overdue, Low payment consistency",Scheduled follow-up call,91,1765124,3,0.6619,True,0.4253,7
+Neha Mehta,13,Low Risk,"Main drivers: Low payment consistency, 23 days overdue, Low response rate",Gentle reminder via SMS,23,850531,0,0.7109,True,0.6679,6
+Sneha Bhat,62,High Risk,"Main drivers: 4 missed payments, 124 days overdue, Low payment consistency",Priority call with escalation,124,873645,4,0.6308,True,0.3033,16
+Naveen Nair,72,High Risk,"Main drivers: 140 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,140,1437127,4,0.0191,True,0.232,20
+Suresh Chauhan,57,Medium Risk,"Main drivers: 110 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,110,480082,3,0.0142,True,0.44,22
+Swati Das,53,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low payment consistency",Scheduled follow-up call,97,1930277,3,0.1402,True,0.4503,14
+Gaurav Das,70,High Risk,"Main drivers: 4 missed payments, 138 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,138,4263849,4,0.0647,True,0.2896,19
+Neha Desai,83,High Risk,"Main drivers: 178 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,178,3456794,5,0.2358,True,0.1894,14
+Preeti Sharma,23,Low Risk,"Main drivers: Low payment consistency, Low response rate, 16 days overdue",Gentle reminder via SMS,16,1624777,0,0.2491,True,0.3697,0
+Nikhil Thakur,51,Medium Risk,"Main drivers: 3 missed payments, 98 days overdue, Low payment consistency",Scheduled follow-up call,98,3513905,3,0.4854,True,0.3945,24
+Rohan Sharma,39,Medium Risk,"Main drivers: 81 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,81,3521664,2,0.6082,True,0.4997,13
+Suresh Banerjee,54,Medium Risk,"Main drivers: 3 missed payments, 103 days overdue, Low payment consistency",Scheduled follow-up call,103,982181,3,0.1226,True,0.4951,4
+Ravi Malhotra,74,High Risk,"Main drivers: 5 missed payments, 151 days overdue, Low payment consistency",Priority call with escalation,151,3125810,5,0.6402,True,0.1779,10
+Vishal Patel,26,Low Risk,"Main drivers: Low payment consistency, Low response rate, 18 days overdue",Gentle reminder via SMS,18,1500633,0,0.0,True,0.344,15
+Neha Mishra,75,High Risk,"Main drivers: 5 missed payments, 164 days overdue, Low payment consistency",Priority call with escalation,164,1542854,5,0.3352,True,0.3825,1
+Swati Das,44,Medium Risk,"Main drivers: 84 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,84,2070774,2,0.1442,True,0.5222,7
+Abhishek Kumar,9,Low Risk,"Main drivers: Low payment consistency, Low response rate, 7 days overdue",Gentle reminder via SMS,7,2799358,0,0.8242,True,0.7045,10
+Abhishek Singh,20,Low Risk,"Main drivers: Low response rate, Low payment consistency, 27 days overdue",Gentle reminder via SMS,27,3869562,0,0.1904,True,0.6534,17
+Anjali Verma,4,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,4,3199664,0,0.8111,True,0.9454,2
+Rajesh Desai,62,High Risk,"Main drivers: 144 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,144,1774524,4,0.8026,True,0.3798,0
+Kavita Nair,49,Medium Risk,"Main drivers: 3 missed payments, 100 days overdue, Low payment consistency",Scheduled follow-up call,100,1259632,3,0.8456,True,0.3372,10
+Aarti Malhotra,81,High Risk,"Main drivers: 5 missed payments, 163 days overdue, Low payment consistency",Priority call with escalation,163,2331621,5,0.0,True,0.2762,15
+Sachin Pillai,58,Medium Risk,"Main drivers: 117 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,117,146478,3,0.0509,True,0.4214,17
+Ravi Kulkarni,64,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,146,3252087,4,0.7924,True,0.265,15
+Ananya Kumar,34,Medium Risk,"Main drivers: 2 missed payments, 63 days overdue, Low payment consistency",Scheduled follow-up call,63,918711,2,0.6964,True,0.549,22
+Vivek Iyer,48,Medium Risk,"Main drivers: 3 missed payments, 90 days overdue, Low payment consistency",Scheduled follow-up call,90,3720584,3,0.8143,True,0.3107,9
+Ashok Singh,56,Medium Risk,"Main drivers: 116 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,116,1628715,3,0.2227,True,0.4531,17
+Ravi Pillai,54,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low payment consistency",Scheduled follow-up call,97,2599310,3,0.2423,True,0.3549,5
+Manoj Kapoor,15,Low Risk,"Main drivers: Low response rate, Low payment consistency, 10 days overdue",Gentle reminder via SMS,10,1636687,0,0.1667,True,0.736,18
+Vishal Sharma,23,Low Risk,"Main drivers: 53 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,53,969612,1,0.9023,True,0.6097,3
+Sneha Pandey,82,High Risk,"Main drivers: 5 missed payments, 172 days overdue, Low payment consistency",Priority call with escalation,172,436387,5,0.2386,True,0.1672,12
+Priya Nair,30,Low Risk,"Main drivers: Low response rate, Low payment consistency, 46 days overdue",Gentle reminder via SMS,46,3655259,1,0.1468,True,0.5785,23
+Vikas Kapoor,69,High Risk,"Main drivers: 4 missed payments, 139 days overdue, Low payment consistency",Priority call with escalation,139,1553613,4,0.1161,True,0.3221,13
+Pooja Sharma,69,High Risk,"Main drivers: 148 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,148,1306638,4,0.2619,True,0.3007,2
+Pallavi Singh,59,Medium Risk,"Main drivers: 4 missed payments, 138 days overdue, Low payment consistency",Scheduled follow-up call,138,2163174,4,0.6568,True,0.5359,9
+Arjun Thakur,7,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,4,2439525,0,0.7309,True,0.8055,5
+Sachin Iyer,13,Low Risk,"Main drivers: Low payment consistency, 19 days overdue, Low response rate",Gentle reminder via SMS,19,3104010,0,0.8064,True,0.6239,0
+Naveen Sinha,82,High Risk,"Main drivers: 5 missed payments, 168 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,168,2465070,5,0.0,True,0.2725,22
+Aarti Sinha,38,Medium Risk,"Main drivers: Low payment consistency, Low response rate, 45 days overdue",Pause outreach – potential contact fatigue detected,45,498626,1,0.0,True,0.2677,23
+Rohan Pillai,12,Low Risk,"Main drivers: Low payment consistency, Low response rate, 11 days overdue",Gentle reminder via SMS,11,297859,0,0.5987,True,0.6705,13
+Kavita Khan,37,Medium Risk,"Main drivers: Low payment consistency, 2 missed payments, 69 days overdue",Scheduled follow-up call,69,1555236,2,0.7827,True,0.4088,7
+Ashok Malhotra,19,Low Risk,"Main drivers: Low response rate, Low payment consistency, 16 days overdue",Pause outreach – potential contact fatigue detected,16,4010412,0,0.0,True,0.6875,18
+Sneha Menon,50,Medium Risk,"Main drivers: 114 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,114,2299870,3,0.7153,True,0.4578,13
+Naveen Patel,65,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,146,603305,4,0.2989,True,0.5046,9
+Vivek Thakur,79,High Risk,"Main drivers: 5 missed payments, 153 days overdue, Low payment consistency",Priority call with escalation,153,4266341,5,0.1049,True,0.2438,16
+Abhishek Desai,25,Low Risk,"Main drivers: Low payment consistency, 47 days overdue, 1 missed payments",Gentle reminder via SMS,47,3768834,1,0.7531,True,0.5366,8
+Priyanka Iyer,56,Medium Risk,"Main drivers: 107 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,107,2636988,3,0.1797,True,0.3863,5
+Lakshmi Gupta,27,Low Risk,"Main drivers: Low payment consistency, 51 days overdue, 1 missed payments",Gentle reminder via SMS,51,213366,1,0.6842,True,0.5443,10
+Vivek Khan,55,Medium Risk,"Main drivers: 3 missed payments, 95 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,95,511420,3,0.0118,True,0.394,24
+Shreya Gupta,36,Medium Risk,"Main drivers: 2 missed payments, 69 days overdue, Low payment consistency",Scheduled follow-up call,69,2260401,2,0.6558,True,0.5506,6
+Pooja Das,57,Medium Risk,"Main drivers: 3 missed payments, 101 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,101,1688161,3,0.0,True,0.3856,16
+Preeti Singh,39,Medium Risk,"Main drivers: Low payment consistency, 74 days overdue, 2 missed payments",Scheduled follow-up call,74,1047199,2,0.7806,True,0.3828,0
+Kavita Chopra,86,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,160,669902,5,0.0,True,0.0,21
+Sachin Mehta,72,High Risk,"Main drivers: 5 missed payments, 150 days overdue, Low payment consistency",Priority call with escalation,150,1547112,5,0.7237,True,0.2279,4
+Aditi Gupta,68,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,142,1735676,4,0.2151,True,0.3332,8
+Deepika Mehta,79,High Risk,"Main drivers: 5 missed payments, 154 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,154,1379073,5,0.0,True,0.2692,17
+Arjun Das,86,High Risk,"Main drivers: 178 days overdue, 5 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,178,4162585,5,0.0,True,0.1473,23
+Isha Bhat,91,High Risk,"Main drivers: 6 missed payments, 180 days overdue, Low payment consistency",Priority call with escalation,180,1694996,6,0.1342,True,0.1306,20
+Ravi Malhotra,36,Medium Risk,"Main drivers: 81 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,81,3255417,2,0.793,True,0.5657,1
+Swati Saxena,49,Medium Risk,"Main drivers: 3 missed payments, 91 days overdue, Low payment consistency",Scheduled follow-up call,91,711436,3,0.6872,True,0.3262,10
+Harsh Menon,75,High Risk,"Main drivers: 178 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,178,2552788,5,0.8824,True,0.2279,5
+Kritika Iyer,88,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Priority call with escalation,174,1361144,5,0.0473,True,0.0,7
+Megha Iyer,7,Low Risk,Main drivers: Low payment consistency,Gentle reminder via SMS,3,1560330,0,0.9113,True,0.7093,3
+Vikas Sinha,67,High Risk,"Main drivers: 4 missed payments, 134 days overdue, Low payment consistency",Priority call with escalation,134,980248,4,0.2251,True,0.3169,17
+Manoj Das,57,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,108,2616411,3,0.0718,True,0.3795,10
+Geeta Banerjee,82,High Risk,"Main drivers: 5 missed payments, 162 days overdue, Low payment consistency",Priority call with escalation,162,1702439,5,0.1027,True,0.1521,4
+Tanvi Thakur,26,Low Risk,"Main drivers: Low payment consistency, 47 days overdue, 1 missed payments",Gentle reminder via SMS,47,1840094,1,0.6053,True,0.5991,14
+Vikram Pandey,39,Medium Risk,"Main drivers: 72 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,72,3446172,2,0.5466,True,0.4445,17
+Abhishek Pillai,39,Medium Risk,"Main drivers: 71 days overdue, 2 missed payments, Low response rate",Scheduled follow-up call,71,1068325,2,0.1203,True,0.6518,1
+Neha Das,57,Medium Risk,"Main drivers: 115 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,115,1972571,3,0.0976,True,0.4481,21
+Sunil Pandey,84,High Risk,"Main drivers: 5 missed payments, 172 days overdue, Low payment consistency",Priority call with escalation,172,4428323,5,0.0187,True,0.1586,10
+Sanjay Chopra,45,Medium Risk,"Main drivers: 80 days overdue, 2 missed payments, Low response rate",Pause outreach – potential contact fatigue detected,80,606218,2,0.0128,True,0.5113,24
+Rahul Joshi,42,Medium Risk,"Main drivers: 80 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,80,3824144,2,0.279,True,0.5322,12
+Manoj Mishra,53,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,112,3445252,3,0.7204,True,0.3131,3
+Lakshmi Joshi,56,Medium Risk,"Main drivers: 3 missed payments, 95 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,95,826052,3,0.0746,True,0.34,21
+Priyanka Pandey,36,Medium Risk,"Main drivers: 71 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,71,1994957,2,0.6811,True,0.5438,6
+Nikhil Bhat,71,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,146,1437080,4,0.1872,True,0.2615,10
+Rahul Thakur,36,Medium Risk,"Main drivers: 2 missed payments, 62 days overdue, Low payment consistency",Scheduled follow-up call,62,1110928,2,0.6563,True,0.4898,21
+Pallavi Chopra,23,Low Risk,"Main drivers: Low payment consistency, 37 days overdue, 1 missed payments",Gentle reminder via SMS,37,2530279,1,0.6008,True,0.637,23
+Abhishek Das,41,Medium Risk,"Main drivers: 2 missed payments, 66 days overdue, Low payment consistency",Scheduled follow-up call,66,2109343,2,0.1092,True,0.5361,3
+Rohan Mishra,35,Medium Risk,"Main drivers: 2 missed payments, 68 days overdue, Low payment consistency",Scheduled follow-up call,68,4105392,2,0.7793,True,0.5028,14
+Sachin Reddy,10,Low Risk,"Main drivers: Low payment consistency, Low response rate, 12 days overdue",Gentle reminder via SMS,12,2735016,0,0.7981,True,0.6821,0
+Krishna Reddy,83,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,174,1253289,5,0.0,True,0.2698,22
+Pooja Kulkarni,19,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 30 days overdue",Gentle reminder via SMS,30,451939,1,0.7898,True,0.6978,2
+Krishna Mehta,57,Medium Risk,"Main drivers: 113 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,113,1061207,3,0.0942,True,0.4318,13
+Sunil Verma,11,Low Risk,"Main drivers: Low payment consistency, 21 days overdue, Low response rate",Gentle reminder via SMS,21,3291972,0,0.7657,True,0.7206,5
+Aarti Bhat,54,Medium Risk,"Main drivers: 3 missed payments, 92 days overdue, Low payment consistency",Scheduled follow-up call,92,313224,3,0.1501,True,0.35,17
+Lakshmi Gupta,87,High Risk,"Main drivers: 5 missed payments, 170 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,170,4423473,5,0.0908,True,0.0,24
+Preeti Patel,41,Medium Risk,"Main drivers: 2 missed payments, 66 days overdue, Low payment consistency",Scheduled follow-up call,66,2720793,2,0.1033,True,0.5256,0
+Rajesh Chauhan,26,Low Risk,"Main drivers: 53 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,53,2328124,1,0.7081,True,0.598,5
+Vivek Patel,67,High Risk,"Main drivers: 4 missed payments, 137 days overdue, Low payment consistency",Priority call with escalation,137,3932227,4,0.1944,True,0.3825,5
+Vivek Banerjee,24,Low Risk,"Main drivers: Low payment consistency, 41 days overdue, 1 missed payments",Gentle reminder via SMS,41,2082290,1,0.596,True,0.6458,20
+Harsh Kapoor,32,Medium Risk,"Main drivers: 2 missed payments, 63 days overdue, Low payment consistency",Scheduled follow-up call,63,2527970,2,0.6859,True,0.6411,15
+Kritika Kapoor,58,Medium Risk,"Main drivers: 4 missed payments, 125 days overdue, Low payment consistency",Scheduled follow-up call,125,3898877,4,0.8866,True,0.3669,4
+Abhishek Pandey,13,Low Risk,"Main drivers: Low payment consistency, 20 days overdue, Low response rate",Gentle reminder via SMS,20,1736408,0,0.6961,True,0.6649,16
+Divya Bhat,78,High Risk,"Main drivers: 5 missed payments, 168 days overdue, Low payment consistency",Priority call with escalation,168,2810742,5,0.1706,True,0.3972,9
+Rajesh Kulkarni,80,High Risk,"Main drivers: 5 missed payments, 151 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,151,3097272,5,0.0,True,0.1976,20
+Anjali Mishra,34,Medium Risk,"Main drivers: Low payment consistency, Low response rate, 1 missed payments",Pause outreach – potential contact fatigue detected,34,1064675,1,0.0,True,0.3597,17
+Divya Sharma,11,Low Risk,"Main drivers: 29 days overdue, Low payment consistency, Low response rate",Gentle reminder via SMS,29,3573375,0,0.7237,True,0.8396,6
+Yash Pillai,25,Low Risk,"Main drivers: 56 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,56,974188,1,0.7148,True,0.6392,2
+Harsh Pandey,30,Low Risk,"Main drivers: Low payment consistency, Low response rate, 46 days overdue",Gentle reminder via SMS,46,2170088,1,0.2205,True,0.5746,12
+Lakshmi Saxena,74,High Risk,"Main drivers: 5 missed payments, 162 days overdue, Low payment consistency",Priority call with escalation,162,2329484,5,0.715,True,0.2323,14
+Shweta Mishra,18,Low Risk,"Main drivers: Low response rate, Low payment consistency, 18 days overdue",Pause outreach – potential contact fatigue detected,18,4114223,0,0.0564,True,0.735,19
+Yash Kumar,48,Medium Risk,"Main drivers: 113 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,113,2831988,3,0.7435,True,0.5202,18
+Karan Kulkarni,13,Low Risk,"Main drivers: Low response rate, Low payment consistency, 7 days overdue",Gentle reminder via SMS,7,3928047,0,0.2444,True,0.7692,2
+Sunil Banerjee,18,Low Risk,"Main drivers: Low response rate, Low payment consistency, 25 days overdue",Gentle reminder via SMS,25,3477792,0,0.2063,True,0.7124,3
+Shreya Pandey,50,Medium Risk,"Main drivers: 112 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,112,496510,3,0.7379,True,0.4273,4
+Riya Saxena,35,Medium Risk,"Main drivers: 70 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,70,3584168,2,0.7621,True,0.5474,0
+Swati Banerjee,12,Low Risk,"Main drivers: Low payment consistency, 29 days overdue, Low response rate",Gentle reminder via SMS,29,4064447,0,0.856,True,0.7169,3
+Rajesh Sharma,69,High Risk,"Main drivers: 4 missed payments, 134 days overdue, Low payment consistency",Priority call with escalation,134,1682879,4,0.035,True,0.3303,11
+Simran Rao,40,Medium Risk,"Main drivers: 2 missed payments, 66 days overdue, Low response rate",Pause outreach – potential contact fatigue detected,66,1789752,2,0.0,True,0.6394,23
+Ananya Chopra,31,Medium Risk,"Main drivers: 2 missed payments, 64 days overdue, Low payment consistency",Scheduled follow-up call,64,3302331,2,0.8006,True,0.6851,9
+Abhishek Kapoor,31,Medium Risk,"Main drivers: Low payment consistency, 35 days overdue, 1 missed payments",Scheduled follow-up call,35,3773455,1,0.6992,True,0.2059,22
+Sunita Desai,19,Low Risk,"Main drivers: Low response rate, Low payment consistency, 24 days overdue",Pause outreach – potential contact fatigue detected,24,4344518,0,0.0,True,0.7286,24
+Simran Ghosh,22,Low Risk,"Main drivers: Low payment consistency, 36 days overdue, 1 missed payments",Gentle reminder via SMS,36,412082,1,0.7053,True,0.6451,20
+Ashok Banerjee,15,Low Risk,"Main drivers: Low response rate, Low payment consistency",Pause outreach – potential contact fatigue detected,0,210139,0,0.0478,True,0.7239,19
+Naveen Pillai,69,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,142,3913722,4,0.1055,True,0.3681,23
+Ananya Agarwal,25,Low Risk,"Main drivers: Low payment consistency, 36 days overdue, 1 missed payments",Gentle reminder via SMS,36,2755866,1,0.4919,True,0.6118,24
+Swati Desai,64,High Risk,"Main drivers: 140 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,140,1216786,4,0.6793,True,0.307,12
+Isha Sharma,70,High Risk,"Main drivers: 4 missed payments, 135 days overdue, Low payment consistency",Priority call with escalation,135,101601,4,0.1161,True,0.2162,22
+Neha Desai,69,High Risk,"Main drivers: 4 missed payments, 132 days overdue, Low payment consistency",Priority call with escalation,132,3184684,4,0.0646,True,0.2733,13
+Sachin Chauhan,62,High Risk,"Main drivers: 4 missed payments, 127 days overdue, Low payment consistency",Priority call with escalation,127,3393068,4,0.5373,True,0.3408,22
+Priya Pandey,61,High Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Priority call with escalation,126,638085,4,0.1913,True,0.5565,4
+Tanvi Banerjee,8,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,0,1968925,0,0.85,True,0.6652,3
+Shweta Ghosh,80,High Risk,"Main drivers: 5 missed payments, 163 days overdue, Low payment consistency",Priority call with escalation,163,3018887,5,0.2223,True,0.1856,13
+Preeti Desai,31,Medium Risk,"Main drivers: Low response rate, Low payment consistency, 1 missed payments",Scheduled follow-up call,34,1527087,1,0.0215,True,0.5263,9
+Sneha Sharma,55,Medium Risk,"Main drivers: 3 missed payments, 103 days overdue, Low payment consistency",Scheduled follow-up call,103,2022321,3,0.2105,True,0.3752,16
+Kavita Pillai,17,Low Risk,"Main drivers: Low response rate, Low payment consistency, 22 days overdue",Gentle reminder via SMS,22,2527638,0,0.1484,True,0.7404,9
+Vishal Kumar,9,Low Risk,"Main drivers: Low payment consistency, Low response rate, 8 days overdue",Gentle reminder via SMS,8,612103,0,0.7264,True,0.7332,6
+Amit Nair,27,Low Risk,"Main drivers: Low response rate, Low payment consistency, 1 missed payments",Gentle reminder via SMS,33,4242583,1,0.1478,True,0.6271,15
+Pooja Desai,75,High Risk,"Main drivers: 5 missed payments, 173 days overdue, Low payment consistency",Priority call with escalation,173,1998968,5,0.9271,True,0.2066,0
+Aditi Patel,67,High Risk,"Main drivers: 4 missed payments, 127 days overdue, Low payment consistency",Priority call with escalation,127,2254854,4,0.131,True,0.2972,16
+Ravi Chopra,16,Low Risk,"Main drivers: Low response rate, Low payment consistency",Pause outreach – potential contact fatigue detected,3,2625241,0,0.0842,True,0.6635,20
+Vishal Saxena,74,High Risk,"Main drivers: 5 missed payments, 157 days overdue, Low payment consistency",Priority call with escalation,157,2852586,5,0.7355,True,0.2199,8
+Simran Chauhan,54,Medium Risk,"Main drivers: 3 missed payments, 101 days overdue, Low payment consistency",Scheduled follow-up call,101,1266008,3,0.2055,True,0.4337,5
+Rajesh Pillai,38,Medium Risk,"Main drivers: 74 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,74,4079211,2,0.5583,True,0.5393,18
+Kavita Sharma,49,Medium Risk,"Main drivers: 3 missed payments, 98 days overdue, Low payment consistency",Scheduled follow-up call,98,3852688,3,0.7266,True,0.3594,12
+Vishal Verma,43,Medium Risk,"Main drivers: Low payment consistency, 71 days overdue, 2 missed payments",Scheduled follow-up call,71,3625984,2,0.2337,True,0.3891,2
+Divya Chopra,7,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,2,4326561,0,0.7929,True,0.7702,6
+Kavita Pandey,71,High Risk,"Main drivers: 141 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,141,4027365,4,0.0,True,0.2773,21
+Sachin Khan,84,High Risk,"Main drivers: 5 missed payments, 172 days overdue, Low payment consistency",Priority call with escalation,172,1012171,5,0.0454,True,0.1724,8
+Amit Desai,17,Low Risk,"Main drivers: 1 missed payments, 33 days overdue, Low payment consistency",Gentle reminder via SMS,33,2909737,1,0.723,True,0.8458,21
+Ravi Saxena,23,Low Risk,"Main drivers: Low payment consistency, 44 days overdue, 1 missed payments",Gentle reminder via SMS,44,1379485,1,0.8013,True,0.59,4
+Sachin Das,33,Medium Risk,"Main drivers: 2 missed payments, 60 days overdue, Low payment consistency",Scheduled follow-up call,60,1690076,2,0.7842,True,0.564,9
+Nisha Verma,37,Medium Risk,"Main drivers: 82 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,82,1620935,2,0.7106,True,0.545,22
+Simran Sinha,64,High Risk,"Main drivers: 4 missed payments, 122 days overdue, Low payment consistency",Priority call with escalation,122,121990,4,0.227,True,0.3499,16
+Neha Sinha,56,Medium Risk,"Main drivers: 3 missed payments, 101 days overdue, Low payment consistency",Scheduled follow-up call,101,990883,3,0.2113,True,0.3156,11
+Aditi Gupta,18,Low Risk,"Main drivers: Low response rate, Low payment consistency, 15 days overdue",Pause outreach – potential contact fatigue detected,15,1677321,0,0.0,True,0.747,22
+Meera Iyer,35,Medium Risk,"Main drivers: 2 missed payments, 65 days overdue, Low payment consistency",Scheduled follow-up call,65,3302705,2,0.7017,True,0.5225,15
+Aarti Khan,75,High Risk,"Main drivers: 5 missed payments, 167 days overdue, Low payment consistency",Priority call with escalation,167,1627702,5,0.786,True,0.1936,2
+Pallavi Mishra,65,High Risk,"Main drivers: 144 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,144,1509071,4,0.6441,True,0.3131,24
+Neha Thakur,53,Medium Risk,"Main drivers: 118 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,118,3768505,3,0.7236,True,0.3265,21
+Vishal Agarwal,78,High Risk,"Main drivers: 5 missed payments, 161 days overdue, Low payment consistency",Priority call with escalation,161,35806,5,0.8514,False,0.2358,8
+Isha Kumar,69,High Risk,"Main drivers: 4 missed payments, 123 days overdue, Low payment consistency",Priority call with escalation,123,4273423,4,0.0122,True,0.2164,14
+Pooja Kumar,65,High Risk,"Main drivers: 143 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,143,1882722,4,0.6883,True,0.2411,4
+Ravi Chopra,50,Medium Risk,"Main drivers: 3 missed payments, 101 days overdue, Low payment consistency",Scheduled follow-up call,101,1528603,3,0.7262,True,0.3392,22
+Manish Desai,34,Medium Risk,"Main drivers: 2 missed payments, 65 days overdue, Low payment consistency",Scheduled follow-up call,65,1977541,2,0.7897,True,0.5272,12
+Megha Pillai,12,Low Risk,"Main drivers: Low payment consistency, Low response rate, 12 days overdue",Gentle reminder via SMS,12,2513659,0,0.6012,True,0.6754,13
+Aditya Iyer,56,Medium Risk,"Main drivers: 110 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,110,1759740,3,0.0,True,0.4679,19
+Ashok Saxena,82,High Risk,"Main drivers: 5 missed payments, 158 days overdue, Low payment consistency",Priority call with escalation,158,872403,5,0.0,True,0.184,14
+Isha Patel,24,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 33 days overdue",Gentle reminder via SMS,33,888903,1,0.6797,True,0.5304,15
+Rahul Malhotra,25,Low Risk,"Main drivers: Low payment consistency, 38 days overdue, 1 missed payments",Gentle reminder via SMS,38,894421,1,0.6278,True,0.5478,22
+Vikas Kulkarni,66,High Risk,"Main drivers: 4 missed payments, 135 days overdue, Low payment consistency",Priority call with escalation,135,4287384,4,0.2108,True,0.378,12
+Sanjay Nair,59,Medium Risk,"Main drivers: 119 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,119,987836,3,0.1274,True,0.3656,16
+Priya Verma,69,High Risk,"Main drivers: 4 missed payments, 125 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,125,3232522,4,0.0,True,0.2637,22
+Nikhil Chopra,24,Low Risk,"Main drivers: 54 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,54,2226181,1,0.8307,True,0.6229,7
+Deepika Kulkarni,15,Low Risk,"Main drivers: Low payment consistency, Low response rate, 26 days overdue",Gentle reminder via SMS,26,188830,0,0.5012,True,0.7308,20
+Vikas Khan,56,Medium Risk,"Main drivers: 117 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,117,1565518,3,0.2745,True,0.4277,1
+Preeti Ghosh,24,Low Risk,"Main drivers: 52 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,52,3493144,1,0.7595,True,0.64,4
+Vikram Patel,22,Low Risk,"Main drivers: Low payment consistency, 38 days overdue, 1 missed payments",Gentle reminder via SMS,38,2668083,1,0.7843,True,0.5966,5
+Krishna Menon,42,Medium Risk,"Main drivers: 2 missed payments, Low payment consistency, 64 days overdue",Scheduled follow-up call,64,4122640,2,0.1491,True,0.4261,11
+Akash Kulkarni,72,High Risk,"Main drivers: 144 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,144,1245497,4,0.0,True,0.2455,17
+Riya Menon,80,High Risk,"Main drivers: 5 missed payments, 157 days overdue, Low payment consistency",Priority call with escalation,157,1556261,5,0.1805,True,0.1978,21
+Divya Banerjee,92,High Risk,"Main drivers: 6 missed payments, 180 days overdue, Low payment consistency",Priority call with escalation,180,875183,6,0.1296,True,0.0621,21
+Pooja Ghosh,11,Low Risk,"Main drivers: Low payment consistency, 12 days overdue, Low response rate",Gentle reminder via SMS,12,631893,0,0.8131,True,0.6618,0
+Sunita Kapoor,13,Low Risk,"Main drivers: Low payment consistency, Low response rate, 20 days overdue",Gentle reminder via SMS,20,3904958,0,0.5962,True,0.7278,16
+Aditi Chopra,64,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,146,460157,4,0.7131,True,0.3064,10
+Simran Banerjee,26,Low Risk,"Main drivers: 52 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,52,1274898,1,0.6452,True,0.6138,9
+Shweta Desai,14,Low Risk,"Main drivers: Low payment consistency, Low response rate, 18 days overdue",Gentle reminder via SMS,18,2129539,0,0.5641,True,0.6599,18
+Karan Joshi,32,Medium Risk,"Main drivers: 56 days overdue, Low payment consistency, Low response rate",Scheduled follow-up call,56,889412,1,0.2135,True,0.573,13
+Vikram Das,14,Low Risk,"Main drivers: Low payment consistency, 24 days overdue, Low response rate",Gentle reminder via SMS,24,3240185,0,0.7147,True,0.6589,9
+Priya Rao,20,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 30 days overdue",Gentle reminder via SMS,30,2250281,1,0.7887,True,0.652,14
+Suresh Kumar,44,Medium Risk,"Main drivers: 80 days overdue, 2 missed payments, Low response rate",Pause outreach – potential contact fatigue detected,80,3743044,2,0.0215,True,0.563,18
+Vikram Pandey,18,Low Risk,"Main drivers: Low payment consistency, Low response rate, 22 days overdue",Gentle reminder via SMS,22,326875,0,0.3484,True,0.6022,3
+Riya Gupta,21,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 31 days overdue",Gentle reminder via SMS,31,1237337,1,0.8481,True,0.5582,1
+Aditi Iyer,44,Medium Risk,"Main drivers: 73 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,73,2675078,2,0.1317,True,0.4204,8
+Lakshmi Mehta,10,Low Risk,"Main drivers: Low payment consistency, Low response rate, 9 days overdue",Gentle reminder via SMS,9,493814,0,0.7759,True,0.6689,9
+Ashok Rao,31,Medium Risk,"Main drivers: 53 days overdue, Low response rate, Low payment consistency",Scheduled follow-up call,53,1235134,1,0.1318,True,0.6102,10
+Nisha Chopra,25,Low Risk,"Main drivers: Low payment consistency, 51 days overdue, 1 missed payments",Gentle reminder via SMS,51,3699583,1,0.8103,True,0.5382,13
+Manoj Gupta,66,High Risk,"Main drivers: 147 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,147,2529107,4,0.6772,True,0.2662,6
+Anjali Chauhan,77,High Risk,"Main drivers: 5 missed payments, 159 days overdue, Low payment consistency",Priority call with escalation,159,1639668,5,0.5837,True,0.1475,22
+Manish Nair,58,Medium Risk,"Main drivers: 113 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,113,1608908,3,0.0,True,0.3966,14
+Priyanka Reddy,18,Low Risk,"Main drivers: Low payment consistency, Low response rate, 13 days overdue",Gentle reminder via SMS,13,2173412,0,0.7392,True,0.357,21
+Preeti Patel,83,High Risk,"Main drivers: 177 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,177,2362847,5,0.1861,True,0.1722,18
+Karan Khan,80,High Risk,"Main drivers: 5 missed payments, 155 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,155,2639146,5,0.0837,True,0.2208,21
+Suresh Singh,54,Medium Risk,"Main drivers: 109 days overdue, 3 missed payments, Low response rate",Scheduled follow-up call,109,2901478,3,0.0458,True,0.5368,14
+Deepika Chopra,26,Low Risk,"Main drivers: 52 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,52,1993117,1,0.6575,True,0.5912,23
+Krishna Nair,72,High Risk,"Main drivers: 5 missed payments, 151 days overdue, Low payment consistency",Priority call with escalation,151,2452282,5,0.6825,True,0.2807,7
+Riya Mishra,46,Medium Risk,"Main drivers: 78 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,78,38725,2,0.254,False,0.5798,10
+Vivek Bhat,14,Low Risk,"Main drivers: Low payment consistency, 21 days overdue, Low response rate",Gentle reminder via SMS,21,1194574,0,0.6713,True,0.6465,8
+Varun Singh,20,Low Risk,"Main drivers: Low response rate, Low payment consistency, 29 days overdue",Gentle reminder via SMS,29,4307859,0,0.0357,True,0.7397,14
+Vivek Das,8,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,3,804928,0,0.7091,True,0.746,0
+Nisha Menon,27,Low Risk,"Main drivers: 58 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,58,897036,1,0.818,True,0.5182,0
+Naveen Bhat,10,Low Risk,"Main drivers: Low payment consistency, Low response rate, 7 days overdue",Gentle reminder via SMS,7,2980783,0,0.6612,True,0.7115,18
+Krishna Kumar,10,Low Risk,"Main drivers: Low payment consistency, Low response rate, 11 days overdue",Gentle reminder via SMS,11,2671761,0,0.6964,True,0.7609,2
+Pooja Rao,58,Medium Risk,"Main drivers: 118 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,118,2522024,3,0.2429,True,0.357,9
+Karan Mehta,76,High Risk,"Main drivers: 5 missed payments, 158 days overdue, Low payment consistency",Priority call with escalation,158,2549034,5,0.7433,True,0.1154,7
+Manish Saxena,22,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 33 days overdue",Gentle reminder via SMS,33,2407083,1,0.6911,True,0.628,14
+Aditi Patel,43,Medium Risk,"Main drivers: 81 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,81,2562314,2,0.1735,True,0.5241,9
+Pallavi Gupta,47,Medium Risk,"Main drivers: 3 missed payments, 97 days overdue, Low payment consistency",Scheduled follow-up call,97,3918439,3,0.8002,True,0.4174,0
+Rahul Desai,66,High Risk,"Main drivers: 4 missed payments, 126 days overdue, Low payment consistency",Priority call with escalation,126,3920146,4,0.2112,True,0.3319,17
+Krishna Iyer,49,Medium Risk,"Main drivers: Low payment consistency, 74 days overdue, 2 missed payments",Scheduled follow-up call,74,1649920,2,0.103,True,0.1865,1
+Abhishek Mehta,59,Medium Risk,"Main drivers: 3 missed payments, 104 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,104,1716017,3,0.0,True,0.3056,18
+Ashok Mishra,23,Low Risk,"Main drivers: 48 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,48,698556,1,0.7954,True,0.6589,12
+Sanjay Das,42,Medium Risk,"Main drivers: 78 days overdue, 2 missed payments, Low response rate",Scheduled follow-up call,78,2798247,2,0.1078,True,0.5707,21
+Sanjay Iyer,52,Medium Risk,"Main drivers: 3 missed payments, 92 days overdue, Low payment consistency",Scheduled follow-up call,92,2866261,3,0.3453,True,0.3798,0
+Yash Kapoor,79,High Risk,"Main drivers: 5 missed payments, 153 days overdue, Low payment consistency",Priority call with escalation,153,3234830,5,0.1541,True,0.1977,1
+Gaurav Das,13,Low Risk,"Main drivers: Low payment consistency, Low response rate, 17 days overdue",Gentle reminder via SMS,17,2262722,0,0.711,True,0.6374,15
+Akash Pandey,48,Medium Risk,"Main drivers: 3 missed payments, 95 days overdue, Low payment consistency",Scheduled follow-up call,95,1658729,3,0.6622,True,0.4344,14
+Nisha Chopra,23,Low Risk,"Main drivers: Low response rate, 37 days overdue, 1 missed payments",Gentle reminder via SMS,37,1125271,1,0.1998,True,0.8417,12
+Sachin Sinha,40,Medium Risk,"Main drivers: 86 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,86,2537268,2,0.589,True,0.5131,15
+Pallavi Pandey,38,Medium Risk,"Main drivers: 87 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,87,3108555,2,0.719,True,0.5641,16
+Vikas Sinha,32,Medium Risk,"Main drivers: Low response rate, 49 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,49,1690641,1,0.0525,True,0.5971,20
+Ravi Mehta,10,Low Risk,"Main drivers: Low payment consistency, Low response rate, 7 days overdue",Gentle reminder via SMS,7,525409,0,0.6468,True,0.7333,6
+Priyanka Malhotra,79,High Risk,"Main drivers: 5 missed payments, 168 days overdue, Low payment consistency",Priority call with escalation,168,675165,5,0.5255,True,0.1614,23
+Shreya Desai,64,High Risk,"Main drivers: 4 missed payments, 133 days overdue, Low payment consistency",Priority call with escalation,133,2797363,4,0.5978,True,0.2949,16
+Akash Kulkarni,35,Medium Risk,"Main drivers: 2 missed payments, 68 days overdue, Low payment consistency",Scheduled follow-up call,68,4485321,2,0.808,True,0.4903,6
+Harsh Banerjee,82,High Risk,"Main drivers: 5 missed payments, 171 days overdue, Low payment consistency",Priority call with escalation,171,3719388,5,0.1709,True,0.2084,12
+Naveen Gupta,65,High Risk,"Main drivers: 4 missed payments, 120 days overdue, Low payment consistency",Priority call with escalation,120,3244192,4,0.2883,True,0.2734,4
+Nisha Reddy,42,Medium Risk,"Main drivers: 2 missed payments, 63 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,63,2776891,2,0.0,True,0.4912,16
+Lakshmi Patel,74,High Risk,"Main drivers: 5 missed payments, 156 days overdue, Low payment consistency",Priority call with escalation,156,3272050,5,0.2185,True,0.446,2
+Krishna Reddy,73,High Risk,"Main drivers: 5 missed payments, 155 days overdue, Low payment consistency",Priority call with escalation,155,1749687,5,0.8032,True,0.1858,6
+Vikram Das,66,High Risk,"Main drivers: 4 missed payments, 138 days overdue, Low payment consistency",Priority call with escalation,138,1944090,4,0.5995,True,0.2109,16
+Karan Sharma,66,High Risk,"Main drivers: 4 missed payments, 120 days overdue, Low payment consistency",Priority call with escalation,120,754182,4,0.6649,True,0.0449,6
+Suresh Pillai,35,Medium Risk,"Main drivers: 2 missed payments, 64 days overdue, Low payment consistency",Scheduled follow-up call,64,3946270,2,0.5608,True,0.5721,20
+Harsh Das,53,Medium Risk,"Main drivers: 106 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,106,425978,3,0.1298,True,0.5496,0
+Geeta Bhat,70,High Risk,"Main drivers: 146 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,146,1042316,4,0.0604,True,0.3508,16
+Gaurav Verma,64,High Risk,"Main drivers: 4 missed payments, 136 days overdue, Low payment consistency",Priority call with escalation,136,2630038,4,0.18,True,0.4903,16
+Amit Chauhan,74,High Risk,"Main drivers: 5 missed payments, 154 days overdue, Low payment consistency",Priority call with escalation,154,3389355,5,0.6993,True,0.2056,10
+Manoj Menon,81,High Risk,"Main drivers: 5 missed payments, 161 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,161,1779485,5,0.0265,True,0.2225,24
+Kritika Desai,77,High Risk,"Main drivers: 5 missed payments, 171 days overdue, Low payment consistency",Priority call with escalation,171,3877452,5,0.7312,True,0.1915,2
+Ananya Singh,51,Medium Risk,"Main drivers: 3 missed payments, 99 days overdue, Low payment consistency",Scheduled follow-up call,99,4014605,3,0.6333,True,0.3158,14
+Nisha Menon,46,Medium Risk,"Main drivers: 81 days overdue, 2 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,81,2210044,2,0.0,True,0.4557,20
+Aditya Khan,71,High Risk,"Main drivers: 142 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,142,1321743,4,0.1066,True,0.249,10
+Kritika Kapoor,27,Low Risk,"Main drivers: Low payment consistency, 50 days overdue, 1 missed payments",Gentle reminder via SMS,50,2750094,1,0.5714,True,0.5566,15
+Yash Pillai,71,High Risk,"Main drivers: 140 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,140,1936205,4,0.0263,True,0.2874,24
+Karan Nair,41,Medium Risk,"Main drivers: 82 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,82,3743445,2,0.4966,True,0.4801,21
+Vishal Banerjee,73,High Risk,"Main drivers: 176 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,176,113195,5,0.6654,True,0.444,8
+Sachin Menon,56,Medium Risk,"Main drivers: 111 days overdue, 3 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,111,4110036,3,0.0,True,0.4895,23
+Meera Sinha,28,Low Risk,"Main drivers: 55 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,55,1347486,1,0.5754,True,0.5863,23
+Aditya Das,76,High Risk,"Main drivers: 178 days overdue, 5 missed payments, Low payment consistency",Priority call with escalation,178,2174251,5,0.9232,True,0.2011,0
+Varun Mishra,80,High Risk,"Main drivers: 5 missed payments, 164 days overdue, Low payment consistency",Priority call with escalation,164,1486852,5,0.1474,True,0.2349,24
+Karan Chopra,71,High Risk,"Main drivers: 144 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,144,3223850,4,0.0004,True,0.333,21
+Manoj Pandey,80,High Risk,"Main drivers: 5 missed payments, 156 days overdue, Low payment consistency",Priority call with escalation,156,1729023,5,0.0481,True,0.2116,15
+Meera Singh,74,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Priority call with escalation,160,2679308,5,0.7149,True,0.2391,8
+Kavita Bhat,33,Medium Risk,"Main drivers: Low response rate, 59 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,59,3571169,1,0.0117,True,0.6338,18
+Isha Bhat,58,Medium Risk,"Main drivers: 119 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,119,4036446,3,0.253,True,0.3441,11
+Deepika Malhotra,67,High Risk,"Main drivers: 4 missed payments, 137 days overdue, Low payment consistency",Priority call with escalation,137,495275,4,0.2189,True,0.3415,18
+Lakshmi Reddy,88,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,174,307871,5,0.0005,True,0.0,21
+Naveen Mehta,26,Low Risk,"Main drivers: Low payment consistency, Low response rate, 22 days overdue",Gentle reminder via SMS,22,1166655,0,0.1546,True,0.3039,8
+Sachin Nair,65,High Risk,"Main drivers: 148 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,148,2958281,4,0.749,True,0.3004,6
+Meera Kumar,11,Low Risk,"Main drivers: Low payment consistency, Low response rate, 12 days overdue",Gentle reminder via SMS,12,1303929,0,0.6436,True,0.7376,13
+Karan Chopra,49,Medium Risk,"Main drivers: 3 missed payments, 100 days overdue, Low payment consistency",Scheduled follow-up call,100,2513594,3,0.7571,True,0.3948,18
+Lakshmi Mishra,80,High Risk,"Main drivers: 5 missed payments, 160 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,160,1252294,5,0.0375,True,0.2602,18
+Riya Mehta,10,Low Risk,"Main drivers: 23 days overdue, Low payment consistency, Low response rate",Gentle reminder via SMS,23,3576675,0,0.725,True,0.8329,1
+Rajesh Joshi,56,Medium Risk,"Main drivers: 107 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,107,905816,3,0.2287,True,0.3386,8
+Rohan Mishra,12,Low Risk,"Main drivers: Low payment consistency, Low response rate, 10 days overdue",Gentle reminder via SMS,10,3816085,0,0.7019,True,0.635,12
+Rajesh Reddy,10,Low Risk,"Main drivers: Low payment consistency, 16 days overdue, Low response rate",Gentle reminder via SMS,16,2423802,0,0.7836,True,0.7241,14
+Abhishek Agarwal,82,High Risk,"Main drivers: 5 missed payments, 174 days overdue, Low payment consistency",Priority call with escalation,174,452031,5,0.1866,True,0.2397,2
+Kavita Chauhan,13,Low Risk,"Main drivers: Low payment consistency, 24 days overdue, Low response rate",Gentle reminder via SMS,24,1099668,0,0.7063,True,0.6765,10
+Nikhil Pillai,54,Medium Risk,"Main drivers: 3 missed payments, 93 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,93,2799373,3,0.0,True,0.4543,20
+Isha Thakur,14,Low Risk,"Main drivers: Low payment consistency, Low response rate, 20 days overdue",Gentle reminder via SMS,20,3692444,0,0.6372,True,0.6373,13
+Ananya Kulkarni,45,Medium Risk,"Main drivers: 83 days overdue, 2 missed payments, Low response rate",Pause outreach – potential contact fatigue detected,83,3925643,2,0.0043,True,0.5472,24
+Gaurav Verma,69,High Risk,"Main drivers: 4 missed payments, 139 days overdue, Low payment consistency",Priority call with escalation,139,3296058,4,0.2227,True,0.2832,7
+Isha Kapoor,22,Low Risk,"Main drivers: Low payment consistency, 36 days overdue, 1 missed payments",Gentle reminder via SMS,36,3212503,1,0.5945,True,0.6718,17
+Geeta Kumar,19,Low Risk,"Main drivers: 41 days overdue, 1 missed payments, Low response rate",Gentle reminder via SMS,41,1794516,1,0.5548,True,0.911,18
+Karan Joshi,71,High Risk,"Main drivers: 144 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,144,4167179,4,0.1184,True,0.2769,15
+Varun Sinha,55,Medium Risk,"Main drivers: 3 missed payments, 100 days overdue, Low payment consistency",Scheduled follow-up call,100,299998,3,0.2582,True,0.3497,1
+Akash Menon,23,Low Risk,"Main drivers: 47 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,47,1837022,1,0.7614,True,0.6552,7
+Naveen Patel,56,Medium Risk,"Main drivers: 3 missed payments, 102 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,102,3057593,3,0.0929,True,0.3803,21
+Amit Khan,9,Low Risk,"Main drivers: 27 days overdue, Low response rate, Low payment consistency",Gentle reminder via SMS,27,1418854,0,0.7181,True,0.9025,5
+Harsh Das,24,Low Risk,"Main drivers: Low payment consistency, 40 days overdue, 1 missed payments",Gentle reminder via SMS,40,190360,1,0.5946,True,0.6086,11
+Lakshmi Chopra,56,Medium Risk,"Main drivers: 3 missed payments, 98 days overdue, Low payment consistency",Scheduled follow-up call,98,2453026,3,0.2075,True,0.3028,14
+Nikhil Menon,32,Medium Risk,"Main drivers: Low response rate, Low payment consistency, 46 days overdue",Pause outreach – potential contact fatigue detected,46,2524419,1,0.0095,True,0.5622,24
+Gaurav Malhotra,65,High Risk,"Main drivers: 145 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,145,4147286,4,0.7741,True,0.2401,7
+Sunita Banerjee,56,Medium Risk,"Main drivers: 3 missed payments, 104 days overdue, Low payment consistency",Scheduled follow-up call,104,1300210,3,0.0876,True,0.3871,3
+Sneha Pillai,65,High Risk,"Main drivers: 4 missed payments, 123 days overdue, Low payment consistency",Priority call with escalation,123,2652061,4,0.0603,True,0.3879,14
+Riya Bhat,17,Low Risk,"Main drivers: Low response rate, Low payment consistency, 12 days overdue",Gentle reminder via SMS,12,3593197,0,0.1455,True,0.6526,19
+Arjun Chauhan,69,High Risk,"Main drivers: 140 days overdue, 4 missed payments, Low payment consistency",Pause outreach – potential contact fatigue detected,140,320955,4,0.0723,True,0.3555,24
+Ravi Agarwal,50,Medium Risk,"Main drivers: 3 missed payments, 99 days overdue, Low payment consistency",Scheduled follow-up call,99,2136599,3,0.5916,True,0.3894,16
+Naveen Nair,23,Low Risk,"Main drivers: Low payment consistency, 1 missed payments, 30 days overdue",Gentle reminder via SMS,30,2234198,1,0.5827,True,0.5977,12
+Kritika Ghosh,67,High Risk,"Main drivers: 4 missed payments, 129 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,129,1574070,4,0.0621,True,0.3508,17
+Priya Chopra,9,Low Risk,"Main drivers: Low payment consistency, 15 days overdue",Gentle reminder via SMS,15,3840342,0,0.915,True,0.7202,1
+Akash Nair,69,High Risk,"Main drivers: 4 missed payments, 136 days overdue, Low payment consistency",Priority call with escalation,136,4391794,4,0.0785,True,0.3313,12
+Nisha Ghosh,42,Medium Risk,"Main drivers: 72 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,72,3799328,2,0.1102,True,0.5302,12
+Vishal Rao,84,High Risk,"Main drivers: 5 missed payments, 165 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,165,3905892,5,0.0,True,0.1389,21
+Arjun Chauhan,26,Low Risk,"Main drivers: 53 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,53,2272089,1,0.7263,True,0.5814,14
+Simran Verma,56,Medium Risk,"Main drivers: 3 missed payments, 99 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,99,3471092,3,0.0895,True,0.3613,19
+Gaurav Joshi,50,Medium Risk,"Main drivers: 108 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,108,4446610,3,0.8386,True,0.3499,9
+Aarti Pillai,36,Medium Risk,"Main drivers: 86 days overdue, 2 missed payments, Low response rate",Scheduled follow-up call,86,3248536,2,0.3795,True,0.8181,2
+Yash Pillai,76,High Risk,"Main drivers: 5 missed payments, 172 days overdue, Low payment consistency",Priority call with escalation,172,2335133,5,0.6158,True,0.2652,18
+Krishna Menon,80,High Risk,"Main drivers: 5 missed payments, 161 days overdue, Low payment consistency",Priority call with escalation,161,1748461,5,0.2728,True,0.1452,2
+Meera Sinha,71,High Risk,"Main drivers: 4 missed payments, 136 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,136,2159224,4,0.0164,True,0.235,21
+Kritika Malhotra,10,Low Risk,"Main drivers: Low payment consistency, Low response rate, 7 days overdue",Gentle reminder via SMS,7,4011713,0,0.6116,True,0.7337,13
+Pooja Ghosh,4,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,6,596100,0,0.8145,True,0.9221,7
+Suresh Thakur,24,Low Risk,"Main drivers: Low payment consistency, 35 days overdue, 1 missed payments",Gentle reminder via SMS,35,3424871,1,0.5007,True,0.6355,22
+Gaurav Kulkarni,11,Low Risk,"Main drivers: Low payment consistency, 17 days overdue, Low response rate",Gentle reminder via SMS,17,2390732,0,0.8208,True,0.7005,3
+Vikas Sharma,15,Low Risk,"Main drivers: Low response rate, Low payment consistency",Gentle reminder via SMS,2,1886971,0,0.1619,True,0.7006,19
+Ananya Banerjee,16,Low Risk,"Main drivers: Low response rate, 27 days overdue, Low payment consistency",Gentle reminder via SMS,27,2358316,0,0.1151,True,0.8916,10
+Amit Rao,36,Medium Risk,"Main drivers: 2 missed payments, 69 days overdue, Low payment consistency",Scheduled follow-up call,69,4050059,2,0.6722,True,0.5163,10
+Neha Sinha,84,High Risk,"Main drivers: 5 missed payments, 171 days overdue, Low payment consistency",Priority call with escalation,171,2875757,5,0.1763,True,0.1051,10
+Ananya Chauhan,67,High Risk,"Main drivers: 148 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,148,1345921,4,0.1453,True,0.4605,1
+Sneha Chauhan,21,Low Risk,"Main drivers: Low response rate, Low payment consistency, 27 days overdue",Pause outreach – potential contact fatigue detected,27,2256939,0,0.0487,True,0.6285,16
+Manoj Bhat,21,Low Risk,"Main drivers: 53 days overdue, 1 missed payments, Low payment consistency",Gentle reminder via SMS,53,4363685,1,0.7616,True,0.817,8
+Megha Sharma,31,Medium Risk,"Main drivers: 2 missed payments, 64 days overdue, Low payment consistency",Scheduled follow-up call,64,1586969,2,0.809,True,0.6415,1
+Krishna Joshi,51,Medium Risk,"Main drivers: 3 missed payments, 99 days overdue, Low response rate",Pause outreach – potential contact fatigue detected,99,3943999,3,0.0,True,0.6262,23
+Rohan Reddy,17,Low Risk,"Main drivers: Low response rate, Low payment consistency, 20 days overdue",Gentle reminder via SMS,20,4272224,0,0.2095,True,0.6917,14
+Rohan Banerjee,10,Low Risk,"Main drivers: Low payment consistency, Low response rate, 12 days overdue",Gentle reminder via SMS,12,2756176,0,0.7331,True,0.7351,15
+Divya Iyer,28,Low Risk,"Main drivers: 56 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,56,3037149,1,0.5137,True,0.6237,24
+Deepika Kapoor,30,Low Risk,"Main drivers: Low response rate, 48 days overdue, Low payment consistency",Gentle reminder via SMS,48,2647509,1,0.1596,True,0.6227,3
+Manoj Pillai,55,Medium Risk,"Main drivers: 117 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,117,3660387,3,0.3122,True,0.4453,7
+Manoj Gupta,30,Low Risk,"Main drivers: Low response rate, 53 days overdue, Low payment consistency",Gentle reminder via SMS,53,2113683,1,0.0978,True,0.6998,8
+Anjali Kumar,70,High Risk,"Main drivers: 4 missed payments, 137 days overdue, Low payment consistency",Priority call with escalation,137,2536419,4,0.1889,True,0.2383,4
+Sunita Thakur,25,Low Risk,"Main drivers: 52 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,52,1720672,1,0.6741,True,0.629,15
+Aditi Sinha,31,Medium Risk,"Main drivers: Low payment consistency, Low response rate, 43 days overdue",Scheduled follow-up call,43,3221883,1,0.2326,True,0.4786,12
+Sanjay Ghosh,23,Low Risk,"Main drivers: 46 days overdue, Low payment consistency, 1 missed payments",Gentle reminder via SMS,46,3037631,1,0.7236,True,0.6428,6
+Arjun Patel,26,Low Risk,"Main drivers: Low payment consistency, 52 days overdue, 1 missed payments",Gentle reminder via SMS,52,2580165,1,0.7027,True,0.5493,19
+Suresh Kumar,35,Medium Risk,"Main drivers: 73 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,73,1787539,2,0.5666,True,0.6785,16
+Aarti Iyer,25,Low Risk,"Main drivers: Low payment consistency, 45 days overdue, 1 missed payments",Gentle reminder via SMS,45,4033733,1,0.6988,True,0.582,2
+Kavita Kulkarni,9,Low Risk,"Main drivers: Low payment consistency, 12 days overdue, Low response rate",Gentle reminder via SMS,12,1423022,0,0.842,True,0.7518,4
+Ashok Thakur,81,High Risk,"Main drivers: 5 missed payments, 164 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,164,3810250,5,0.0,True,0.2575,18
+Pallavi Mishra,55,Medium Risk,"Main drivers: 3 missed payments, 101 days overdue, Low payment consistency",Scheduled follow-up call,101,961246,3,0.2084,True,0.354,11
+Abhishek Rao,17,Low Risk,"Main drivers: Low payment consistency, No recent partial payments, 23 days overdue",Gentle reminder via SMS,23,28675,0,0.7487,False,0.7137,6
+Aditi Nair,17,Low Risk,"Main drivers: Low payment consistency, Low response rate",Gentle reminder via SMS,1,82997,0,0.6816,True,0.3268,8
+Harsh Patel,38,Medium Risk,"Main drivers: 80 days overdue, 2 missed payments, Low payment consistency",Scheduled follow-up call,80,976561,2,0.8548,True,0.4431,5
+Lakshmi Reddy,49,Medium Risk,"Main drivers: 3 missed payments, 99 days overdue, Low payment consistency",Scheduled follow-up call,99,2007671,3,0.7399,True,0.3932,16
+Yash Mehta,71,High Risk,"Main drivers: 141 days overdue, 4 missed payments, Low payment consistency",Priority call with escalation,141,495799,4,0.0,True,0.2923,15
+Amit Sinha,67,High Risk,"Main drivers: 4 missed payments, 137 days overdue, Low payment consistency",Pause outreach – potential contact fatigue detected,137,2247057,4,0.0631,True,0.427,22
+Anjali Khan,81,High Risk,"Main drivers: 5 missed payments, 162 days overdue, Low payment consistency",Priority call with escalation,162,4473344,5,0.1206,True,0.2158,2
+Vikas Pandey,77,High Risk,"Main drivers: 5 missed payments, 152 days overdue, Low payment consistency",Priority call with escalation,152,2418029,5,0.1254,True,0.3365,20
+Sachin Chopra,67,High Risk,"Main drivers: 4 missed payments, 130 days overdue, Low payment consistency",Priority call with escalation,130,3930451,4,0.2671,True,0.273,3
+Yash Reddy,55,Medium Risk,"Main drivers: 110 days overdue, 3 missed payments, Low payment consistency",Scheduled follow-up call,110,575088,3,0.297,True,0.3986,9
+Akash Kulkarni,53,Medium Risk,"Main drivers: 3 missed payments, 101 days overdue, Low payment consistency",Scheduled follow-up call,101,1771999,3,0.0807,True,0.516,4
+Yash Pillai,16,Low Risk,"Main drivers: Low response rate, Low payment consistency, 16 days overdue",Pause outreach – potential contact fatigue detected,16,667003,0,0.0,True,0.8298,20
+Geeta Verma,14,Low Risk,"Main drivers: Low payment consistency, Low response rate, 11 days overdue",Gentle reminder via SMS,11,2409081,0,0.6015,True,0.6076,21

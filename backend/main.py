@@ -1,21 +1,17 @@
-"""
-Paydence FastAPI Backend
-Serves the XGBoost debt collection prediction model via REST API.
-"""
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-import joblib
+from pydantic import BaseModel
 import pandas as pd
 import numpy as np
 from pathlib import Path
+from typing import List, Optional
 
 # Initialize FastAPI app
 app = FastAPI(
     title="Paydence API",
-    description="Debt Collection AI - Payment Likelihood Prediction",
-    version="1.0.0"
+    description="Debt Collection AI - Deterministic Risk Scoring & Insights",
+    version="2.1.0"
 )
 
 # Configure CORS - Allow all origins
@@ -27,157 +23,336 @@ app.add_middleware(
     allow_headers=["*"],  # Allow all headers
 )
 
-# Global variable to store the loaded model
-model = None
+# Global variable to store the dataset
+DF_CUSTOMERS = None
 
+# --- Helper Logic ---
+def get_intent_type(row):
+    """
+    Classifies borrower intent: "Ability" (Can't Pay) vs "Intent" (Won't Pay).
+    """
+    # Just a placeholder for the logic mentioned in the prompt
+    # "Intent Issue": High Income + Low Payments
+    # "Ability Issue": Low Income + Partial Payments (trying but failing) OR just Low Income/High Debt
+    
+    # Simple logic aligned with Augment Data script:
+    if row['estimated_annual_income'] > 1500000 and row['last_payment_amount'] < 5000:
+        return "Intent" # Won't Pay
+    
+    return "Ability" # Default to ability for now as it triggers help
 
-# Pydantic model for request validation
-class PredictionRequest(BaseModel):
-    days_overdue: int = Field(..., ge=0, le=365, description="Days the payment is overdue (0-365)")
-    amount_due: float = Field(..., gt=0, description="Amount due in INR")
-    calls_made: int = Field(..., ge=0, description="Number of collection calls made")
-    last_payment_amount: float = Field(..., ge=0, description="Last payment amount in INR")
-    estimated_annual_income: float = Field(..., gt=0, description="Estimated annual income in INR")
+# --- Risk Scoring Logic (Deterministic) ---
+def apply_risk_scoring(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Applies deterministic risk scoring logic to the dataframe.
+    """
+    df = df.copy()
+    
+    # 0. Generate IDs if not present
+    if 'id' not in df.columns:
+        df['id'] = range(1, len(df) + 1)
+        
+    # --- 1. Normalization & Pre-processing ---
+    MAX_MISSED_PAYMENTS = 6  # 6 months
+    MAX_DAYS_OVERDUE = 180   # 6 months
+    
+    # Clips and normalizations
+    df['norm_missed'] = (df['missed_payments'] / MAX_MISSED_PAYMENTS).clip(0, 1)
+    df['norm_overdue'] = (df['days_overdue'] / MAX_DAYS_OVERDUE).clip(0, 1)
+    df['risk_response'] = 1 - df['response_rate']
+    df['risk_consistency'] = 1 - df['payment_consistency_score']
+    df['risk_partial'] = (~df['partial_payment_flag']).astype(float)
+    
+    # --- 2. Risk Scoring Engine (Weighted) ---
+    W_MISSED = 0.35
+    W_OVERDUE = 0.30
+    W_CONSISTENCY = 0.20
+    W_RESPONSE = 0.10
+    W_PARTIAL = 0.05
+    
+    df['raw_risk_score'] = (
+        (df['norm_missed'] * W_MISSED) +
+        (df['norm_overdue'] * W_OVERDUE) +
+        (df['risk_consistency'] * W_CONSISTENCY) +
+        (df['risk_response'] * W_RESPONSE) +
+        (df['risk_partial'] * W_PARTIAL)
+    )
+    
+    # Scale to 0-100
+    df['risk_score'] = (df['raw_risk_score'] * 100).round(0).astype(int)
+    
+    # --- 3. Risk Categories ---
+    def get_category(score):
+        if score <= 30: return "Low Risk"
+        if score <= 60: return "Medium Risk"
+        return "High Risk"
+    
+    df['risk_category'] = df['risk_score'].apply(get_category)
+    
+    # --- 4. Intent Classification ---
+    df['intent_type'] = df.apply(get_intent_type, axis=1)
 
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "days_overdue": 120,
-                "amount_due": 350000,
-                "calls_made": 15,
-                "last_payment_amount": 50000,
-                "estimated_annual_income": 800000
-            }
+    # --- 5. Explainable Insights ---
+    def generate_explanation(row):
+        contributions = {
+            f"{int(row['missed_payments'])} missed payments": row['norm_missed'] * W_MISSED,
+            f"{int(row['days_overdue'])} days overdue": row['norm_overdue'] * W_OVERDUE,
+            "Low payment consistency": row['risk_consistency'] * W_CONSISTENCY,
+            "Low response rate": row['risk_response'] * W_RESPONSE,
+            "No recent partial payments": row['risk_partial'] * W_PARTIAL
         }
+        
+        sorted_factors = sorted(contributions.items(), key=lambda x: x[1], reverse=True)
+        significant_factors = [k for k, v in sorted_factors if v > 0.01]
+        
+        if not significant_factors:
+            return "Good standing: Consistent payments and activity."
+            
+        top_factors = significant_factors[:3]
+        return f"Main drivers: {', '.join(top_factors)}"
 
+    df['risk_explanation'] = df.apply(generate_explanation, axis=1)
+    
+    # --- 6. Action Guidance ---
+    def get_action(row):
+        if row['calls_made'] > 15 and row['response_rate'] < 0.1:
+            return "Pause outreach – potential contact fatigue detected"
+            
+        category = row['risk_category']
+        if category == "Low Risk":
+            return "Gentle reminder via SMS"
+        elif category == "Medium Risk":
+            return "Scheduled follow-up call"
+        else: # High Risk
+            return "Priority call with escalation"
 
-# Pydantic model for response
-class PredictionResponse(BaseModel):
-    risk_score: float = Field(..., description="Probability of payment (0-1)")
-    segment: str = Field(..., description="Risk segment: High Risk, Medium Risk, or Low Risk")
-
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "risk_score": 0.25,
-                "segment": "High Risk"
-            }
-        }
-
+    df['recommended_action'] = df.apply(get_action, axis=1)
+    
+    # Handle NaN values particularly for JSON serialization
+    df = df.replace({np.nan: None})
+    
+    return df
 
 @app.on_event("startup")
-async def load_model():
+async def startup_event():
     """
-    Load the trained XGBoost model on application startup.
+    Load dataset and calculate risk scores on startup.
     """
-    global model
+    global DF_CUSTOMERS
     
-    # Path to the trained model
-    model_path = Path(__file__).parent.parent / "ml_engine" / "paydence_model.pkl"
+    dataset_path = Path(__file__).parent.parent / "ml_engine" / "dataset.csv"
     
     try:
-        model = joblib.load(model_path)
-        print(f"✓ Model loaded successfully from {model_path}")
+        print(f"Loading dataset from {dataset_path}...")
+        raw_df = pd.read_csv(dataset_path)
+        print(f"Loaded {len(raw_df)} records.")
+        
+        print("Applying AI Risk Scoring Logic...")
+        DF_CUSTOMERS = apply_risk_scoring(raw_df)
+        print("Risk Scoring Complete.")
+        
     except Exception as e:
-        print(f"✗ Error loading model: {e}")
-        raise RuntimeError(f"Failed to load model: {e}")
+        print(f"Error loading/processing dataset: {e}")
+        print("Initializing empty dataframe.")
+        DF_CUSTOMERS = pd.DataFrame()
 
+# --- API Models ---
+
+class RawMetrics(BaseModel):
+    days_overdue: int
+    missed_payments: int
+    amount_due: float
+    response_rate: float
+    calls_made: int
+    last_payment_amount: float
+    estimated_annual_income: float
+
+class CustomerProfile(BaseModel):
+    id: int
+    customer_name: str
+    risk_score: int
+    risk_category: str
+    risk_explanation: str
+    recommended_action: str
+    intent_type: str
+    raw_metrics: RawMetrics
+
+class CustomerSummary(BaseModel):
+    id: int
+    customer_name: str
+    risk_score: int
+    risk_category: str
+    days_overdue: int
+    amount_due: float
+    calls_made: int
+    last_payment_amount: float
+    estimated_annual_income: float
+
+class CapacityAnalysis(BaseModel):
+    estimated_monthly_capacity: float
+    capacity_band: str
+
+class PaymentPlan(BaseModel):
+    plan_name: str
+    details: str
+    rationale: str
+
+class RestructuringOption(BaseModel):
+    eligible: bool
+    capacity_analysis: Optional[CapacityAnalysis] = None
+    plans: Optional[List[PaymentPlan]] = None
+
+# --- Endpoints ---
 
 @app.get("/", tags=["Health Check"])
 async def root():
-    """
-    Health check endpoint to verify API is running.
-    
-    Returns:
-        dict: API status message
-    """
-    return {"status": "Paydence API Active"}
+    return {"status": "Paydence API Active (v2.1)"}
 
-
-@app.post("/predict", response_model=PredictionResponse, tags=["Predictions"])
-async def predict_payment(request: PredictionRequest):
-    """
-    Predict payment likelihood for a customer.
+@app.get("/api/customers", response_model=List[CustomerSummary])
+async def get_customers():
+    if DF_CUSTOMERS is None or DF_CUSTOMERS.empty:
+        raise HTTPException(status_code=503, detail="Dataset not ready")
     
-    Args:
-        request: Customer data including days_overdue, amount_due, calls_made, last_payment_amount
+    records = DF_CUSTOMERS[[
+        'id', 'customer_name', 'risk_score', 'risk_category',
+        'days_overdue', 'amount_due', 'calls_made', 
+        'last_payment_amount', 'estimated_annual_income'
+    ]].to_dict(orient='records')
+    
+    return records
+
+@app.get("/api/customers/{customer_id}", response_model=CustomerProfile)
+async def get_customer_profile(customer_id: int):
+    if DF_CUSTOMERS is None or DF_CUSTOMERS.empty:
+        raise HTTPException(status_code=503, detail="Dataset not ready")
+    
+    customer = DF_CUSTOMERS[DF_CUSTOMERS['id'] == customer_id]
+    
+    if customer.empty:
+        raise HTTPException(status_code=404, detail="Customer not found")
         
-    Returns:
-        PredictionResponse: Risk score and segment classification
-        
-    Raises:
-        HTTPException: If model is not loaded or prediction fails
-    """
-    if model is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Model not loaded. Please check server logs."
+    row = customer.iloc[0]
+    
+    return CustomerProfile(
+        id=row['id'],
+        customer_name=row['customer_name'],
+        risk_score=row['risk_score'],
+        risk_category=row['risk_category'],
+        risk_explanation=row['risk_explanation'],
+        recommended_action=row['recommended_action'],
+        intent_type=row['intent_type'], 
+        raw_metrics=RawMetrics(
+            days_overdue=row['days_overdue'],
+            missed_payments=row['missed_payments'],
+            amount_due=row['amount_due'],
+            response_rate=row['response_rate'],
+            calls_made=row['calls_made'],
+            last_payment_amount=row['last_payment_amount'],
+            estimated_annual_income=row['estimated_annual_income']
         )
-    
-    try:
-        # Prepare input data as DataFrame
-        input_data = pd.DataFrame({
-            'days_overdue': [request.days_overdue],
-            'amount_due': [request.amount_due],
-            'calls_made': [request.calls_made],
-            'last_payment_amount': [request.last_payment_amount],
-            'estimated_annual_income': [request.estimated_annual_income]
-        })
-        
-        # Get prediction probability
-        # predict_proba returns [prob_class_0, prob_class_1]
-        # We want probability of class 1 (will pay)
-        probability = model.predict_proba(input_data)[0][1]
-        
-        # Convert to float for JSON serialization
-        risk_score = float(probability)
-        
-        # Determine risk segment based on probability
-        if risk_score < 0.3:
-            segment = "High Risk"
-        elif risk_score > 0.7:
-            segment = "Low Risk"
-        else:
-            segment = "Medium Risk"
-        
-        return PredictionResponse(
-            risk_score=round(risk_score, 4),
-            segment=segment
-        )
-        
-    except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=f"Prediction failed: {str(e)}"
-        )
+    )
 
-
-@app.get("/health", tags=["Health Check"])
-async def health_check():
+@app.get("/api/customers/{customer_id}/payment-plans", response_model=RestructuringOption)
+async def get_payment_plans(customer_id: int):
     """
-    Detailed health check including model status.
-    
-    Returns:
-        dict: Detailed health status
+    Returns AI-generated payment restructuring options if eligible.
     """
-    return {
-        "status": "healthy",
-        "model_loaded": model is not None,
-        "api_version": "1.0.0"
-    }
-
+    if DF_CUSTOMERS is None or DF_CUSTOMERS.empty:
+        raise HTTPException(status_code=503, detail="Dataset not ready")
+    
+    customer = DF_CUSTOMERS[DF_CUSTOMERS['id'] == customer_id]
+    if customer.empty:
+        raise HTTPException(status_code=404, detail="Customer not found")
+    
+    row = customer.iloc[0]
+    
+    # 1. Eligibility Check
+    # "Ability" intent OR (High Risk AND Partial Payment History)
+    is_ability_issue = row['intent_type'] == "Ability"
+    is_high_risk_trying = (row['risk_category'] == "High Risk") and row['partial_payment_flag']
+    
+    if not (is_ability_issue or is_high_risk_trying):
+        return RestructuringOption(eligible=False)
+        
+    # 2. Capacity Analysis
+    monthly_income = row['estimated_annual_income'] / 12
+    # Base capacity: 15% of monthly income for debt repayment
+    base_capacity = monthly_income * 0.15
+    
+    # Adjust for consistency: if consistency is low (<0.3), assume lower reliable capacity
+    if row['payment_consistency_score'] < 0.3:
+        estimated_capacity = base_capacity * 0.7
+    else:
+        estimated_capacity = base_capacity
+        
+    # Determine Band
+    if estimated_capacity > 20000:
+        band = "High"
+    elif estimated_capacity > 8000:
+        band = "Medium"
+    else:
+        band = "Low"
+        
+    estimated_capacity = round(estimated_capacity, -2) # Round to nearest 100
+    
+    # 3. Plan Generation
+    plans = []
+    amount_due = row['amount_due']
+    
+    # Plan A: Immediate Partial Settlement
+    # 50-60% of total due, waiving interest
+    settlement_amount = round(amount_due * 0.55, -2)
+    waiver_amount = row['amount_due'] - settlement_amount
+    plans.append(PaymentPlan(
+        plan_name="Plan A – Partial Settlement",
+        details=f"Pay ₹{settlement_amount:,.0f} now → Save ₹{waiver_amount:,.0f} (Interest Waived)",
+        rationale="Maximizes recovery while offering instant relief."
+    ))
+    
+    # Plan B: Short-Term Installments
+    # Weekly/Bi-weekly based on capacity
+    # If capacity is high, 4 weeks. If low, 8-12 weeks.
+    weeks = 6
+    if band == "Low": weeks = 12
+    elif band == "High": weeks = 4
+    
+    weekly_payment = round(amount_due / weeks, -2)
+    
+    # Check if weekly payment exceeds monthly capacity (approx / 4)
+    # If it's too high, we cap it and extend tenure
+    if weekly_payment > (estimated_capacity / 4):
+        weekly_payment = round(estimated_capacity / 4, -2)
+        weeks = int(amount_due / weekly_payment)
+        # Cap weeks at reasonable max (e.g. 24 weeks)
+        if weeks > 24: weeks = 24
+        
+    plans.append(PaymentPlan(
+        plan_name="Plan B – Weekly Installments",
+        details=f"₹{weekly_payment:,.0f} per week for {weeks} weeks",
+        rationale=f"Aligned with estimated weekly capacity of ₹{int(estimated_capacity/4):,.0f}."
+    ))
+    
+    # Plan C: Temporary Relief
+    # Deferment
+    next_month_payment = round(min(amount_due * 0.1, estimated_capacity), -2)
+    plans.append(PaymentPlan(
+        plan_name="Plan C – Temporary Relief",
+        details="Skip this month, pay ₹{next_month_payment:,.0f} next month",
+        rationale="Provides immediate breathing room for liquidity handling."
+    ))
+    
+    return RestructuringOption(
+        eligible=True,
+        capacity_analysis=CapacityAnalysis(
+            estimated_monthly_capacity=estimated_capacity,
+            capacity_band=band
+        ),
+        plans=plans
+    )
 
 if __name__ == "__main__":
     import uvicorn
-    
     print("=" * 60)
-    print("Starting Paydence API Server")
+    print("Starting Paydence API Server (v2.1)")
     print("=" * 60)
-    
-    # Run the server
-    uvicorn.run(
-        app,
-        host="0.0.0.0",
-        port=8000,
-        log_level="info"
-    )
+    uvicorn.run(app, host="0.0.0.0", port=8000)
