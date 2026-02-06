@@ -84,7 +84,7 @@ def apply_risk_scoring(df: pd.DataFrame) -> pd.DataFrame:
     # --- 3. Risk Categories ---
     def get_category(score):
         if score <= 30: return "Low Risk"
-        if score <= 60: return "Medium Risk"
+        if score <= 70: return "Medium Risk"
         return "High Risk"
     
     df['risk_category'] = df['risk_score'].apply(get_category)
