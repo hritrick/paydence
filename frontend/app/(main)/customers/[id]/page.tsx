@@ -142,7 +142,7 @@ export default function CustomerProfilePage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                 {/* --- COLUMN 1: SIDEBAR --- */}
-                <div className="lg:col-span-1 flex flex-col gap-6">
+                <div className="lg:col-span-1 flex flex-col gap-6 h-full">
                     {/* Card 1: Customer Profile */}
                     <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden bg-white">
                         <CardHeader className="pb-2 pt-8">
@@ -220,14 +220,10 @@ export default function CustomerProfilePage() {
                     </Card>
 
                     {/* Card 3: Recent Interactions (LOGS) */}
-                    <Card className="rounded-[2rem] border-none shadow-[0_10px_40px_rgba(0,0,0,0.04)] bg-white overflow-hidden p-8 flex flex-col h-full ring-1 ring-slate-100">
+                    <Card className="rounded-[2rem] border-none shadow-[0_10px_40px_rgba(0,0,0,0.04)] bg-white overflow-hidden p-8 flex flex-col flex-1 ring-1 ring-slate-100">
                         <div className="flex items-center justify-between mb-8">
                             <h3 className="text-xl font-black text-slate-800">Recent Interactions</h3>
-                            <div className="flex gap-1">
-                                <div className="h-1.5 w-1.5 rounded-full bg-slate-300" />
-                                <div className="h-1.5 w-1.5 rounded-full bg-slate-300" />
-                                <div className="h-1.5 w-1.5 rounded-full bg-slate-300" />
-                            </div>
+
                         </div>
 
                         {/* Top Action Icons (From User Image) */}
@@ -251,25 +247,23 @@ export default function CustomerProfilePage() {
                                 { mode: 'Email Outreach', status: 'Responded', paid: 5000, date: '2026-01-15', icon: <Mail className="h-4 w-4" /> }
                             ].map((log, idx) => (
                                 <div key={idx} className="group p-5 rounded-3xl bg-slate-50 hover:bg-indigo-50 transition-all cursor-default border border-slate-100">
-                                    <div className="grid grid-cols-12 gap-3 items-center">
-                                        {/* Col 1: Contact */}
-                                        <div className="col-span-5 flex items-center gap-3">
-                                            <div className="p-2.5 rounded-xl bg-white text-indigo-600 shadow-sm group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                    <div className="flex items-center justify-between gap-2">
+                                        {/* Left Side: Icon & Details */}
+                                        <div className="flex items-center gap-3 min-w-0">
+                                            <div className="shrink-0 p-2.5 rounded-xl bg-white text-indigo-600 shadow-sm group-hover:bg-indigo-600 group-hover:text-white transition-colors">
                                                 {log.icon}
                                             </div>
-                                            <div>
-                                                <p className="text-[11px] font-black text-gray-800 uppercase tracking-tight">{log.mode}</p>
-                                                <p className="text-[10px] font-bold text-gray-400">{log.date}</p>
+                                            <div className="min-w-0">
+                                                <p className="text-[11px] font-black text-gray-800 uppercase tracking-tight truncate">{log.mode}</p>
+                                                <p className="text-[10px] font-bold text-gray-400 truncate">{log.date}</p>
                                             </div>
                                         </div>
-                                        {/* Col 2: Status */}
-                                        <div className="col-span-4 text-center">
+
+                                        {/* Right Side: Status & Value */}
+                                        <div className="flex flex-col items-end gap-1 shrink-0">
                                             <Badge className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase border-none ${log.status === 'Responded' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
                                                 {log.status}
                                             </Badge>
-                                        </div>
-                                        {/* Col 3: Paid */}
-                                        <div className="col-span-3 text-right">
                                             <p className={`text-xs font-black ${log.paid > 0 ? 'text-emerald-600' : 'text-gray-400'}`}>
                                                 {log.paid > 0 ? `₹${(log.paid / 1000).toFixed(0)}k` : "—"}
                                             </p>
@@ -282,7 +276,7 @@ export default function CustomerProfilePage() {
                 </div>
 
                 {/* --- COLUMN 2-4: MAIN AREA --- */}
-                <div className="lg:col-span-3 flex flex-col gap-6">
+                <div className="lg:col-span-3 flex flex-col gap-6 h-full">
                     {/* Top Row: Intent/Ability and Critical Context */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {/* Intent vs Ability Card */}
@@ -404,7 +398,7 @@ export default function CustomerProfilePage() {
                     </Card>
 
                     {/* Bottom Row: Waterfall and Recommended Channel */}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch flex-1">
                         <div className="lg:col-span-2 h-full">
                             <CashFlowWaterfallChart customerId={customer.id} />
                         </div>

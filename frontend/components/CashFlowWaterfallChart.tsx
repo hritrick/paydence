@@ -55,7 +55,7 @@ export default function CashFlowWaterfallChart({ customerId }: { customerId: num
                 </Badge>
             </div>
 
-            <div className="w-full" style={{ height: '350px' }}>
+            <div className="w-full flex-1" style={{ minHeight: '350px' }}>
                 <Plot
                     data={[
                         {
@@ -74,7 +74,7 @@ export default function CashFlowWaterfallChart({ customerId }: { customerId: num
                             decreasing: { marker: { color: "#FB7185" } }, // Reddish
                             increasing: { marker: { color: "#34D399" } }, // Greenish
                             totals: { marker: { color: "#6366F1" } }     // Indigo/Blue
-                        }
+                        } as any
                     ]}
                     layout={{
                         autosize: true,
