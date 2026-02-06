@@ -65,6 +65,34 @@ class PredictionResponse(BaseModel):
         }
 
 
+# Pydantic models for payment plan generation
+class PlanGenerationRequest(BaseModel):
+    amount_due: int = Field(..., gt=0, description="Amount due in INR")
+    risk_score: float = Field(..., ge=0, le=100, description="Risk score percentage (0-100)")
+    income: int = Field(..., gt=0, description="Estimated annual income in INR")
+
+    class Config:
+        json_schema_extra = {
+            "example": {
+                "amount_due": 350000,
+                "risk_score": 7.7,
+                "income": 800000
+            }
+        }
+
+
+class PaymentPlan(BaseModel):
+    title: str = Field(..., description="Plan title")
+    terms: str = Field(..., description="Payment terms formatted in INR")
+    script: str = Field(..., description="Pre-written empathetic script for agent")
+    plan_type: str = Field(..., description="Type: settlement, installment, or deferral")
+
+
+class PlanGenerationResponse(BaseModel):
+    plans: list[PaymentPlan] = Field(..., description="List of 3 payment plan options")
+    customer_context: dict = Field(..., description="Additional customer context")
+
+
 @app.on_event("startup")
 async def load_model():
     """
@@ -165,6 +193,95 @@ async def health_check():
         "model_loaded": model is not None,
         "api_version": "1.0.0"
     }
+
+
+def format_inr(amount: float) -> str:
+    """Format amount as INR currency."""
+    return f"₹{amount:,.0f}"
+
+
+@app.post("/generate-plans", response_model=PlanGenerationResponse, tags=["Payment Plans"])
+async def generate_payment_plans(request: PlanGenerationRequest):
+    """
+    Generate 3 feasible payment plan options for debt restructuring.
+    
+    Args:
+        request: Customer data including amount_due, risk_score, income
+        
+    Returns:
+        PlanGenerationResponse: 3 payment plans with calculated terms and scripts
+    """
+    try:
+        amount_due = request.amount_due
+        
+        # PLAN A - SETTLEMENT (Aggressive/High Urgency)
+        settlement_amount = int(amount_due * 0.60)  # Pay 60%, waive 40%
+        waived_amount = amount_due - settlement_amount
+        
+        plan_a = PaymentPlan(
+            title="One-Time Settlement",
+            terms=f"Pay {format_inr(settlement_amount)} today, waive {format_inr(waived_amount)} (40% discount)",
+            script=(
+                f"I understand things are tight right now. Here's what I can do to help: "
+                f"If you can clear {format_inr(settlement_amount)} today, I can get approval to waive "
+                f"the remaining {format_inr(waived_amount)} completely. That's a 40% discount. "
+                f"This is a one-time offer to help you close this account clean. Does that work for you?"
+            ),
+            plan_type="settlement"
+        )
+        
+        # PLAN B - INSTALLMENTS (Balanced/Easy EMI)
+        num_installments = 6
+        monthly_emi = int(amount_due / num_installments)
+        
+        plan_b = PaymentPlan(
+            title="Easy EMI Plan",
+            terms=f"{format_inr(monthly_emi)}/month × {num_installments} months (Total: {format_inr(amount_due)})",
+            script=(
+                f"I know paying {format_inr(amount_due)} all at once is difficult. "
+                f"What if we break this into smaller, manageable payments? "
+                f"You'd pay just {format_inr(monthly_emi)} per month for {num_installments} months. "
+                f"No extra charges, no interest—just the original amount split up. "
+                f"Would that make it easier for you?"
+            ),
+            plan_type="installment"
+        )
+        
+        # PLAN C - DEFERRAL (Lenient/Good Faith)
+        good_faith_amount = max(2000, int(amount_due * 0.05))  # 5% or ₹2,000 minimum
+        deferred_amount = amount_due - good_faith_amount
+        
+        plan_c = PaymentPlan(
+            title="Good Faith Payment",
+            terms=f"Pay {format_inr(good_faith_amount)} today, defer {format_inr(deferred_amount)} to next month",
+            script=(
+                f"I want to help you avoid any legal escalation. Here's what we can do: "
+                f"If you can make a good faith payment of {format_inr(good_faith_amount)} today, "
+                f"I'll defer the remaining {format_inr(deferred_amount)} to next month. "
+                f"This shows your commitment, and it gives you breathing room. "
+                f"Can you manage {format_inr(good_faith_amount)} right now?"
+            ),
+            plan_type="deferral"
+        )
+        
+        # Customer context for reference
+        customer_context = {
+            "amount_due": amount_due,
+            "risk_score": request.risk_score,
+            "income": request.income,
+            "debt_to_income_ratio": round((amount_due / request.income) * 100, 2)
+        }
+        
+        return PlanGenerationResponse(
+            plans=[plan_a, plan_b, plan_c],
+            customer_context=customer_context
+        )
+        
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to generate payment plans: {str(e)}"
+        )
 
 
 if __name__ == "__main__":
