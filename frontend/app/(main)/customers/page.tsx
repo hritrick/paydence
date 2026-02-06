@@ -465,7 +465,7 @@ export default function CustomersPage() {
                                             <ArrowUpDown className="h-4 w-4" />
                                         </div>
                                     </TableHead>
-                                    <TableHead>Risk Level / Strategy</TableHead>
+                                    <TableHead>Risk Level</TableHead>
                                     <TableHead className="text-right">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -507,71 +507,36 @@ export default function CustomersPage() {
                                                 </HoverCard>
                                             </TableCell>
                                             <TableCell className="py-4">
-                                                <TooltipProvider>
-                                                    <div className="flex items-center gap-2">
-                                                        <Badge variant="outline" className={
-                                                            customer.risk_category === "High Risk"
-                                                                ? "bg-red-50 text-red-700 border-red-200"
-                                                                : customer.risk_category === "Low Risk"
-                                                                    ? "bg-green-50 text-green-700 border-green-200"
-                                                                    : "bg-yellow-50 text-yellow-700 border-yellow-200"
-                                                        }>
-                                                            {customer.risk_category}
-                                                        </Badge>
-                                                        {getSubSegmentBadge(customer.sub_segment, customer.sub_segment_reasoning)}
-                                                    </div>
-                                                </TooltipProvider>
+                                                <Badge variant="outline" className={
+                                                    customer.risk_category === "High Risk"
+                                                        ? "bg-red-50 text-red-700 border-red-200"
+                                                        : customer.risk_category === "Low Risk"
+                                                            ? "bg-green-50 text-green-700 border-green-200"
+                                                            : "bg-yellow-50 text-yellow-700 border-yellow-200"
+                                                }>
+                                                    {customer.risk_category}
+                                                </Badge>
                                             </TableCell>
                                             <TableCell className="text-right py-4">
                                                 <TooltipProvider>
-                                                    <div className="flex items-center justify-end gap-2">
-                                                        {/* Show Negotiation for Can't Pay OR non-classified */}
-                                                        {(!customer.sub_segment || customer.sub_segment === "CANT_PAY") && (
-                                                            <NegotiationModal
-                                                                customerName={customer.name}
-                                                                amountDue={customer.amount_due}
-                                                                riskScore={customer.risk_score}
-                                                                income={customer.income}
-                                                            />
-                                                        )}
-
-                                                        {/* Show Legal Notice for Won't Pay */}
-                                                        {customer.sub_segment === "WONT_PAY" && (
-                                                            <Tooltip>
-                                                                <TooltipTrigger asChild>
-                                                                    <Button
-                                                                        variant="ghost"
-                                                                        size="icon"
-                                                                        className="h-8 w-8 text-red-600 hover:bg-red-50"
-                                                                    >
-                                                                        <Scale className="h-4 w-4" />
-                                                                    </Button>
-                                                                </TooltipTrigger>
-                                                                <TooltipContent>
-                                                                    <p>Generate Legal Notice</p>
-                                                                </TooltipContent>
-                                                            </Tooltip>
-                                                        )}
-
-                                                        {/* View Profile - always visible */}
-                                                        <Tooltip>
-                                                            <TooltipTrigger asChild>
-                                                                <Button
-                                                                    variant="ghost"
-                                                                    size="icon"
-                                                                    className="h-8 w-8 text-brand-teal hover:bg-brand-teal/10"
-                                                                    asChild
-                                                                >
-                                                                    <a href={`/customers/${customer.id}`}>
-                                                                        <Eye className="h-4 w-4" />
-                                                                    </a>
-                                                                </Button>
-                                                            </TooltipTrigger>
-                                                            <TooltipContent>
-                                                                <p>View Profile</p>
-                                                            </TooltipContent>
-                                                        </Tooltip>
-                                                    </div>
+                                                    {/* View Profile - only action */}
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <Button
+                                                                variant="ghost"
+                                                                size="icon"
+                                                                className="h-8 w-8 text-primary hover:bg-primary/10"
+                                                                asChild
+                                                            >
+                                                                <a href={`/customers/${customer.id}`}>
+                                                                    <Eye className="h-4 w-4" />
+                                                                </a>
+                                                            </Button>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent>
+                                                            <p>View Profile</p>
+                                                        </TooltipContent>
+                                                    </Tooltip>
                                                 </TooltipProvider>
                                             </TableCell>
                                         </TableRow>

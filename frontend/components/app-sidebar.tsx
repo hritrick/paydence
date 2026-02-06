@@ -89,14 +89,14 @@ export function AppSidebar({ user }: AppSidebarProps) {
                     <div className="flex flex-col opacity-100 transition-opacity duration-200">
                         <span className="text-2xl font-bold leading-none tracking-tight font-sans">
                             <span className="text-brand-navy">Pay</span>
-                            <span className="text-[#00E5FF]">dence</span>
+                            <span className="text-[#059669]">dence</span>
                         </span>
                     </div>
                 </div>
             </SidebarHeader>
 
             {/* Navigation Content */}
-            <SidebarContent>
+            <SidebarContent className="flex-1">
                 <SidebarGroup>
                     <SidebarGroupContent>
                         <SidebarMenu className="gap-2 px-2">
@@ -118,10 +118,10 @@ export function AppSidebar({ user }: AppSidebarProps) {
                                             <Link href={item.href} className="flex items-center gap-4 px-3">
                                                 {/* Active Indicator Bar */}
                                                 {isActive && (
-                                                    <div className="absolute right-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-l-md bg-brand-indigo" />
+                                                    <div className="absolute right-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-l-md bg-primary" />
                                                 )}
 
-                                                <Icon className={`h-6 w-6 ${isActive ? "text-brand-indigo" : "text-muted-foreground group-hover:text-brand-indigo"}`} />
+                                                <Icon className={`h-6 w-6 ${isActive ? "text-primary" : "text-muted-foreground group-hover:text-primary"}`} />
                                                 <span className="text-base">{item.name}</span>
                                             </Link>
                                         </SidebarMenuButton>
@@ -133,8 +133,8 @@ export function AppSidebar({ user }: AppSidebarProps) {
                 </SidebarGroup>
             </SidebarContent>
 
-            {/* Footer with Toggle and User Info */}
-            <SidebarFooter className="">
+            {/* Footer with User Info - Pushed to bottom */}
+            <SidebarFooter className="mt-auto">
                 {user ? (
                     <>
                         {/* User Info */}

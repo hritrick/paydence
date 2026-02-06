@@ -156,7 +156,7 @@ export default function DashboardPage() {
                 <Card className="border-none shadow-soft rounded-[20px] p-2">
                     <CardContent className="flex items-center p-4">
                         <div className="h-14 w-14 rounded-full bg-brand-light-blue flex items-center justify-center mr-4">
-                            <IndianRupee className="h-7 w-7 text-brand-indigo" />
+                            <IndianRupee className="h-7 w-7 text-primary" />
                         </div>
                         <div>
                             <p className="text-sm font-medium text-muted-foreground mb-1">Total Recovered</p>
@@ -172,7 +172,7 @@ export default function DashboardPage() {
                 <Card className="border-none shadow-soft rounded-[20px] p-2">
                     <CardContent className="flex items-center p-4">
                         <div className="h-14 w-14 rounded-full bg-brand-light-blue flex items-center justify-center mr-4">
-                            <AlertTriangle className="h-7 w-7 text-brand-indigo" />
+                            <AlertTriangle className="h-7 w-7 text-primary" />
                         </div>
                         <div>
                             <p className="text-sm font-medium text-muted-foreground mb-1">Active Risks</p>
@@ -233,7 +233,7 @@ export default function DashboardPage() {
                                             <Button
                                                 onClick={() => checkRisk(customer)}
                                                 disabled={isLoading}
-                                                className="bg-brand-indigo hover:bg-brand-navy text-white rounded-xl shadow-md shadow-brand-indigo/30 transition-all active:scale-95"
+                                                className="bg-primary hover:bg-primary/90 text-white rounded-xl shadow-md shadow-primary/30 transition-all active:scale-95"
                                                 size="sm"
                                             >
                                                 {isLoading ? (
