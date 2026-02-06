@@ -89,9 +89,9 @@ export function AppSidebar({ user }: AppSidebarProps) {
                         className="h-7 w-7 shrink-0 group-data-[collapsible=icon]:h-7 group-data-[collapsible=icon]:w-7"
                     />
                     <div className="flex flex-col opacity-100 transition-opacity duration-200 group-data-[collapsible=icon]:hidden">
-                        <span className="text-xl font-bold leading-none tracking-tight">
-                            <span className="text-white">Pay</span>
-                            <span className="text-primary drop-shadow-[0_0_8px_rgba(0,229,255,0.5)]">dence</span>
+                        <span className="text-2xl font-extrabold leading-none tracking-tight font-sans">
+                            <span className="text-brand-navy">PAY</span>
+                            <span className="text-brand-navy">DENCE</span>
                         </span>
                     </div>
                 </div>
@@ -104,7 +104,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
                         Navigation
                     </SidebarGroupLabel>
                     <SidebarGroupContent>
-                        <SidebarMenu>
+                        <SidebarMenu className="gap-2 px-2">
                             {navigationItems.map((item) => {
                                 const isActive = pathname === item.href;
                                 const Icon = item.icon;
@@ -115,14 +115,19 @@ export function AppSidebar({ user }: AppSidebarProps) {
                                             asChild
                                             isActive={isActive}
                                             tooltip={item.name}
-                                            className={`transition-all duration-300 ${isActive
-                                                ? "bg-primary/20 text-primary shadow-[0_0_15px_rgba(0,229,255,0.3)] border-l-2 border-primary"
-                                                : "text-muted-foreground hover:text-white hover:bg-white/5"
+                                            className={`h-12 transition-all duration-200 group relative ${isActive
+                                                ? "bg-transparent font-bold text-brand-navy"
+                                                : "text-muted-foreground hover:text-brand-navy"
                                                 }`}
                                         >
-                                            <Link href={item.href}>
-                                                <Icon className={`h-5 w-5 ${isActive ? "text-primary drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]" : ""}`} />
-                                                <span>{item.name}</span>
+                                            <Link href={item.href} className="flex items-center gap-4 px-3">
+                                                {/* Active Indicator Bar */}
+                                                {isActive && (
+                                                    <div className="absolute right-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-l-md bg-brand-indigo" />
+                                                )}
+
+                                                <Icon className={`h-6 w-6 ${isActive ? "text-brand-indigo" : "text-muted-foreground group-hover:text-brand-indigo"}`} />
+                                                <span className="text-base">{item.name}</span>
                                             </Link>
                                         </SidebarMenuButton>
                                     </SidebarMenuItem>
@@ -134,20 +139,20 @@ export function AppSidebar({ user }: AppSidebarProps) {
             </SidebarContent>
 
             {/* Footer with Toggle and User Info */}
-            <SidebarFooter className="border-t">
+            <SidebarFooter className="">
                 {user ? (
                     <>
                         {/* User Info - Expanded */}
                         <div className="p-4 group-data-[collapsible=icon]:hidden">
                             <div className="flex items-center gap-3">
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-navy text-white">
-                                    <span className="text-sm font-medium">{userInitials}</span>
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light-blue text-brand-indigo font-bold">
+                                    <span className="text-sm">{userInitials}</span>
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                                    <p className="text-sm font-bold text-brand-navy truncate">
                                         {userName}
                                     </p>
-                                    <p className="text-xs text-gray-500 truncate">{userEmail}</p>
+                                    <p className="text-xs text-muted-foreground truncate">{userEmail}</p>
                                 </div>
                             </div>
                         </div>

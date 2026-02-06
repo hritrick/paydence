@@ -112,21 +112,24 @@ export default function DashboardPage() {
     const getRiskBadge = (segment: string) => {
         if (segment === "High Risk") {
             return (
-                <Badge variant="outline" className="bg-red-500/10 text-red-400 border-red-500/50 hover:bg-red-500/20 shadow-[0_0_10px_rgba(239,68,68,0.2)]">
-                    {segment}
-                </Badge>
+                <div className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-red-500" />
+                    <span className="font-bold text-brand-navy">{segment}</span>
+                </div>
             );
         } else if (segment === "Low Risk") {
             return (
-                <Badge variant="outline" className="bg-primary/10 text-primary border-primary/50 hover:bg-primary/20 shadow-[0_0_10px_rgba(0,229,255,0.2)]">
-                    {segment}
-                </Badge>
+                <div className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-green-500" />
+                    <span className="font-bold text-brand-navy">{segment}</span>
+                </div>
             );
         } else {
             return (
-                <Badge variant="outline" className="bg-yellow-500/10 text-yellow-400 border-yellow-500/50 hover:bg-yellow-500/20 shadow-[0_0_10px_rgba(234,179,8,0.2)]">
-                    {segment}
-                </Badge>
+                <div className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-orange-400" />
+                    <span className="font-bold text-brand-navy">{segment}</span>
+                </div>
             );
         }
     };
@@ -135,127 +138,116 @@ export default function DashboardPage() {
     const activeRisks = 23;
 
     return (
-        <div className="space-y-6 xs:space-y-8 p-4 xs:p-6 md:p-8">
+        <div className="space-y-6 p-4 md:p-8">
             {/* Header */}
-            <div>
-                <h1 className="text-3xl xs:text-4xl font-bold text-white text-glow mb-2">
-                    Dashboard
-                </h1>
-                <p className="text-muted-foreground">
-                    Monitor debt collection and risk assessment
+            <div className="mb-8">
+                <p className="text-sm font-medium text-muted-foreground mb-1">
+                    Pages / Dashboard
                 </p>
+                <h1 className="text-3xl font-bold text-brand-navy">
+                    Main Dashboard
+                </h1>
             </div>
 
             {/* Top Stats Cards */}
-            <div className="grid gap-4 xs:gap-6 grid-cols-1 xs:grid-cols-2">
-                <Card className="bg-card border-none shadow-lg relative overflow-hidden group">
-                    <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-transparent" />
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium text-muted-foreground">
-                            Total Recovered
-                        </CardTitle>
-                        <IndianRupee className="h-5 w-5 text-primary drop-shadow-[0_0_5px_rgba(0,229,255,0.8)]" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-3xl xs:text-4xl font-bold text-white text-glow">
-                            {totalRecovered}
+            <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+
+                {/* Metric Card 1 */}
+                <Card className="border-none shadow-soft rounded-[20px] p-2">
+                    <CardContent className="flex items-center p-4">
+                        <div className="h-14 w-14 rounded-full bg-brand-light-blue flex items-center justify-center mr-4">
+                            <IndianRupee className="h-7 w-7 text-brand-indigo" />
                         </div>
-                        <p className="text-xs text-primary mt-2">+12.5% from last month</p>
+                        <div>
+                            <p className="text-sm font-medium text-muted-foreground mb-1">Total Recovered</p>
+                            <h3 className="text-2xl font-bold text-brand-navy">{totalRecovered}</h3>
+                            <p className="text-xs text-green-500 font-bold mt-1">
+                                +12.5% <span className="text-muted-foreground font-normal">since last month</span>
+                            </p>
+                        </div>
                     </CardContent>
                 </Card>
 
-                <Card className="bg-card border-none shadow-lg relative overflow-hidden group">
-                    <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-destructive to-transparent" />
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium text-muted-foreground">Active Risks</CardTitle>
-                        <AlertTriangle className="h-5 w-5 text-destructive drop-shadow-[0_0_5px_rgba(255,59,48,0.8)]" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-3xl xs:text-4xl font-bold text-white text-glow">{activeRisks}</div>
-                        <p className="text-xs text-muted-foreground mt-2">Customers requiring attention</p>
+                {/* Metric Card 2 */}
+                <Card className="border-none shadow-soft rounded-[20px] p-2">
+                    <CardContent className="flex items-center p-4">
+                        <div className="h-14 w-14 rounded-full bg-brand-light-blue flex items-center justify-center mr-4">
+                            <AlertTriangle className="h-7 w-7 text-brand-indigo" />
+                        </div>
+                        <div>
+                            <p className="text-sm font-medium text-muted-foreground mb-1">Active Risks</p>
+                            <h3 className="text-2xl font-bold text-brand-navy">{activeRisks}</h3>
+                            <p className="text-xs text-brand-navy mt-1">
+                                Requires attention
+                            </p>
+                        </div>
                     </CardContent>
                 </Card>
+
             </div>
 
             {/* Customer Table */}
-            <Card className="bg-card border-none shadow-lg relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-secondary to-transparent" />
-                <CardHeader>
-                    <CardTitle className="text-white text-xl">
-                        Customer Risk Assessment
+            <Card className="border-none shadow-soft rounded-[20px] overflow-hidden mt-6">
+                <CardHeader className="bg-white px-6 py-5 border-b border-gray-100">
+                    <CardTitle className="text-xl font-bold text-brand-navy">
+                        Check Table
                     </CardTitle>
                 </CardHeader>
-                <CardContent>
-                    <div className="overflow-x-auto min-w-0">
-                        <Table>
-                            <TableHeader>
-                                <TableRow className="border-b border-white/10 hover:bg-transparent">
-                                    <TableHead className="text-muted-foreground">Customer</TableHead>
-                                    <TableHead className="text-muted-foreground">Days Overdue</TableHead>
-                                    <TableHead className="text-muted-foreground">Amount Due</TableHead>
-                                    <TableHead className="text-muted-foreground">Calls Made</TableHead>
-                                    <TableHead className="hidden xs:table-cell text-muted-foreground">Last Payment</TableHead>
-                                    <TableHead className="hidden xs:table-cell text-muted-foreground">Annual Income</TableHead>
-                                    <TableHead className="text-muted-foreground">Risk Score</TableHead>
-                                    <TableHead className="text-muted-foreground">Action</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {dummyCustomers.map((customer) => {
-                                    const prediction = predictions[customer.id];
-                                    const isLoading = loading[customer.id];
+                <CardContent className="p-0">
+                    <Table>
+                        <TableHeader>
+                            <TableRow className="bg-white border-b border-gray-100 hover:bg-white">
+                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider pl-6">Customer</TableHead>
+                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Days Overdue</TableHead>
+                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Amount Due</TableHead>
+                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider hidden md:table-cell">Last Payment</TableHead>
+                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Risk Status</TableHead>
+                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider text-right pr-6">Action</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {dummyCustomers.map((customer) => {
+                                const prediction = predictions[customer.id];
+                                const isLoading = loading[customer.id];
 
-                                    return (
-                                        <TableRow key={customer.id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
-                                            <TableCell className="font-medium text-white">
-                                                {customer.name}
-                                            </TableCell>
-                                            <TableCell className="text-gray-300">{customer.days_overdue}</TableCell>
-                                            <TableCell className="whitespace-nowrap text-white font-mono">
-                                                {formatINR(customer.amount_due)}
-                                            </TableCell>
-                                            <TableCell className="text-gray-300">{customer.calls_made}</TableCell>
-                                            <TableCell className="hidden xs:table-cell whitespace-nowrap text-gray-300 font-mono">
-                                                {formatINR(customer.last_payment_amount)}
-                                            </TableCell>
-                                            <TableCell className="hidden xs:table-cell whitespace-nowrap text-gray-300 font-mono">
-                                                {formatINR(customer.estimated_annual_income)}
-                                            </TableCell>
-                                            <TableCell>
-                                                {prediction ? (
-                                                    <div className="space-y-1">
-                                                        {getRiskBadge(prediction.segment)}
-                                                        <div className="text-xs text-muted-foreground">
-                                                            {((1 - prediction.risk_score) * 100).toFixed(1)}% risk
-                                                        </div>
-                                                    </div>
+                                return (
+                                    <TableRow key={customer.id} className="border-b border-gray-50 hover:bg-brand-light-blue/30 transition-colors">
+                                        <TableCell className="font-bold text-brand-navy py-4 pl-6">
+                                            {customer.name}
+                                        </TableCell>
+                                        <TableCell className="text-brand-navy font-medium text-sm">{customer.days_overdue} days</TableCell>
+                                        <TableCell className="text-brand-navy font-bold text-sm">
+                                            {formatINR(customer.amount_due)}
+                                        </TableCell>
+                                        <TableCell className="text-brand-navy font-medium text-sm hidden md:table-cell">
+                                            {formatINR(customer.last_payment_amount)}
+                                        </TableCell>
+                                        <TableCell>
+                                            {prediction ? (
+                                                getRiskBadge(prediction.segment)
+                                            ) : (
+                                                <span className="text-muted-foreground text-sm">—</span>
+                                            )}
+                                        </TableCell>
+                                        <TableCell className="text-right pr-6">
+                                            <Button
+                                                onClick={() => checkRisk(customer)}
+                                                disabled={isLoading}
+                                                className="bg-brand-indigo hover:bg-brand-navy text-white rounded-xl shadow-md shadow-brand-indigo/30 transition-all active:scale-95"
+                                                size="sm"
+                                            >
+                                                {isLoading ? (
+                                                    <Loader2 className="h-4 w-4 animate-spin" />
                                                 ) : (
-                                                    <span className="text-muted-foreground">—</span>
+                                                    "Check"
                                                 )}
-                                            </TableCell>
-                                            <TableCell>
-                                                <Button
-                                                    onClick={() => checkRisk(customer)}
-                                                    disabled={isLoading}
-                                                    className="bg-secondary text-white hover:bg-secondary/80 shadow-[0_0_15px_rgba(124,77,255,0.4)] border-none"
-                                                    size="sm"
-                                                >
-                                                    {isLoading ? (
-                                                        <>
-                                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                                            Checking...
-                                                        </>
-                                                    ) : (
-                                                        "Check Risk"
-                                                    )}
-                                                </Button>
-                                            </TableCell>
-                                        </TableRow>
-                                    );
-                                })}
-                            </TableBody>
-                        </Table>
-                    </div>
+                                            </Button>
+                                        </TableCell>
+                                    </TableRow>
+                                );
+                            })}
+                        </TableBody>
+                    </Table>
                 </CardContent>
             </Card>
 

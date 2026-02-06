@@ -67,122 +67,132 @@ const ROIImpactSection = () => {
         <section className="mt-12 space-y-6">
             <div className="flex justify-between items-end">
                 <div>
-                    <h2 className="text-2xl font-bold text-white flex items-center gap-2 text-glow">
-                        <TrendingUp className="h-6 w-6 text-primary" />
+                    <h2 className="text-2xl font-bold text-brand-navy flex items-center gap-2">
+                        <TrendingUp className="h-6 w-6 text-brand-indigo" />
                         ROI & Business Impact
                     </h2>
                     <p className="text-muted-foreground">
                         Comparative analysis: Traditional Collections vs. Paydence AI
                     </p>
                 </div>
-                <Button variant="outline" className="gap-2 text-primary border-primary hover:bg-primary/10">
+                <Button variant="outline" className="gap-2 text-brand-indigo border-brand-indigo bg-transparent hover:bg-brand-light-blue">
                     <Download className="h-4 w-4" />
                     Export CFO Report
                 </Button>
             </div>
 
-            {/* Main Glassmorphic Container */}
+            {/* Main Container */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 {/* KPI: Total Money Saved */}
-                <Card className="bg-card border border-primary/20 shadow-[0_0_15px_rgba(0,229,255,0.1)]">
+                <Card className="border-none shadow-soft rounded-[20px]">
                     <CardHeader className="pb-2">
-                        <CardTitle className="text-sm font-medium text-primary flex items-center gap-2">
-                            <TrendingDown className="h-4 w-4" /> Total Cost Savings
-                        </CardTitle>
+                        <div className="flex items-center gap-3">
+                            <div className="h-10 w-10 rounded-full bg-green-50 flex items-center justify-center">
+                                <TrendingDown className="h-5 w-5 text-green-500" />
+                            </div>
+                            <CardTitle className="text-sm font-medium text-muted-foreground">
+                                Total Cost Savings
+                            </CardTitle>
+                        </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-4xl font-bold text-white text-glow">
+                        <div className="text-3xl font-bold text-brand-navy">
                             ₹{(data.summary.total_money_saved / 100000).toFixed(2)}L
                         </div>
-                        <p className="text-sm text-primary mt-1 font-medium">
-                            +{data.summary.efficiency_boost_percent}% Efficiency Boost
+                        <p className="text-sm text-green-500 mt-1 font-bold">
+                            +{data.summary.efficiency_boost_percent}% <span className="text-muted-foreground font-normal">Efficiency</span>
                         </p>
                     </CardContent>
                 </Card>
 
                 {/* KPI: Agent Hours Saved */}
-                <Card className="bg-card border border-secondary/20 shadow-[0_0_15px_rgba(124,77,255,0.1)]">
+                <Card className="border-none shadow-soft rounded-[20px]">
                     <CardHeader className="pb-2">
-                        <CardTitle className="text-sm font-medium text-secondary flex items-center gap-2">
-                            <Clock className="h-4 w-4" /> Manpower Saved
-                        </CardTitle>
+                        <div className="flex items-center gap-3">
+                            <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
+                                <Clock className="h-5 w-5 text-blue-500" />
+                            </div>
+                            <CardTitle className="text-sm font-medium text-muted-foreground">
+                                Manpower Saved
+                            </CardTitle>
+                        </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-4xl font-bold text-white text-glow">
+                        <div className="text-3xl font-bold text-brand-navy">
                             {Math.round(data.summary.agent_hours_saved)} hrs
                         </div>
-                        <p className="text-sm text-secondary mt-1 font-medium">
-                            Reinvested in high-value negotiation
+                        <p className="text-sm text-blue-500 mt-1 font-medium">
+                            Reinvested in negotiation
                         </p>
                     </CardContent>
                 </Card>
 
                 {/* KPI: Legal Costs Avoided */}
-                <Card className="bg-card border border-purple-500/20 shadow-[0_0_15px_rgba(168,85,247,0.1)]">
+                <Card className="border-none shadow-soft rounded-[20px]">
                     <CardHeader className="pb-2">
-                        <CardTitle className="text-sm font-medium text-purple-400 flex items-center gap-2">
-                            <Scale className="h-4 w-4" /> Legal Costs Avoided
-                        </CardTitle>
+                        <div className="flex items-center gap-3">
+                            <div className="h-10 w-10 rounded-full bg-purple-50 flex items-center justify-center">
+                                <Scale className="h-5 w-5 text-purple-500" />
+                            </div>
+                            <CardTitle className="text-sm font-medium text-muted-foreground">
+                                Legal Costs Avoided
+                            </CardTitle>
+                        </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-4xl font-bold text-white text-glow">
+                        <div className="text-3xl font-bold text-brand-navy">
                             ₹{(data.summary.legal_cost_avoided / 1000).toFixed(1)}k
                         </div>
-                        <p className="text-sm text-purple-400 mt-1 font-medium">
-                            By using restructuring vs. litigation
+                        <p className="text-sm text-purple-500 mt-1 font-medium">
+                            Litigation avoided
                         </p>
                     </CardContent>
                 </Card>
 
-                {/* Efficiency Chart - Spans 2 Columns */}
-                <Card className="lg:col-span-2 shadow-lg border border-primary/10 bg-card">
+                {/* Efficiency Chart */}
+                <Card className="lg:col-span-2 border-none shadow-soft rounded-[20px]">
                     <CardHeader>
-                        <CardTitle className="text-white">Cost Efficiency Model</CardTitle>
-                        <CardDescription className="text-muted-foreground">Direct comparison of operational expenses</CardDescription>
+                        <CardTitle className="text-xl font-bold text-brand-navy">Cost Efficiency Model</CardTitle>
+                        <CardDescription>Direct comparison</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="h-[300px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart
                                     data={data.chart_data}
-                                    margin={{
-                                        top: 20,
-                                        right: 30,
-                                        left: 20,
-                                        bottom: 5,
-                                    }}
-                                    barGap={8} // Add gap between grouped bars
+                                    margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+                                    barGap={8}
                                 >
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1E2538" />
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E0E5F2" />
                                     <XAxis
                                         dataKey="category"
                                         axisLine={false}
                                         tickLine={false}
-                                        tick={{ fill: '#A0AEC0', fontSize: 12 }}
+                                        tick={{ fill: '#A3AED0', fontSize: 12, fontWeight: 500 }}
                                     />
                                     <YAxis
                                         axisLine={false}
                                         tickLine={false}
-                                        tick={{ fill: '#A0AEC0', fontSize: 12 }}
+                                        tick={{ fill: '#A3AED0', fontSize: 12, fontWeight: 500 }}
                                         tickFormatter={(value) => `₹${value / 1000}k`}
                                     />
                                     <Tooltip
                                         cursor={{ fill: 'transparent' }}
-                                        contentStyle={{ backgroundColor: '#121624', borderRadius: '8px', border: '1px solid #1E2538', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', color: '#fff' }}
+                                        contentStyle={{ backgroundColor: '#fff', borderRadius: '16px', border: 'none', boxShadow: '0px 18px 40px rgba(112, 144, 176, 0.12)', color: '#2B3674' }}
                                     />
                                     <Legend wrapperStyle={{ paddingTop: '20px' }} />
                                     <Bar
                                         dataKey="Traditional"
-                                        fill="#4a5568"
+                                        fill="#E0E5F2"
                                         radius={[4, 4, 0, 0]}
                                         name="Traditional Process"
                                     />
                                     <Bar
                                         dataKey="Paydence AI"
-                                        fill="#00E5FF"
+                                        fill="#4318FF"
                                         radius={[4, 4, 0, 0]}
-                                        name="Paydence AI (Optimized)"
+                                        name="Paydence AI"
                                     />
                                 </BarChart>
                             </ResponsiveContainer>
@@ -191,16 +201,16 @@ const ROIImpactSection = () => {
                 </Card>
 
                 {/* Insight Panel */}
-                <Card className="bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/20 text-white flex flex-col justify-center p-6 bg-cover bg-center blend-multiply relative overflow-hidden">
-                    <div className="absolute inset-0 bg-black/60 z-0" />
+                <Card className="bg-brand-indigo text-white flex flex-col justify-center p-6 border-none shadow-soft rounded-[20px] bg-[url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80')] bg-cover bg-center blend-multiply relative overflow-hidden">
+                    <div className="absolute inset-0 bg-brand-indigo/90 z-0" />
                     <div className="relative z-10 space-y-4">
-                        <h3 className="text-xl font-bold text-white text-glow">The CFO's Takeaway</h3>
-                        <p className="text-gray-300 text-sm leading-relaxed">
+                        <h3 className="text-xl font-bold text-white">The CFO's Takeaway</h3>
+                        <p className="text-gray-100 text-sm leading-relaxed font-medium">
                             "Paydence doesn't just recover more money; it dramatically reduces the 'Cost to Collect'.
-                            By filtering out low-risk users and automating outreach, we achieve <span className="text-primary font-bold">{data.summary.efficiency_boost_percent}% higher capital efficiency</span>."
+                            By filtering out low-risk users and automating outreach, we achieve <span className="text-white font-extrabold">{data.summary.efficiency_boost_percent}% higher capital efficiency</span>."
                         </p>
                         <div className="pt-4">
-                            <Button className="w-full bg-primary text-black hover:bg-primary/90 font-bold shadow-[0_0_15px_rgba(0,229,255,0.4)]">
+                            <Button className="w-full bg-white text-brand-indigo hover:bg-gray-100 font-bold rounded-xl shadow-md">
                                 View Full Analysis
                             </Button>
                         </div>
