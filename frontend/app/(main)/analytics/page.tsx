@@ -19,6 +19,8 @@ import {
     XAxis,
     YAxis,
     CartesianGrid,
+    LineChart,
+    Line,
     Tooltip,
     ResponsiveContainer,
     AreaChart,
@@ -51,6 +53,20 @@ interface AnalyticsData {
     }>;
     recovery_trends: Array<{ month: string; recovered: number; target: number }>;
     action_distribution: Array<{ name: string; value: number }>;
+}
+
+interface AdvancedAnalytics {
+    segmentation_data: Array<{
+        id: number;
+        ability: number;
+        intent: number;
+        segment: string;
+    }>;
+    performance_data: Array<{
+        day: string;
+        ai_strategy: number;
+        naive_baseline: number;
+    }>;
 }
 
 // Fallback data for when API is unavailable
@@ -91,26 +107,62 @@ const FALLBACK_DATA: AnalyticsData = {
     ]
 };
 
+// Fallback data for Decision Intelligence
+const FALLBACK_ADVANCED_DATA: AdvancedAnalytics = {
+    segmentation_data: [
+        { id: 1, ability: 80, intent: 90, segment: "Nudge" },
+        { id: 2, ability: 20, intent: 85, segment: "Restructure" },
+        { id: 3, ability: 85, intent: 10, segment: "Legal" },
+        { id: 4, ability: 30, intent: 30, segment: "Monitor" },
+        { id: 5, ability: 75, intent: 88, segment: "Nudge" },
+        { id: 6, ability: 15, intent: 15, segment: "Monitor" },
+        { id: 7, ability: 90, intent: 20, segment: "Legal" },
+        { id: 8, ability: 25, intent: 80, segment: "Restructure" },
+        { id: 9, ability: 60, intent: 60, segment: "Monitor" },
+        { id: 10, ability: 95, intent: 95, segment: "Nudge" },
+        { id: 11, ability: 10, intent: 90, segment: "Restructure" },
+        { id: 12, ability: 88, intent: 92, segment: "Nudge" },
+        { id: 13, ability: 5, intent: 5, segment: "Monitor" },
+        { id: 14, ability: 92, intent: 15, segment: "Legal" }
+    ],
+    performance_data: [
+        { day: "Day 1", ai_strategy: 50000, naive_baseline: 48000 },
+        { day: "Day 5", ai_strategy: 120000, naive_baseline: 90000 },
+        { day: "Day 10", ai_strategy: 250000, naive_baseline: 150000 },
+        { day: "Day 15", ai_strategy: 380000, naive_baseline: 210000 },
+        { day: "Day 20", ai_strategy: 520000, naive_baseline: 280000 },
+        { day: "Day 25", ai_strategy: 650000, naive_baseline: 340000 },
+        { day: "Day 30", ai_strategy: 780000, naive_baseline: 400000 }
+    ]
+};
+
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
 const AnalyticsPage = () => {
     const [data, setData] = useState<AnalyticsData | null>(null);
+    const [advancedData, setAdvancedData] = useState<AdvancedAnalytics | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const res = await fetch('http://localhost:8000/analytics/dashboard');
-                if (res.ok) {
-                    const json = await res.json();
-                    setData(json);
+                // Core Dashboard Data Fallback
+                setData(FALLBACK_DATA);
+
+                // Fetch Advanced Analytics
+                const advRes = await fetch("http://localhost:8000/api/analytics/advanced");
+                if (advRes.ok) {
+                    const advJson = await advRes.json();
+                    setAdvancedData(advJson);
                 } else {
-                    // Use fallback data if API fails
-                    setData(FALLBACK_DATA);
+                    console.error("Advanced analytics failed, using fallback");
+                    setAdvancedData(FALLBACK_ADVANCED_DATA);
                 }
+
             } catch (err) {
                 console.error("API Error, using fallback data:", err);
                 setData(FALLBACK_DATA);
+                setAdvancedData(FALLBACK_ADVANCED_DATA);
             } finally {
                 setLoading(false);
             }
@@ -132,7 +184,7 @@ const AnalyticsPage = () => {
     if (!data) return null;
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-500">
+        <div className="space-y-8 animate-in fade-in duration-500 pb-20">
 
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
@@ -245,7 +297,7 @@ const AnalyticsPage = () => {
                             </ScatterChart>
                         </ResponsiveContainer>
 
-                        {/* Overlay Labels for Quadrants - Absolute positioning would be ideal, using simple CSS grid here for demo */}
+                        {/* Overlay Labels for Quadrants */}
                         <div className="grid grid-cols-2 text-xs font-bold text-gray-400 text-center mt-[-435px] h-[450px] pointer-events-none relative z-0 opacity-50">
                             <div className="flex items-start justify-start p-4">DISTRESSED<br />(Cant Pay)</div>
                             <div className="flex items-start justify-end p-4">PRIME<br />RECOVERY</div>
@@ -345,6 +397,9 @@ const AnalyticsPage = () => {
                 </Card>
 
             </div>
+
+
+
         </div>
     );
 };

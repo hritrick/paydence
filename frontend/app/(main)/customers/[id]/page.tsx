@@ -20,7 +20,8 @@ import {
     AlertTriangle,
     MoreHorizontal,
     User,
-    ChevronDown
+    ChevronDown,
+    Loader2
 } from "lucide-react";
 
 
@@ -63,6 +64,14 @@ interface RawMetrics {
     estimated_annual_income: number;
 }
 
+interface Interaction {
+    type: string;
+    rating: number;
+    label: string;
+    risk_delta: number;
+    timestamp: string;
+}
+
 interface CustomerProfile {
     id: number;
     customer_name: string;
@@ -72,6 +81,7 @@ interface CustomerProfile {
     recommended_action: string;
     intent_type: string;
     raw_metrics: RawMetrics;
+    interaction_log: Interaction[];
 }
 
 
@@ -84,12 +94,19 @@ export default function CustomerProfilePage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
+    // Interaction Logging State
+    const [interactionType, setInteractionType] = useState("Call");
+    const [rating, setRating] = useState(3);
+    const [isLogging, setIsLogging] = useState(false);
+    const [lastDelta, setLastDelta] = useState<number | null>(null);
+
     useEffect(() => {
         if (!id) return;
 
         // Reset state when ID changes to prevent showing previous customer data
         setLoading(true);
         setCustomer(null);
+        setLastDelta(null); // Reset delta animation
 
         const fetchData = async () => {
             try {
@@ -107,31 +124,104 @@ export default function CustomerProfilePage() {
         fetchData();
     }, [id]);
 
-    const initials = useMemo(() => {
-        if (!customer) return "??";
-        return customer.customer_name
-            .split(" ")
-            .map((n: string) => n[0])
-            .join("")
-            .toUpperCase()
-            .slice(0, 2);
-    }, [customer]);
+    const handleLogInteraction = async () => {
+        if (!customer) return;
+        setIsLogging(true);
+        try {
+            const res = await fetch(`http://localhost:8000/api/customers/${customer.id}/interaction`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: interactionType, rating }),
+            });
+
+            if (!res.ok) throw new Error("Failed to log interaction");
+
+            const data = await res.json();
+
+            // Update local state with animation
+            setLastDelta(data.risk_delta);
+
+            // Optimistic update logic
+            setCustomer(prev => {
+                if (!prev) return null;
+                return {
+                    ...prev,
+                    risk_score: data.updated_risk_score,
+                    interaction_log: [data.interaction, ...prev.interaction_log]
+                };
+            });
+
+            // Clear delta after 3 seconds
+            setTimeout(() => setLastDelta(null), 3000);
+
+        } catch (err) {
+            console.error(err);
+            alert("Failed to log interaction");
+        } finally {
+            setIsLogging(false);
+        }
+    };
+
+    const getRatingLabel = (r: number) => {
+        switch (r) {
+            case 1: return { label: "Very Negative", desc: "Rude / hostile (+6 Risk)", color: "text-rose-600" };
+            case 2: return { label: "Negative", desc: "Hung up (+4 Risk)", color: "text-orange-600" };
+            case 3: return { label: "No Answer", desc: "Not picked up (+2 Risk)", color: "text-yellow-600" };
+            case 4: return { label: "Neutral", desc: "Talked, no commitment (+1 Risk)", color: "text-blue-600" };
+            case 5: return { label: "Positive", desc: "Cooperative / payment intent (-5 Score)", color: "text-emerald-600" };
+            default: return { label: "Unknown", desc: "", color: "" };
+        }
+    };
 
     if (loading) {
-        return <div className="flex h-screen items-center justify-center bg-[#fdfbff]">Loading profile...</div>;
-    }
-
-    if (error || !customer) {
         return (
-            <div className="flex h-screen flex-col items-center justify-center gap-4 bg-[#fdfbff]">
-                <p className="text-red-500 font-medium">Error: {error}</p>
-                <Button onClick={() => router.push("/dashboard")} className="bg-indigo-600 hover:bg-indigo-700">Return to Dashboard</Button>
+            <div className="flex h-screen items-center justify-center space-x-2">
+                <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
+                <span className="text-xl font-medium text-slate-600">Loading Profile...</span>
             </div>
         );
     }
 
+    if (error || !customer) {
+        return (
+            <div className="flex flex-col h-screen items-center justify-center">
+                <h2 className="text-2xl font-bold text-slate-800">Customer Not Found</h2>
+                <Button onClick={() => router.push("/dashboard")} className="mt-4" variant="outline">
+                    Return to Dashboard
+                </Button>
+            </div>
+        );
+    }
+
+    const initials = customer.customer_name
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2);
+
     return (
         <div className="min-h-screen bg-[#F8F7FF] p-6 lg:p-8 font-sans transition-all duration-300">
+            <style jsx global>{`
+                input[type=range]::-webkit-slider-thumb {
+                    -webkit-appearance: none;
+                    height: 20px;
+                    width: 20px;
+                    border-radius: 50%;
+                    background: #ffffff;
+                    border: 4px solid #4F46E5;
+                    cursor: pointer;
+                    margin-top: -8px; 
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+                }
+                input[type=range]::-webkit-slider-runnable-track {
+                    width: 100%;
+                    height: 6px;
+                    cursor: pointer;
+                    background: #E0E7FF;
+                    border-radius: 4px;
+                }
+            `}</style>
             {/* Top Bar Navigation */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
                 <div className="flex items-center gap-3">
@@ -142,6 +232,16 @@ export default function CustomerProfilePage() {
                         <h1 className="text-2xl font-bold text-[#1A1A1A]">{customer.customer_name} Dashboard</h1>
                     </div>
                 </div>
+                {lastDelta !== null && (
+                    <div className={`ml-auto flex items-center px-6 py-3 rounded-2xl shadow-xl animate-in slide-in-from-top-4 fade-in duration-500 ${lastDelta > 0 ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}`}>
+                        <span className="text-2xl font-black mr-2">
+                            {lastDelta > 0 ? '+' : ''}{lastDelta}
+                        </span>
+                        <span className="font-bold text-sm uppercase tracking-wider">
+                            Risk Score Updated
+                        </span>
+                    </div>
+                )}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -208,73 +308,109 @@ export default function CustomerProfilePage() {
                                 </div>
                                 <span className="text-sm font-bold text-gray-700 truncate">{customer.customer_name.toLowerCase().replace(' ', '.') + '@paydenc...'}</span>
                             </div>
-                            <div className="flex items-center gap-4 group cursor-pointer">
-                                <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                    <MessageSquare className="h-4.5 w-4.5" />
-                                </div>
-                                <span className="text-sm font-bold text-gray-700">Phone Message</span>
-                            </div>
-                            <div className="flex items-center gap-4 group cursor-pointer">
-                                <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                    <FileText className="h-4.5 w-4.5" />
-                                </div>
-                                <span className="text-sm font-bold text-gray-700">Recent Engagement</span>
-                            </div>
                         </div>
                     </Card>
 
-                    {/* Card 3: Recent Interactions (LOGS) */}
-                    <Card className="rounded-[2rem] border-none shadow-[0_10px_40px_rgba(0,0,0,0.04)] bg-white overflow-hidden p-8 flex flex-col flex-1 ring-1 ring-slate-100">
-                        <div className="flex items-center justify-between mb-8">
-                            <h3 className="text-xl font-black text-slate-800">Recent Interactions</h3>
-
-                        </div>
-
-                        {/* Top Action Icons (From User Image) */}
-                        <div className="flex gap-4 mb-10 text-indigo-600">
-                            <div className="h-14 w-14 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all cursor-pointer shadow-sm">
-                                <Phone className="h-6 w-6" />
+                    {/* Card 3: Log Interaction (New Feature) */}
+                    <Card className="rounded-[2rem] border-none shadow-[0_10px_40px_rgba(0,0,0,0.04)] bg-white overflow-hidden p-6 ring-1 ring-slate-100 flex flex-col">
+                        <div className="flex items-center gap-3 mb-6">
+                            <div className="bg-orange-100 p-2 rounded-xl text-orange-600">
+                                <Phone className="h-5 w-5" />
                             </div>
-                            <div className="h-14 w-14 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all cursor-pointer shadow-sm">
-                                <Mail className="h-6 w-6" />
-                            </div>
-                            <div className="h-14 w-14 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all cursor-pointer shadow-sm">
-                                <Plus className="h-6 w-6" />
+                            <div>
+                                <h3 className="text-lg font-black text-slate-800">Log Interaction</h3>
+                                <p className="text-xs font-medium text-gray-400">Record outcome to update risk</p>
                             </div>
                         </div>
 
-                        {/* Iteration Logs (The Table-like view requested) */}
-                        <div className="space-y-6">
-                            {[
-                                { mode: 'Phone Call', status: 'Responded', paid: 25000, date: '2026-02-01', icon: <Phone className="h-4 w-4" /> },
-                                { mode: 'SMS Reminder', status: 'No Reply', paid: 0, date: '2026-01-25', icon: <MessageSquare className="h-4 w-4" /> },
-                                { mode: 'Email Outreach', status: 'Responded', paid: 5000, date: '2026-01-15', icon: <Mail className="h-4 w-4" /> }
-                            ].map((log, idx) => (
-                                <div key={idx} className="group p-5 rounded-3xl bg-slate-50 hover:bg-indigo-50 transition-all cursor-default border border-slate-100">
-                                    <div className="flex items-center justify-between gap-2">
-                                        {/* Left Side: Icon & Details */}
-                                        <div className="flex items-center gap-3 min-w-0">
-                                            <div className="shrink-0 p-2.5 rounded-xl bg-white text-indigo-600 shadow-sm group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                                {log.icon}
-                                            </div>
-                                            <div className="min-w-0">
-                                                <p className="text-[11px] font-black text-gray-800 uppercase tracking-tight truncate">{log.mode}</p>
-                                                <p className="text-[10px] font-bold text-gray-400 truncate">{log.date}</p>
-                                            </div>
-                                        </div>
-
-                                        {/* Right Side: Status & Value */}
-                                        <div className="flex flex-col items-end gap-1 shrink-0">
-                                            <Badge className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase border-none ${log.status === 'Responded' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
-                                                {log.status}
-                                            </Badge>
-                                            <p className={`text-xs font-black ${log.paid > 0 ? 'text-emerald-600' : 'text-gray-400'}`}>
-                                                {log.paid > 0 ? `₹${(log.paid / 1000).toFixed(0)}k` : "—"}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
+                        {/* Type Selector */}
+                        <div className="flex p-1 bg-slate-50 rounded-xl mb-6">
+                            {["Call", "SMS", "Email", "Visit"].map((type) => (
+                                <button
+                                    key={type}
+                                    onClick={() => setInteractionType(type)}
+                                    className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${interactionType === type
+                                        ? 'bg-white text-indigo-700 shadow-sm'
+                                        : 'text-gray-400 hover:text-gray-600'
+                                        }`}
+                                >
+                                    {type}
+                                </button>
                             ))}
+                        </div>
+
+                        {/* Slider Section */}
+                        <div className="mb-8 px-1">
+                            <div className="flex justify-between items-center mb-4">
+                                <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Outcome Rating</span>
+                                <span className={`text-sm font-black ${getRatingLabel(rating).color}`}>
+                                    {rating} - {getRatingLabel(rating).label}
+                                </span>
+                            </div>
+
+                            <input
+                                type="range"
+                                min="1"
+                                max="5"
+                                step="1"
+                                value={rating}
+                                onChange={(e) => setRating(parseInt(e.target.value))}
+                                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                            />
+
+                            <div className="mt-4 p-3 bg-slate-50 rounded-xl text-center border border-slate-100">
+                                <p className={`text-xs font-bold ${getRatingLabel(rating).color}`}>
+                                    {getRatingLabel(rating).desc}
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Action Button */}
+                        <Button
+                            onClick={handleLogInteraction}
+                            disabled={isLogging}
+                            className="w-full py-6 rounded-xl bg-[#1A1A3F] hover:bg-[#2a2a5f] text-white font-bold shadow-lg shadow-indigo-200 border-none mb-8"
+                        >
+                            {isLogging ? (
+                                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Updating Risk Score...</>
+                            ) : (
+                                "Log Interaction & Update Risk"
+                            )}
+                        </Button>
+
+                        {/* Recent Activity */}
+                        <div>
+                            <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Recent Activity</h4>
+                            {customer.interaction_log && customer.interaction_log.length > 0 ? (
+                                <div className="space-y-3">
+                                    {customer.interaction_log.slice(0, 3).map((log, idx) => (
+                                        <div key={idx} className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100/50">
+                                            <div className={`p-2 rounded-lg ${log.type === 'Call' ? 'bg-blue-100 text-blue-600' :
+                                                log.type === 'SMS' ? 'bg-purple-100 text-purple-600' :
+                                                    'bg-orange-100 text-orange-600'
+                                                }`}>
+                                                {log.type === 'Call' ? <Phone className="h-3.5 w-3.5" /> :
+                                                    log.type === 'SMS' ? <MessageSquare className="h-3.5 w-3.5" /> :
+                                                        <User className="h-3.5 w-3.5" />}
+                                            </div>
+                                            <div className="flex-1 min-w-0">
+                                                <p className="text-xs font-bold text-gray-800 truncate">{log.label}</p>
+                                                <p className="text-[10px] font-medium text-gray-400">
+                                                    {new Date(log.timestamp).toLocaleDateString()} • {new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                </p>
+                                            </div>
+                                            <Badge className={`px-2 py-0.5 text-[10px] font-bold border-none ${log.risk_delta > 0 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'
+                                                }`}>
+                                                {log.risk_delta > 0 ? '+' : ''}{log.risk_delta} Risk
+                                            </Badge>
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className="text-center py-6 text-gray-400 text-sm italic">
+                                    No recent interactions.
+                                </div>
+                            )}
                         </div>
                     </Card>
                 </div>
