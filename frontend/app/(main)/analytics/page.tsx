@@ -220,7 +220,7 @@ const AnalyticsPage = () => {
                                         if (active && payload && payload.length) {
                                             const d = payload[0].payload;
                                             return (
-                                                <div className="bg-white p-3 border rounded shadow-lg dark:bg-gray-800">
+                                                <div className="bg-white p-3 border rounded shadow-lg ">
                                                     <p className="font-bold text-white">{d.name}</p>
                                                     <p className="text-sm text-white">Risk: {d.risk_category}</p>
                                                     <p className="text-xs text-white">Ability: {d.ability_score} | Intent: {d.intent_score}</p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, use } from "react";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
     Phone, Mail, MapPin, AlertCircle, AlertTriangle,
-    MessageSquare, PhoneOff, Send
+    MessageSquare, PhoneOff, Send, Lightbulb, PhoneCall, BadgeCheck
 } from "lucide-react";
 import {
     ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid,
@@ -49,7 +49,7 @@ const MOCK_CUSTOMERS = [
                 "Rejected last 5 consecutive calls",
                 "Payment fatigue detected"
             ],
-            script: "AI suggests: Offer a one-time settlement of ₹45,000 (₹5,000 waiver) if paid today. Emphasize legal consequences if ignored.",
+            script: "Offer a one-time settlement of ₹45,000 (₹5,000 waiver) if paid today. Emphasize legal consequences if ignored.",
             action: "Call Now",
             channel: "📞 Voice Call"
         }
@@ -84,7 +84,7 @@ const MOCK_CUSTOMERS = [
                 "Good payment history before this",
                 "Income slightly reduced"
             ],
-            script: "AI suggests: Show empathy for the medical situation. Offer a restructured payment plan with smaller EMIs over 6 months.",
+            script: "Show empathy for the medical situation. Offer a restructured payment plan with smaller EMIs over 6 months.",
             action: "WhatsApp",
             channel: "💬 WhatsApp"
         }
@@ -101,11 +101,12 @@ const getIconComponent = (iconName: string) => {
     return icons[iconName as keyof typeof icons] || MessageSquare;
 };
 
-export default function CustomerDetailPage({ params }: { params: { id: string } }) {
+export default function CustomerDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const [showNegotiation, setShowNegotiation] = useState(false);
 
-    // Find customer by ID, fallback to Rahul Sharma (ID 1) if not found
-    const customerId = parseInt(params.id);
+    // Unwrap params Promise using React.use()
+    const { id } = use(params);
+    const customerId = parseInt(id);
     const customer = MOCK_CUSTOMERS.find(c => c.id === customerId) || MOCK_CUSTOMERS[0];
 
     return (
@@ -174,7 +175,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                             {/* Status Badge */}
                             <div className="flex justify-center">
                                 <Badge className="bg-red-100 text-red-700 border-red-300 px-4 py-1">
-                                    🔴 {customer.risk_category} (Willful Defaulter)
+                                    {customer.risk_category} (Willful Defaulter)
                                 </Badge>
                             </div>
                         </CardContent>
@@ -216,7 +217,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                             {/* Ability Progress */}
                             <div>
                                 <div className="flex justify-between mb-2">
-                                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Ability to Pay</span>
+                                    <span className="text-sm font-medium text-gray-700 ">Ability to Pay</span>
                                     <span className="text-sm font-semibold text-blue-600">{customer.ability_score}%</span>
                                 </div>
                                 <Progress value={customer.ability_score} className="h-3 bg-gray-200 [&>div]:bg-green-500" />
@@ -226,7 +227,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                             {/* Intent Progress */}
                             <div>
                                 <div className="flex justify-between mb-2">
-                                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Intent to Pay</span>
+                                    <span className="text-sm font-medium text-gray-700 ">Intent to Pay</span>
                                     <span className="text-sm font-semibold text-red-600">{customer.intent_score}%</span>
                                 </div>
                                 <Progress value={customer.intent_score} className="h-3 bg-gray-200 [&>div]:bg-red-500" />
@@ -262,10 +263,13 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                         </CardHeader>
                         <CardContent>
                             <ResponsiveContainer width="100%" height={300}>
-                                <ComposedChart data={customer.spending_data}>
+                                <ComposedChart
+                                    data={customer.spending_data}
+                                    margin={{ top: 20, right: 30, left: 30, bottom: 5 }}
+                                >
                                     <CartesianGrid strokeDasharray="3 3" stroke="#E0E0E0" opacity={0.7} />
                                     <XAxis dataKey="month" />
-                                    <YAxis />
+                                    <YAxis width={70} />
                                     <Tooltip
                                         formatter={(value: any) => typeof value === 'number' ? `₹${value.toLocaleString()}` : value}
                                     />
@@ -282,8 +286,9 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                             </ResponsiveContainer>
 
                             <div className="mt-4 p-4 bg-red-50 rounded-xl border border-red-100">
-                                <p className="text-sm text-red-700">
-                                    💡 <strong>Insight:</strong> Customer is spending on luxury items instead of paying EMI
+                                <p className="text-sm text-red-700 flex items-center gap-2">
+                                    <Lightbulb className="h-4 w-4 text-yellow-500" />
+                                    <span><strong>Insight:</strong> Customer is spending on luxury items instead of paying EMI</span>
                                 </p>
                             </div>
                         </CardContent>
@@ -305,37 +310,42 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                                 {customer.ai_analysis.why.map((reason, i) => (
                                     <li key={i} className="flex items-start gap-2 text-sm">
                                         <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
-                                        <span className="text-gray-700 dark:text-gray-300">{reason}</span>
+                                        <span className="text-gray-700 ">{reason}</span>
                                     </li>
                                 ))}
                             </ul>
                         </CardContent>
                     </Card>
 
-                    {/* Recommended Action */}
-                    <Card className="bg-white rounded-[20px] border-2 border-red-500 shadow-sm">
-                        <CardHeader className="bg-red-50 dark:bg-red-900/20">
-                            <CardTitle className="text-red-700 dark:text-red-400 text-base">
-                                Recommended Channel: {customer.ai_analysis.channel}
-                            </CardTitle>
+                    {/* Recommended Action - Command Module */}
+                    <Card className="bg-white rounded-[20px] border border-blue-100 shadow-sm">
+                        <CardHeader className="pb-3">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-2">
+                                    <Phone className="h-5 w-5 text-teal-600" />
+                                    <CardTitle className="text-navy-800 font-semibold text-base">
+                                        Recommended Channel: Voice Call
+                                    </CardTitle>
+                                </div>
+                            </div>
                         </CardHeader>
-                        <CardContent className="space-y-4 pt-6">
-                            {/* AI Script */}
-                            <div className="bg-[#1B254B] p-4 rounded-xl">
+                        <CardContent className="space-y-4">
+                            {/* AI Script - Soft Gray-Blue */}
+                            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl">
                                 <div className="flex items-center justify-between mb-2">
-                                    <p className="text-sm font-medium text-white">AI-Generated Script:</p>
-                                    <Button variant="ghost" size="sm" className="text-white hover:text-teal-300 hover:bg-white/10 h-auto py-1">
+                                    <p className="text-sm font-medium text-slate-700">AI Suggests:</p>
+                                    <Button variant="ghost" size="sm" className="text-slate-600 hover:text-teal-600 hover:bg-slate-100 h-auto py-1">
                                         Copy
                                     </Button>
                                 </div>
-                                <p className="text-sm text-gray-200 italic">
+                                <p className="text-sm text-slate-700 leading-relaxed">
                                     "{customer.ai_analysis.script}"
                                 </p>
                             </div>
 
-                            {/* Action Button */}
-                            <Button className="w-full bg-red-600 hover:bg-red-700 rounded-full" size="lg">
-                                <Phone className="mr-2 h-5 w-5" />
+                            {/* Action Button - Full Width, Medium Height */}
+                            <Button className="w-full h-10 bg-red-600 hover:bg-red-700 rounded-lg">
+                                <PhoneCall className="mr-2 h-4 w-4" />
                                 {customer.ai_analysis.action}
                             </Button>
                         </CardContent>
@@ -353,8 +363,8 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                                     return (
                                         <div key={i} className="flex gap-3">
                                             <div className="flex-shrink-0">
-                                                <div className="h-8 w-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-                                                    <IconComponent className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+                                                <div className="h-8 w-8 rounded-full bg-gray-100  flex items-center justify-center">
+                                                    <IconComponent className="h-4 w-4 text-gray-600 " />
                                                 </div>
                                             </div>
                                             <div className="flex-1">
@@ -362,7 +372,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                                                     <p className="text-sm font-medium text-[#2B3674]">{interaction.type}</p>
                                                     <span className="text-xs text-gray-500">{interaction.date}</span>
                                                 </div>
-                                                <p className="text-xs text-gray-600 dark:text-gray-400">{interaction.result}</p>
+                                                <p className="text-xs text-gray-600 ">{interaction.result}</p>
                                             </div>
                                         </div>
                                     );

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Sparkles } from "lucide-react";
 
 interface PaymentPlan {
     title: string;
@@ -77,8 +77,9 @@ export function NegotiationSheet({ open, onClose, customer }: NegotiationSheetPr
         <Sheet open={open} onOpenChange={onClose}>
             <SheetContent className="sm:max-w-[900px] overflow-y-auto">
                 <SheetHeader>
-                    <SheetTitle className="text-2xl text-[#2B3674]">
-                        ✨ AI Structuring Options for {customer.name}
+                    <SheetTitle className="text-2xl text-[#2B3674] flex items-center gap-2">
+                        <Sparkles className="h-6 w-6 text-teal-600" />
+                        AI Structuring Options for {customer.name}
                     </SheetTitle>
                     <SheetDescription>
                         Select a payment plan and copy the script to use in your conversation
@@ -97,8 +98,8 @@ export function NegotiationSheet({ open, onClose, customer }: NegotiationSheetPr
                                 <Card
                                     key={index}
                                     className={`cursor-pointer transition-all ${selectedPlan?.title === plan.title
-                                            ? "border-2 border-[#00BFA5] bg-teal-50"
-                                            : "border-2 border-transparent hover:border-gray-300"
+                                        ? "border-2 border-[#00BFA5] bg-teal-50"
+                                        : "border-2 border-transparent hover:border-gray-300"
                                         }`}
                                     onClick={() => setSelectedPlan(plan)}
                                 >

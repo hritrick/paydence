@@ -14,7 +14,7 @@ export default async function MainLayout({
     return (
         <SidebarProvider defaultOpen={false}>
             <AppSidebar user={user} />
-            <SidebarInset>
+            <SidebarInset className="min-h-screen flex flex-col">
                 {/* Mobile-Only Header - Hidden on Desktop */}
                 <header className="flex h-14 items-center gap-4 border-b border-border bg-card px-4 md:hidden">
                     <SidebarTrigger className="h-7 w-7 text-brand-navy" />
@@ -26,7 +26,7 @@ export default async function MainLayout({
                 </header>
 
                 {/* Main Content */}
-                <main className="flex-1 overflow-y-auto bg-background p-8">
+                <main className="flex-1 overflow-y-auto bg-[#F4F7FE] p-4 md:p-8 min-h-screen">
                     {children}
                 </main>
             </SidebarInset>

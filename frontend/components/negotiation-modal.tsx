@@ -147,11 +147,11 @@ export function NegotiationModal({
     const getPlanBadge = (planType: string) => {
         switch (planType) {
             case "settlement":
-                return "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400";
+                return "bg-green-100 text-green-700  ";
             case "installment":
-                return "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400";
+                return "bg-blue-100 text-blue-700  ";
             case "deferral":
-                return "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400";
+                return "bg-orange-100 text-orange-700  ";
             default:
                 return "bg-gray-100 text-gray-700";
         }
@@ -179,7 +179,7 @@ export function NegotiationModal({
             </TooltipProvider>
             <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle className="text-2xl text-brand-navy dark:text-white">
+                    <DialogTitle className="text-2xl text-brand-navy ">
                         AI Payment Plans for {customerName}
                     </DialogTitle>
                     <DialogDescription>
@@ -231,7 +231,7 @@ export function NegotiationModal({
                                             </div>
                                         </CardHeader>
                                         <CardContent className="p-0">
-                                            <p className="text-lg font-bold text-brand-navy dark:text-white leading-relaxed">
+                                            <p className="text-lg font-bold text-brand-navy  leading-relaxed">
                                                 {plan.terms}
                                             </p>
                                         </CardContent>
@@ -244,7 +244,7 @@ export function NegotiationModal({
                         {selectedPlan && (
                             <div className="rounded-lg border-2 border-brand-teal/20 bg-brand-teal/5 p-8">
                                 <div className="mb-4 flex items-center justify-between">
-                                    <h3 className="text-lg font-semibold text-brand-navy dark:text-white">
+                                    <h3 className="text-lg font-semibold text-brand-navy ">
                                         Agent Script
                                     </h3>
                                     <Button
@@ -266,7 +266,7 @@ export function NegotiationModal({
                                         )}
                                     </Button>
                                 </div>
-                                <div className="rounded-md bg-white dark:bg-gray-800 p-6 text-base leading-relaxed text-gray-700 dark:text-gray-200">
+                                <div className="rounded-md bg-white  p-6 text-base leading-relaxed text-gray-700 ">
                                     {selectedPlan.script}
                                 </div>
                             </div>

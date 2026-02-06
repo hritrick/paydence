@@ -138,7 +138,7 @@ export default function DashboardPage() {
     const activeRisks = 23;
 
     return (
-        <div className="space-y-6 p-4 md:p-8">
+        <div className="space-y-6">
             {/* Header */}
             <div className="mb-8">
                 <p className="text-sm font-medium text-muted-foreground mb-1">
@@ -150,7 +150,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Top Stats Cards */}
-            <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
 
                 {/* Metric Card 1 */}
                 <Card className="border-none shadow-soft rounded-[20px] p-2">
@@ -188,66 +188,68 @@ export default function DashboardPage() {
 
             {/* Customer Table */}
             <Card className="border-none shadow-soft rounded-[20px] overflow-hidden mt-6">
-                <CardHeader className="bg-white px-6 py-5 border-b border-gray-100">
-                    <CardTitle className="text-xl font-bold text-brand-navy">
+                <CardHeader className="bg-white px-4 md:px-6 py-4 md:py-5 border-b border-gray-100">
+                    <CardTitle className="text-lg md:text-xl font-bold text-brand-navy">
                         Check Table
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
-                    <Table>
-                        <TableHeader>
-                            <TableRow className="bg-white border-b border-gray-100 hover:bg-white">
-                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider pl-6">Customer</TableHead>
-                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Days Overdue</TableHead>
-                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Amount Due</TableHead>
-                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider hidden md:table-cell">Last Payment</TableHead>
-                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Risk Status</TableHead>
-                                <TableHead className="text-xs font-bold text-muted-foreground uppercase tracking-wider text-right pr-6">Action</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {dummyCustomers.map((customer) => {
-                                const prediction = predictions[customer.id];
-                                const isLoading = loading[customer.id];
+                    <div className="overflow-x-auto">
+                        <Table>
+                            <TableHeader>
+                                <TableRow className="bg-white border-b border-gray-100 hover:bg-white">
+                                    <TableHead className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-wider pl-4 md:pl-6 whitespace-nowrap">Customer</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-wider whitespace-nowrap">Days Overdue</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-wider whitespace-nowrap">Amount Due</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-wider hidden md:table-cell whitespace-nowrap">Last Payment</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-wider whitespace-nowrap">Risk Status</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-wider text-right pr-4 md:pr-6 whitespace-nowrap">Action</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {dummyCustomers.map((customer) => {
+                                    const prediction = predictions[customer.id];
+                                    const isLoading = loading[customer.id];
 
-                                return (
-                                    <TableRow key={customer.id} className="border-b border-gray-50 hover:bg-brand-light-blue/30 transition-colors">
-                                        <TableCell className="font-bold text-brand-navy py-4 pl-6">
-                                            {customer.name}
-                                        </TableCell>
-                                        <TableCell className="text-brand-navy font-medium text-sm">{customer.days_overdue} days</TableCell>
-                                        <TableCell className="text-brand-navy font-bold text-sm">
-                                            {formatINR(customer.amount_due)}
-                                        </TableCell>
-                                        <TableCell className="text-brand-navy font-medium text-sm hidden md:table-cell">
-                                            {formatINR(customer.last_payment_amount)}
-                                        </TableCell>
-                                        <TableCell>
-                                            {prediction ? (
-                                                getRiskBadge(prediction.segment)
-                                            ) : (
-                                                <span className="text-muted-foreground text-sm">—</span>
-                                            )}
-                                        </TableCell>
-                                        <TableCell className="text-right pr-6">
-                                            <Button
-                                                onClick={() => checkRisk(customer)}
-                                                disabled={isLoading}
-                                                className="bg-primary hover:bg-primary/90 text-white rounded-xl shadow-md shadow-primary/30 transition-all active:scale-95"
-                                                size="sm"
-                                            >
-                                                {isLoading ? (
-                                                    <Loader2 className="h-4 w-4 animate-spin" />
+                                    return (
+                                        <TableRow key={customer.id} className="border-b border-gray-50 hover:bg-brand-light-blue/30 transition-colors">
+                                            <TableCell className="font-bold text-brand-navy py-3 md:py-4 pl-4 md:pl-6 text-xs md:text-sm whitespace-nowrap">
+                                                {customer.name}
+                                            </TableCell>
+                                            <TableCell className="text-brand-navy font-medium text-xs md:text-sm whitespace-nowrap">{customer.days_overdue} days</TableCell>
+                                            <TableCell className="text-brand-navy font-bold text-xs md:text-sm whitespace-nowrap">
+                                                {formatINR(customer.amount_due)}
+                                            </TableCell>
+                                            <TableCell className="text-brand-navy font-medium text-xs md:text-sm hidden md:table-cell whitespace-nowrap">
+                                                {formatINR(customer.last_payment_amount)}
+                                            </TableCell>
+                                            <TableCell>
+                                                {prediction ? (
+                                                    getRiskBadge(prediction.segment)
                                                 ) : (
-                                                    "Check"
+                                                    <span className="text-muted-foreground text-sm">—</span>
                                                 )}
-                                            </Button>
-                                        </TableCell>
-                                    </TableRow>
-                                );
-                            })}
-                        </TableBody>
-                    </Table>
+                                            </TableCell>
+                                            <TableCell className="text-right pr-4 md:pr-6">
+                                                <Button
+                                                    onClick={() => checkRisk(customer)}
+                                                    disabled={isLoading}
+                                                    className="bg-primary hover:bg-primary/90 text-white rounded-xl shadow-md shadow-primary/30 transition-all active:scale-95 text-xs md:text-sm"
+                                                    size="sm"
+                                                >
+                                                    {isLoading ? (
+                                                        <Loader2 className="h-4 w-4 animate-spin" />
+                                                    ) : (
+                                                        "Check"
+                                                    )}
+                                                </Button>
+                                            </TableCell>
+                                        </TableRow>
+                                    );
+                                })}
+                            </TableBody>
+                        </Table>
+                    </div>
                 </CardContent>
             </Card>
 

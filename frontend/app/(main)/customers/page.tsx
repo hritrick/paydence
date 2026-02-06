@@ -381,7 +381,7 @@ export default function CustomersPage() {
             </div>
 
             {/* Stats Cards */}
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-3">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle className="text-sm font-medium">High Risk</CardTitle>
@@ -454,34 +454,34 @@ export default function CustomersPage() {
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>Customer Name</TableHead>
-                                    <TableHead>Amount Due</TableHead>
-                                    <TableHead>Days Overdue</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs whitespace-nowrap">Customer Name</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs whitespace-nowrap">Amount Due</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs whitespace-nowrap">Days Overdue</TableHead>
                                     <TableHead
-                                        className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800"
+                                        className="cursor-pointer hover:bg-gray-50 text-[10px] md:text-xs whitespace-nowrap"
                                         onClick={() => handleSort('risk_score')}
                                     >
                                         <div className="flex items-center gap-2">
                                             Risk Score
-                                            <ArrowUpDown className="h-4 w-4" />
+                                            <ArrowUpDown className="h-3 w-3 md:h-4 md:w-4" />
                                         </div>
                                     </TableHead>
-                                    <TableHead>Risk Level</TableHead>
-                                    <TableHead className="text-right">Actions</TableHead>
+                                    <TableHead className="text-[10px] md:text-xs whitespace-nowrap">Risk Level</TableHead>
+                                    <TableHead className="text-right text-[10px] md:text-xs whitespace-nowrap">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {sortedCustomers.length > 0 ? (
                                     sortedCustomers.map((customer) => (
                                         <TableRow key={customer.id}>
-                                            <TableCell className="font-medium py-4">
+                                            <TableCell className="font-medium py-3 md:py-4 text-xs md:text-sm whitespace-nowrap">
                                                 {customer.name}
                                             </TableCell>
-                                            <TableCell className="whitespace-nowrap py-4">
+                                            <TableCell className="whitespace-nowrap py-3 md:py-4 text-xs md:text-sm">
                                                 {formatINR(customer.amount_due)}
                                             </TableCell>
-                                            <TableCell className="py-4">{customer.days_overdue} days</TableCell>
-                                            <TableCell className="py-4">
+                                            <TableCell className="py-3 md:py-4 text-xs md:text-sm whitespace-nowrap">{customer.days_overdue} days</TableCell>
+                                            <TableCell className="py-3 md:py-4">
                                                 <HoverCard>
                                                     <HoverCardTrigger asChild>
                                                         <div className="cursor-help inline-block">

@@ -4,9 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-    LayoutDashboard,
+    LayoutGrid, // Changed from LayoutDashboard
     Users,
-    TrendingUp,
+    BarChart3, // Changed from TrendingUp
     Settings,
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
@@ -30,7 +30,7 @@ const navigationItems = [
     {
         name: "Dashboard",
         href: "/dashboard",
-        icon: LayoutDashboard,
+        icon: LayoutGrid, // Updated icon
     },
     {
         name: "Customers",
@@ -40,7 +40,7 @@ const navigationItems = [
     {
         name: "Analytics",
         href: "/analytics",
-        icon: TrendingUp,
+        icon: BarChart3, // Updated icon
     },
     {
         name: "Settings",
@@ -75,6 +75,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
     return (
         <Sidebar
             collapsible="none"
+            className="bg-white border-r border-gray-100 h-screen"
         >
             {/* Logo Header */}
             <SidebarHeader className="p-4">
@@ -99,7 +100,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
             <SidebarContent className="flex-1">
                 <SidebarGroup>
                     <SidebarGroupContent>
-                        <SidebarMenu className="gap-2 px-2">
+                        <SidebarMenu className="gap-1 px-3">
                             {navigationItems.map((item) => {
                                 const isActive = pathname === item.href;
                                 const Icon = item.icon;
@@ -110,19 +111,27 @@ export function AppSidebar({ user }: AppSidebarProps) {
                                             asChild
                                             isActive={isActive}
                                             tooltip={item.name}
-                                            className={`h-12 transition-all duration-200 group relative ${isActive
-                                                ? "bg-transparent font-bold text-brand-navy"
-                                                : "text-muted-foreground hover:text-brand-navy"
+                                            className={`h-14 transition-all duration-200 group relative hover:bg-transparent ${isActive
+                                                ? "bg-transparent"
+                                                : "bg-transparent"
                                                 }`}
                                         >
-                                            <Link href={item.href} className="flex items-center gap-4 px-3">
-                                                {/* Active Indicator Bar */}
+                                            <Link href={item.href} className="flex items-center gap-3 px-4 py-3">
+                                                {/* Active Indicator - Left Border */}
                                                 {isActive && (
-                                                    <div className="absolute right-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-l-md bg-primary" />
+                                                    <div className="absolute left-0 h-full w-1.5 rounded-r-full bg-[#00BFA5]" />
                                                 )}
 
-                                                <Icon className={`h-6 w-6 ${isActive ? "text-primary" : "text-muted-foreground group-hover:text-primary"}`} />
-                                                <span className="text-base">{item.name}</span>
+                                                <Icon className={`h-5 w-5 ${isActive
+                                                        ? "text-[#00BFA5]"
+                                                        : "text-[#A3AED0] group-hover:text-[#00BFA5]"
+                                                    }`} />
+                                                <span className={`text-sm ${isActive
+                                                    ? "text-[#2B3674] font-bold"
+                                                    : "text-[#A3AED0] font-medium group-hover:text-[#2B3674]"
+                                                    }`}>
+                                                    {item.name}
+                                                </span>
                                             </Link>
                                         </SidebarMenuButton>
                                     </SidebarMenuItem>
@@ -134,7 +143,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
             </SidebarContent>
 
             {/* Footer with User Info - Pushed to bottom */}
-            <SidebarFooter className="mt-auto">
+            <SidebarFooter className="mt-auto border-t border-gray-100">
                 {user ? (
                     <>
                         {/* User Info */}
@@ -144,10 +153,10 @@ export function AppSidebar({ user }: AppSidebarProps) {
                                     <span className="text-sm">{userInitials}</span>
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-bold text-brand-navy truncate">
+                                    <p className="text-sm font-bold text-[#2B3674] truncate">
                                         {userName}
                                     </p>
-                                    <p className="text-xs text-muted-foreground truncate">{userEmail}</p>
+                                    <p className="text-xs text-[#A3AED0] truncate">{userEmail}</p>
                                 </div>
                             </div>
                         </div>
