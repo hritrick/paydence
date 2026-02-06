@@ -45,6 +45,7 @@ export default function DashboardPage() {
     const [stats, setStats] = useState({ recovered: 0, activeRisks: 0 });
     const [negotiatingWith, setNegotiatingWith] = useState<number | null>(null);
     const [searchQuery, setSearchQuery] = useState("");
+    const [sortOrder, setSortOrder] = useState<"none" | "high-to-low" | "low-to-high">("none");
 
     useEffect(() => {
         const fetchCustomers = async () => {
@@ -71,6 +72,17 @@ export default function DashboardPage() {
         fetchCustomers();
     }, []);
 
+    // Toggle sort order
+    const toggleSort = () => {
+        if (sortOrder === "none") {
+            setSortOrder("high-to-low");
+        } else if (sortOrder === "high-to-low") {
+            setSortOrder("low-to-high");
+        } else {
+            setSortOrder("none");
+        }
+    };
+
     // Filter customers based on search query
     const filteredCustomers = customers.filter(customer => {
         const query = searchQuery.toLowerCase();
@@ -81,6 +93,16 @@ export default function DashboardPage() {
             customer.amount_due.toString().includes(query) ||
             customer.days_overdue.toString().includes(query)
         );
+    });
+
+    // Sort filtered customers by risk score
+    const sortedAndFilteredCustomers = [...filteredCustomers].sort((a, b) => {
+        if (sortOrder === "high-to-low") {
+            return b.risk_score - a.risk_score;
+        } else if (sortOrder === "low-to-high") {
+            return a.risk_score - b.risk_score;
+        }
+        return 0; // No sorting
     });
 
     const getRiskBadge = (category: string) => {
@@ -201,14 +223,30 @@ export default function DashboardPage() {
                                     <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider pl-8 py-4">Customer</TableHead>
                                     <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider py-4">Days Overdue</TableHead>
                                     <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider py-4">Amount Due</TableHead>
-                                    <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider py-4">Risk Score</TableHead>
+                                    <TableHead
+                                        className="font-bold text-gray-400 uppercase text-xs tracking-wider py-4 cursor-pointer hover:text-indigo-600 transition-colors select-none"
+                                        onClick={toggleSort}
+                                    >
+                                        <div className="flex items-center gap-2">
+                                            Risk Score
+                                            {sortOrder === "high-to-low" && (
+                                                <span className="text-indigo-600">↓</span>
+                                            )}
+                                            {sortOrder === "low-to-high" && (
+                                                <span className="text-indigo-600">↑</span>
+                                            )}
+                                            {sortOrder === "none" && (
+                                                <span className="text-gray-300">⇅</span>
+                                            )}
+                                        </div>
+                                    </TableHead>
                                     <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider py-4">Category</TableHead>
                                     <TableHead className="font-bold text-gray-400 uppercase text-xs tracking-wider pr-8 text-right py-4">Action</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {filteredCustomers.length > 0 ? (
-                                    filteredCustomers.map((customer) => (
+                                {sortedAndFilteredCustomers.length > 0 ? (
+                                    sortedAndFilteredCustomers.map((customer) => (
                                         <TableRow key={customer.id} className="hover:bg-indigo-50/30 transition-colors border-b border-slate-50 last:border-none group">
                                             <TableCell className="font-bold text-[#1A1A1A] pl-8 py-5">
                                                 {customer.customer_name}
