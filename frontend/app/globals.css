@@ -59,15 +59,16 @@
 
   /* Main Background - Pale Blue-Gray */
   --background: #F4F7FE;
-  --foreground: #2B3674;
-  /* Deep Navy Text */
+
+  /* Deep Navy/Black Text for high contrast */
+  --foreground: 222.2 84% 4.9%;
 
   /* White Cards */
   --card: #FFFFFF;
-  --card-foreground: #2B3674;
+  --card-foreground: 222.2 84% 4.9%;
 
   --popover: #FFFFFF;
-  --popover-foreground: #2B3674;
+  --popover-foreground: 222.2 84% 4.9%;
 
   /* Primary Accent - Vivid Indigo */
   --primary: #4318FF;
@@ -111,14 +112,14 @@
   --sidebar-ring: #4318FF;
 }
 
-/* Override Dark Mode preferences - Force Light Mode variables */
+/* Force Light Mode variables in .dark class as well */
 .dark {
   --background: #F4F7FE;
-  --foreground: #2B3674;
+  --foreground: 222.2 84% 4.9%;
   --card: #FFFFFF;
-  --card-foreground: #2B3674;
+  --card-foreground: 222.2 84% 4.9%;
   --popover: #FFFFFF;
-  --popover-foreground: #2B3674;
+  --popover-foreground: 222.2 84% 4.9%;
   --primary: #4318FF;
   --primary-foreground: #FFFFFF;
   --secondary: #F4F7FE;

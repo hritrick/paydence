@@ -74,24 +74,22 @@ export function AppSidebar({ user }: AppSidebarProps) {
 
     return (
         <Sidebar
-            collapsible="icon"
-            onMouseEnter={() => setOpen(true)}
-            onMouseLeave={() => setOpen(false)}
+            collapsible="none"
         >
             {/* Logo Header */}
-            <SidebarHeader className="p-4 group-data-[collapsible=icon]:p-2">
-                <div className="flex items-center gap-2 group-data-[collapsible=icon]:justify-center">
+            <SidebarHeader className="p-4">
+                <div className="flex items-center gap-2">
                     <Image
                         src="/logo.png"
                         alt="Paydence"
                         width={32}
                         height={32}
-                        className="h-7 w-7 shrink-0 group-data-[collapsible=icon]:h-7 group-data-[collapsible=icon]:w-7"
+                        className="h-7 w-7 shrink-0"
                     />
-                    <div className="flex flex-col opacity-100 transition-opacity duration-200 group-data-[collapsible=icon]:hidden">
-                        <span className="text-2xl font-extrabold leading-none tracking-tight font-sans">
-                            <span className="text-brand-navy">PAY</span>
-                            <span className="text-brand-navy">DENCE</span>
+                    <div className="flex flex-col opacity-100 transition-opacity duration-200">
+                        <span className="text-2xl font-bold leading-none tracking-tight font-sans">
+                            <span className="text-brand-navy">Pay</span>
+                            <span className="text-[#00E5FF]">dence</span>
                         </span>
                     </div>
                 </div>
@@ -100,9 +98,6 @@ export function AppSidebar({ user }: AppSidebarProps) {
             {/* Navigation Content */}
             <SidebarContent>
                 <SidebarGroup>
-                    <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden text-gray-400">
-                        Navigation
-                    </SidebarGroupLabel>
                     <SidebarGroupContent>
                         <SidebarMenu className="gap-2 px-2">
                             {navigationItems.map((item) => {
@@ -142,8 +137,8 @@ export function AppSidebar({ user }: AppSidebarProps) {
             <SidebarFooter className="">
                 {user ? (
                     <>
-                        {/* User Info - Expanded */}
-                        <div className="p-4 group-data-[collapsible=icon]:hidden">
+                        {/* User Info */}
+                        <div className="p-4">
                             <div className="flex items-center gap-3">
                                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light-blue text-brand-indigo font-bold">
                                     <span className="text-sm">{userInitials}</span>
@@ -156,17 +151,10 @@ export function AppSidebar({ user }: AppSidebarProps) {
                                 </div>
                             </div>
                         </div>
-
-                        {/* User Icon - Collapsed */}
-                        <div className="hidden p-2 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy text-white">
-                                <span className="text-sm font-medium">{userInitials}</span>
-                            </div>
-                        </div>
                     </>
                 ) : (
                     // Skeleton loader if user is null
-                    <div className="p-4 group-data-[collapsible=icon]:hidden">
+                    <div className="p-4">
                         <div className="flex items-center gap-3">
                             <Skeleton className="h-10 w-10 rounded-full" />
                             <div className="flex-1 space-y-2">

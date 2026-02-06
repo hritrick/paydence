@@ -52,6 +52,157 @@ interface Customer {
     sub_segment_reasoning?: string[];
 }
 
+// Fallback data for demo purposes
+const FALLBACK_CUSTOMERS: Customer[] = [
+    {
+        id: 1,
+        name: "Rahul Sharma",
+        amount_due: 350000,
+        days_overdue: 120,
+        missed_payments: 3,
+        response_rate: "Low",
+        income: 800000,
+        risk_score: 85,
+        risk_category: "High Risk",
+        risk_factors: ["High DTI", "Missed 3 Payments"],
+        recommended_action: "Legal Notice",
+        sub_segment: "WONT_PAY",
+        sub_segment_reasoning: ["Ghosting calls", "High Income"]
+    },
+    {
+        id: 2,
+        name: "Priya Patel",
+        amount_due: 120000,
+        days_overdue: 45,
+        missed_payments: 1,
+        response_rate: "Medium",
+        income: 1200000,
+        risk_score: 45,
+        risk_category: "Medium Risk",
+        risk_factors: ["Occasional Delays"],
+        recommended_action: "WhatsApp Reminder",
+        sub_segment: "CANT_PAY",
+        sub_segment_reasoning: ["Medical Emergency", "Promised Payment"]
+    },
+    {
+        id: 3,
+        name: "Amit Verma",
+        amount_due: 45000,
+        days_overdue: 15,
+        missed_payments: 0,
+        response_rate: "High",
+        income: 1500000,
+        risk_score: 20,
+        risk_category: "Low Risk",
+        risk_factors: ["Late Fees Only"],
+        recommended_action: "No Action",
+        sub_segment: null
+    },
+    {
+        id: 4,
+        name: "Sneha Iyer",
+        amount_due: 500000,
+        days_overdue: 180,
+        missed_payments: 6,
+        response_rate: "None",
+        income: 600000,
+        risk_score: 92,
+        risk_category: "High Risk",
+        risk_factors: ["Unreachable", "Defaulted Previously"],
+        recommended_action: "Legal Action",
+        sub_segment: "WONT_PAY",
+        sub_segment_reasoning: ["Intentional Default"]
+    },
+    {
+        id: 5,
+        name: "Vikram Singh",
+        amount_due: 25000,
+        days_overdue: 5,
+        missed_payments: 0,
+        response_rate: "High",
+        income: 900000,
+        risk_score: 10,
+        risk_category: "Low Risk",
+        risk_factors: [],
+        recommended_action: "No Action",
+        sub_segment: null
+    },
+    {
+        id: 6,
+        name: "Anjali Gupta",
+        amount_due: 210000,
+        days_overdue: 60,
+        missed_payments: 2,
+        response_rate: "Medium",
+        income: 500000,
+        risk_score: 65,
+        risk_category: "Medium Risk",
+        risk_factors: ["Job Loss"],
+        recommended_action: "Restructuring",
+        sub_segment: "CANT_PAY",
+        sub_segment_reasoning: ["Unemployed", "Willing to Pay"]
+    },
+    {
+        id: 7,
+        name: "Rajesh Kumar",
+        amount_due: 850000,
+        days_overdue: 210,
+        missed_payments: 8,
+        response_rate: "Low",
+        income: 2000000,
+        risk_score: 95,
+        risk_category: "High Risk",
+        risk_factors: ["Assets Hidden", "Frequent Defaulter"],
+        recommended_action: "Seizure",
+        sub_segment: "WONT_PAY",
+        sub_segment_reasoning: ["Strategic Defaulter"]
+    },
+    {
+        id: 8,
+        name: "Pooja Reddy",
+        amount_due: 15000,
+        days_overdue: 2,
+        missed_payments: 0,
+        response_rate: "High",
+        income: 750000,
+        risk_score: 15,
+        risk_category: "Low Risk",
+        risk_factors: [],
+        recommended_action: "SMS Reminder",
+        sub_segment: null
+    },
+    {
+        id: 9,
+        name: "Manish Malhotra",
+        amount_due: 67000,
+        days_overdue: 30,
+        missed_payments: 1,
+        response_rate: "Medium",
+        income: 1100000,
+        risk_score: 35,
+        risk_category: "Medium Risk",
+        risk_factors: ["Forgetful"],
+        recommended_action: "Call Reminder",
+        sub_segment: "CANT_PAY",
+        sub_segment_reasoning: ["Cash Flow Issue"]
+    },
+    {
+        id: 10,
+        name: "Suresh Raina",
+        amount_due: 125000,
+        days_overdue: 90,
+        missed_payments: 3,
+        response_rate: "Low",
+        income: 400000,
+        risk_score: 75,
+        risk_category: "High Risk",
+        risk_factors: ["High Expenses"],
+        recommended_action: "Settlement",
+        sub_segment: "CANT_PAY",
+        sub_segment_reasoning: ["Overleveraged"]
+    }
+];
+
 const formatINR = (amount: number) => {
     return amount.toLocaleString('en-IN', {
         style: 'currency',
@@ -81,13 +232,20 @@ export default function CustomersPage() {
             const response = await fetch(`${API_URL}/customers`);
 
             if (!response.ok) {
-                throw new Error(`Failed to fetch customers: ${response.status}`);
+                console.warn("API failed, using fallback data");
+                setCustomers(FALLBACK_CUSTOMERS);
+                return;
             }
 
             const data = await response.json();
-            setCustomers(data);
+            if (Array.isArray(data) && data.length > 0) {
+                setCustomers(data);
+            } else {
+                setCustomers(FALLBACK_CUSTOMERS);
+            }
         } catch (error) {
             console.error("Error fetching customers:", error);
+            setCustomers(FALLBACK_CUSTOMERS);
         } finally {
             setLoading(false);
         }
@@ -214,7 +372,7 @@ export default function CustomersPage() {
         <div className="space-y-8">
             {/* Header */}
             <div>
-                <h1 className="text-3xl font-bold text-brand-navy dark:text-white">
+                <h1 className="text-3xl font-bold text-[#2B3674]">
                     Customers
                 </h1>
                 <p className="text-gray-500">
@@ -259,7 +417,7 @@ export default function CustomersPage() {
             <Card>
                 <CardHeader>
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <CardTitle className="text-brand-navy dark:text-white">
+                        <CardTitle className="text-brand-navy">
                             All Customers ({sortedCustomers.length})
                         </CardTitle>
 
@@ -331,14 +489,14 @@ export default function CustomersPage() {
                                                     </HoverCardTrigger>
                                                     <HoverCardContent className="w-80">
                                                         <div className="space-y-3">
-                                                            <h4 className="font-semibold text-brand-navy dark:text-white">
+                                                            <h4 className="font-semibold text-brand-navy">
                                                                 {customer.recommended_action}
                                                             </h4>
                                                             <div className="text-sm">
-                                                                <p className="font-medium mb-2 text-gray-700 dark:text-gray-300">
+                                                                <p className="font-medium mb-2 text-gray-700">
                                                                     Risk Factors:
                                                                 </p>
-                                                                <ul className="list-disc pl-4 space-y-1 text-gray-600 dark:text-gray-400">
+                                                                <ul className="list-disc pl-4 space-y-1 text-gray-600">
                                                                     {customer.risk_factors.map((factor, i) => (
                                                                         <li key={i}>{factor}</li>
                                                                     ))}
