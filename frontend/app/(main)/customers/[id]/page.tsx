@@ -369,7 +369,7 @@ export default function CustomerProfilePage() {
                         <Button
                             onClick={handleLogInteraction}
                             disabled={isLogging}
-                            className="w-full py-6 rounded-xl bg-[#1A1A3F] hover:bg-[#2a2a5f] text-white font-bold shadow-lg shadow-indigo-200 border-none mb-8"
+                            className="w-full px-6 py-6 rounded-2xl bg-[#1A1A3F] hover:bg-[#2a2a5f] text-white text-sm font-bold shadow-lg shadow-indigo-200 border-none mb-8 whitespace-normal leading-relaxed"
                         >
                             {isLogging ? (
                                 <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Updating Risk Score...</>
