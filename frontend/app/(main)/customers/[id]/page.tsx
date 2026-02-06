@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +15,7 @@ import {
     ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid,
     Tooltip, Legend, ResponsiveContainer
 } from "recharts";
+import { NegotiationSheet } from "@/components/negotiation-sheet";
 
 // Mock customers data array (matches the FALLBACK_CUSTOMERS from customers/page.tsx)
 const MOCK_CUSTOMERS = [
@@ -23,6 +26,7 @@ const MOCK_CUSTOMERS = [
         phone: "+91 98765 43210",
         location: "Mumbai, Maharashtra",
         avatar_initials: "RS",
+        amount_due: 50000,
         risk_score: 78,
         risk_category: "High Risk",
         sub_segment: "WONT_PAY",
@@ -57,6 +61,7 @@ const MOCK_CUSTOMERS = [
         phone: "+91 98765 43211",
         location: "Ahmedabad, Gujarat",
         avatar_initials: "PP",
+        amount_due: 35000,
         risk_score: 45,
         risk_category: "Medium Risk",
         sub_segment: "CANT_PAY",
@@ -97,12 +102,14 @@ const getIconComponent = (iconName: string) => {
 };
 
 export default function CustomerDetailPage({ params }: { params: { id: string } }) {
+    const [showNegotiation, setShowNegotiation] = useState(false);
+
     // Find customer by ID, fallback to Rahul Sharma (ID 1) if not found
     const customerId = parseInt(params.id);
     const customer = MOCK_CUSTOMERS.find(c => c.id === customerId) || MOCK_CUSTOMERS[0];
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 bg-[#F4F7FE] p-6 rounded-lg min-h-screen">
             {/* Page Header */}
             <div>
                 <h1 className="text-3xl font-bold text-[#2B3674]">
@@ -114,12 +121,12 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
             </div>
 
             {/* 3-Column Grid Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
                 {/* COLUMN 1: Identity & Verdict */}
                 <div className="lg:col-span-3 space-y-6">
                     {/* Profile Card */}
-                    <Card>
+                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
                         <CardHeader>
                             {/* Large Avatar with Initials */}
                             <div className="flex justify-center">
@@ -174,7 +181,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                     </Card>
 
                     {/* Contact Info Card */}
-                    <Card>
+                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
                         <CardHeader>
                             <CardTitle className="text-base">Contact Information</CardTitle>
                         </CardHeader>
@@ -200,7 +207,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                 {/* COLUMN 2: Intelligence Core */}
                 <div className="lg:col-span-5 space-y-6">
                     {/* Intent vs Ability Analysis */}
-                    <Card>
+                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
                         <CardHeader>
                             <CardTitle>Intent vs Ability Analysis</CardTitle>
                             <CardDescription>Behavioral and financial capacity assessment</CardDescription>
@@ -212,7 +219,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Ability to Pay</span>
                                     <span className="text-sm font-semibold text-blue-600">{customer.ability_score}%</span>
                                 </div>
-                                <Progress value={customer.ability_score} className="h-3" />
+                                <Progress value={customer.ability_score} className="h-3 bg-gray-200 [&>div]:bg-green-500" />
                                 <p className="text-xs text-gray-500 mt-1">Bank balance covers {customer.ability_score}% of EMI</p>
                             </div>
 
@@ -222,22 +229,33 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Intent to Pay</span>
                                     <span className="text-sm font-semibold text-red-600">{customer.intent_score}%</span>
                                 </div>
-                                <Progress value={customer.intent_score} className="h-3 [&>div]:bg-red-500" />
+                                <Progress value={customer.intent_score} className="h-3 bg-gray-200 [&>div]:bg-red-500" />
                                 <p className="text-xs text-gray-500 mt-1">Rejected last 5 calls</p>
                             </div>
 
                             {/* Strategy Alert */}
-                            <Alert className="bg-yellow-50 border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-800">
-                                <AlertTriangle className="h-4 w-4 text-yellow-600" />
-                                <AlertDescription className="text-sm">
+                            <Alert className="bg-red-50 border border-red-100">
+                                <AlertTriangle className="h-4 w-4 text-red-600" />
+                                <AlertDescription className="text-sm text-red-800">
                                     <strong>Strategy:</strong> Has money but refusing to pay. Apply hard pressure tactics.
                                 </AlertDescription>
                             </Alert>
+
+                            {/* Negotiation Assist Button */}
+                            {customer.sub_segment === "CANT_PAY" && (
+                                <Button
+                                    className="w-full bg-[#00BFA5] hover:bg-[#00BFA5]/90 animate-pulse"
+                                    size="lg"
+                                    onClick={() => setShowNegotiation(true)}
+                                >
+                                    ✨ Negotiation Assist
+                                </Button>
+                            )}
                         </CardContent>
                     </Card>
 
                     {/* Financial DNA Chart */}
-                    <Card>
+                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
                         <CardHeader>
                             <CardTitle>Financial DNA</CardTitle>
                             <CardDescription>Income vs Luxury Spending Pattern</CardDescription>
@@ -245,7 +263,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                         <CardContent>
                             <ResponsiveContainer width="100%" height={300}>
                                 <ComposedChart data={customer.spending_data}>
-                                    <CartesianGrid strokeDasharray="3 3" />
+                                    <CartesianGrid strokeDasharray="3 3" stroke="#E0E0E0" opacity={0.7} />
                                     <XAxis dataKey="month" />
                                     <YAxis />
                                     <Tooltip
@@ -263,8 +281,8 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                                 </ComposedChart>
                             </ResponsiveContainer>
 
-                            <div className="mt-4 p-3 bg-blue-50 rounded-lg dark:bg-blue-900/20">
-                                <p className="text-sm text-gray-700 dark:text-gray-300">
+                            <div className="mt-4 p-4 bg-red-50 rounded-xl border border-red-100">
+                                <p className="text-sm text-red-700">
                                     💡 <strong>Insight:</strong> Customer is spending on luxury items instead of paying EMI
                                 </p>
                             </div>
@@ -275,7 +293,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                 {/* COLUMN 3: Action Center */}
                 <div className="lg:col-span-4 space-y-6">
                     {/* Critical Context */}
-                    <Card>
+                    <Card className="bg-white rounded-[20px] border-none shadow-sm">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2 text-base">
                                 <AlertCircle className="h-5 w-5 text-red-500" />
@@ -295,7 +313,7 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                     </Card>
 
                     {/* Recommended Action */}
-                    <Card className="border-2 border-red-500">
+                    <Card className="bg-white rounded-[20px] border-2 border-red-500 shadow-sm">
                         <CardHeader className="bg-red-50 dark:bg-red-900/20">
                             <CardTitle className="text-red-700 dark:text-red-400 text-base">
                                 Recommended Channel: {customer.ai_analysis.channel}
@@ -303,15 +321,20 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                         </CardHeader>
                         <CardContent className="space-y-4 pt-6">
                             {/* AI Script */}
-                            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg">
-                                <p className="text-sm font-medium mb-2 text-[#2B3674]">AI-Generated Script:</p>
-                                <p className="text-sm text-gray-700 dark:text-gray-300 italic">
+                            <div className="bg-[#1B254B] p-4 rounded-xl">
+                                <div className="flex items-center justify-between mb-2">
+                                    <p className="text-sm font-medium text-white">AI-Generated Script:</p>
+                                    <Button variant="ghost" size="sm" className="text-white hover:text-teal-300 hover:bg-white/10 h-auto py-1">
+                                        Copy
+                                    </Button>
+                                </div>
+                                <p className="text-sm text-gray-200 italic">
                                     "{customer.ai_analysis.script}"
                                 </p>
                             </div>
 
                             {/* Action Button */}
-                            <Button className="w-full bg-red-600 hover:bg-red-700" size="lg">
+                            <Button className="w-full bg-red-600 hover:bg-red-700 rounded-full" size="lg">
                                 <Phone className="mr-2 h-5 w-5" />
                                 {customer.ai_analysis.action}
                             </Button>
@@ -350,6 +373,13 @@ export default function CustomerDetailPage({ params }: { params: { id: string } 
                 </div>
 
             </div>
+
+            {/* Negotiation Sheet Modal */}
+            <NegotiationSheet
+                open={showNegotiation}
+                onClose={() => setShowNegotiation(false)}
+                customer={customer}
+            />
         </div>
     );
 }
