@@ -1,0 +1,321 @@
+"use client";
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import {
+    Phone, Mail, MapPin, AlertCircle, AlertTriangle,
+    MessageSquare, PhoneOff, Send
+} from "lucide-react";
+import {
+    ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid,
+    Tooltip, Legend, ResponsiveContainer
+} from "recharts";
+
+// Mock customer data for Rahul Sharma
+const mockCustomer = {
+    id: 1,
+    name: "Rahul Sharma",
+    email: "rahul.sharma@email.com",
+    phone: "+91 98765 43210",
+    location: "Mumbai, Maharashtra",
+    avatar_initials: "RS",
+
+    risk_score: 78,
+    risk_category: "High Risk",
+    sub_segment: "WONT_PAY",
+
+    intent_score: 20,  // Low intent to pay
+    ability_score: 60, // Moderate ability to pay
+
+    spending_data: [
+        { month: "Aug", income: 85000, luxurySpend: 32000, emiPayment: 5000 },
+        { month: "Sep", income: 82000, luxurySpend: 28000, emiPayment: 0 },
+        { month: "Oct", income: 80000, luxurySpend: 35000, emiPayment: 0 }
+    ],
+
+    history: [
+        { date: "2 hours ago", type: "WhatsApp", result: "Read, No Reply", icon: "MessageSquare" },
+        { date: "Yesterday", type: "Call Attempt", result: "Rejected", icon: "PhoneOff" },
+        { date: "3 days ago", type: "SMS", result: "Delivered", icon: "Send" }
+    ],
+
+    ai_analysis: {
+        why: [
+            "Income dropped 15% in last 3 months",
+            "Luxury spending increased 40%",
+            "Rejected last 5 consecutive calls",
+            "Payment fatigue detected"
+        ],
+        script: "AI suggests: Offer a one-time settlement of ₹45,000 (₹5,000 waiver) if paid today. Emphasize legal consequences if ignored.",
+        action: "Call Now",
+        channel: "📞 Voice Call"
+    }
+};
+
+const getIconComponent = (iconName: string) => {
+    const icons = {
+        MessageSquare,
+        PhoneOff,
+        Send
+    };
+    return icons[iconName as keyof typeof icons] || MessageSquare;
+};
+
+export default function CustomerDetailPage({ params }: { params: { id: string } }) {
+    const customer = mockCustomer; // In production, fetch based on params.id
+
+    return (
+        <div className="space-y-6">
+            {/* Page Header */}
+            <div>
+                <h1 className="text-3xl font-bold text-brand-navy dark:text-white">
+                    Customer Profile
+                </h1>
+                <p className="text-gray-500">
+                    Comprehensive intelligence and recommended actions
+                </p>
+            </div>
+
+            {/* 3-Column Grid Layout */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+                {/* COLUMN 1: Identity & Verdict */}
+                <div className="md:col-span-3 space-y-6">
+                    {/* Profile Card */}
+                    <Card>
+                        <CardHeader>
+                            {/* Large Avatar with Initials */}
+                            <div className="flex justify-center">
+                                <div className="h-24 w-24 rounded-full bg-brand-navy text-white flex items-center justify-center">
+                                    <span className="text-3xl font-bold">{customer.avatar_initials}</span>
+                                </div>
+                            </div>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <div className="text-center">
+                                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{customer.name}</h2>
+                                <p className="text-sm text-gray-500">ID: #{customer.id}</p>
+                            </div>
+
+                            {/* Risk Score Circular Display */}
+                            <div className="flex justify-center my-6">
+                                <div className="relative">
+                                    <svg className="w-32 h-32 transform -rotate-90">
+                                        <circle
+                                            cx="64"
+                                            cy="64"
+                                            r="56"
+                                            stroke="#e5e7eb"
+                                            strokeWidth="12"
+                                            fill="none"
+                                        />
+                                        <circle
+                                            cx="64"
+                                            cy="64"
+                                            r="56"
+                                            stroke={customer.risk_score >= 70 ? "#ef4444" : customer.risk_score >= 40 ? "#f59e0b" : "#10b981"}
+                                            strokeWidth="12"
+                                            fill="none"
+                                            strokeDasharray={`${(customer.risk_score / 100) * 352} 352`}
+                                            strokeLinecap="round"
+                                        />
+                                    </svg>
+                                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                                        <span className="text-3xl font-bold text-gray-900 dark:text-white">{customer.risk_score}</span>
+                                        <span className="text-xs text-gray-500">Risk Score</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Status Badge */}
+                            <div className="flex justify-center">
+                                <Badge className="bg-red-100 text-red-700 border-red-300 px-4 py-1">
+                                    🔴 {customer.risk_category} (Willful Defaulter)
+                                </Badge>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    {/* Contact Info Card */}
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="text-base">Contact Information</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="space-y-3">
+                                <div className="flex items-center gap-3">
+                                    <Phone className="h-4 w-4 text-gray-500 shrink-0" />
+                                    <span className="text-sm">{customer.phone}</span>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <Mail className="h-4 w-4 text-gray-500 shrink-0" />
+                                    <span className="text-sm truncate">{customer.email}</span>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <MapPin className="h-4 w-4 text-gray-500 shrink-0" />
+                                    <span className="text-sm">{customer.location}</span>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+
+                {/* COLUMN 2: Intelligence Core */}
+                <div className="md:col-span-5 space-y-6">
+                    {/* Intent vs Ability Analysis */}
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Intent vs Ability Analysis</CardTitle>
+                            <CardDescription>Behavioral and financial capacity assessment</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            {/* Ability Progress */}
+                            <div>
+                                <div className="flex justify-between mb-2">
+                                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Ability to Pay</span>
+                                    <span className="text-sm font-semibold text-blue-600">{customer.ability_score}%</span>
+                                </div>
+                                <Progress value={customer.ability_score} className="h-3" />
+                                <p className="text-xs text-gray-500 mt-1">Bank balance covers {customer.ability_score}% of EMI</p>
+                            </div>
+
+                            {/* Intent Progress */}
+                            <div>
+                                <div className="flex justify-between mb-2">
+                                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Intent to Pay</span>
+                                    <span className="text-sm font-semibold text-red-600">{customer.intent_score}%</span>
+                                </div>
+                                <Progress value={customer.intent_score} className="h-3 [&>div]:bg-red-500" />
+                                <p className="text-xs text-gray-500 mt-1">Rejected last 5 calls</p>
+                            </div>
+
+                            {/* Strategy Alert */}
+                            <Alert className="bg-yellow-50 border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-800">
+                                <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                                <AlertDescription className="text-sm">
+                                    <strong>Strategy:</strong> Has money but refusing to pay. Apply hard pressure tactics.
+                                </AlertDescription>
+                            </Alert>
+                        </CardContent>
+                    </Card>
+
+                    {/* Financial DNA Chart */}
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Financial DNA</CardTitle>
+                            <CardDescription>Income vs Luxury Spending Pattern</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ResponsiveContainer width="100%" height={300}>
+                                <ComposedChart data={customer.spending_data}>
+                                    <CartesianGrid strokeDasharray="3 3" />
+                                    <XAxis dataKey="month" />
+                                    <YAxis />
+                                    <Tooltip
+                                        formatter={(value: any) => typeof value === 'number' ? `₹${value.toLocaleString()}` : value}
+                                    />
+                                    <Legend />
+                                    <Bar dataKey="luxurySpend" fill="#ef4444" name="Luxury Spend" />
+                                    <Line
+                                        type="monotone"
+                                        dataKey="income"
+                                        stroke="#10b981"
+                                        strokeWidth={2}
+                                        name="Income"
+                                    />
+                                </ComposedChart>
+                            </ResponsiveContainer>
+
+                            <div className="mt-4 p-3 bg-blue-50 rounded-lg dark:bg-blue-900/20">
+                                <p className="text-sm text-gray-700 dark:text-gray-300">
+                                    💡 <strong>Insight:</strong> Customer is spending on luxury items instead of paying EMI
+                                </p>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+
+                {/* COLUMN 3: Action Center */}
+                <div className="md:col-span-4 space-y-6">
+                    {/* Critical Context */}
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-2 text-base">
+                                <AlertCircle className="h-5 w-5 text-red-500" />
+                                Critical Context
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <ul className="space-y-2">
+                                {customer.ai_analysis.why.map((reason, i) => (
+                                    <li key={i} className="flex items-start gap-2 text-sm">
+                                        <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
+                                        <span className="text-gray-700 dark:text-gray-300">{reason}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </CardContent>
+                    </Card>
+
+                    {/* Recommended Action */}
+                    <Card className="border-2 border-red-500">
+                        <CardHeader className="bg-red-50 dark:bg-red-900/20">
+                            <CardTitle className="text-red-700 dark:text-red-400 text-base">
+                                Recommended Channel: {customer.ai_analysis.channel}
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4 pt-6">
+                            {/* AI Script */}
+                            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg">
+                                <p className="text-sm font-medium mb-2 text-gray-900 dark:text-white">AI-Generated Script:</p>
+                                <p className="text-sm text-gray-700 dark:text-gray-300 italic">
+                                    "{customer.ai_analysis.script}"
+                                </p>
+                            </div>
+
+                            {/* Action Button */}
+                            <Button className="w-full bg-red-600 hover:bg-red-700" size="lg">
+                                <Phone className="mr-2 h-5 w-5" />
+                                {customer.ai_analysis.action}
+                            </Button>
+                        </CardContent>
+                    </Card>
+
+                    {/* Interaction History */}
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="text-base">Recent Interactions</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="space-y-4">
+                                {customer.history.map((interaction, i) => {
+                                    const IconComponent = getIconComponent(interaction.icon);
+                                    return (
+                                        <div key={i} className="flex gap-3">
+                                            <div className="flex-shrink-0">
+                                                <div className="h-8 w-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                                                    <IconComponent className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+                                                </div>
+                                            </div>
+                                            <div className="flex-1">
+                                                <div className="flex justify-between items-start">
+                                                    <p className="text-sm font-medium text-gray-900 dark:text-white">{interaction.type}</p>
+                                                    <span className="text-xs text-gray-500">{interaction.date}</span>
+                                                </div>
+                                                <p className="text-xs text-gray-600 dark:text-gray-400">{interaction.result}</p>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+
+            </div>
+        </div>
+    );
+}

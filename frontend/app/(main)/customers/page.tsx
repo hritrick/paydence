@@ -402,8 +402,11 @@ export default function CustomersPage() {
                                                                     variant="ghost"
                                                                     size="icon"
                                                                     className="h-8 w-8 text-brand-teal hover:bg-brand-teal/10"
+                                                                    asChild
                                                                 >
-                                                                    <Eye className="h-4 w-4" />
+                                                                    <a href={`/customers/${customer.id}`}>
+                                                                        <Eye className="h-4 w-4" />
+                                                                    </a>
                                                                 </Button>
                                                             </TooltipTrigger>
                                                             <TooltipContent>
