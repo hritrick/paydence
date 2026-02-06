@@ -51,9 +51,10 @@ const navigationItems = [
 
 interface AppSidebarProps {
     user: User | null;
+    onItemClick?: () => void;
 }
 
-export function AppSidebar({ user }: AppSidebarProps) {
+export function AppSidebar({ user, onItemClick }: AppSidebarProps) {
     const pathname = usePathname();
     const { setOpen } = useSidebar();
 
@@ -77,8 +78,8 @@ export function AppSidebar({ user }: AppSidebarProps) {
             collapsible="none"
             className="bg-white border-r border-gray-100 h-screen"
         >
-            {/* Logo Header */}
-            <SidebarHeader className="p-4">
+            {/* Logo Header - Hidden on mobile, shown on desktop */}
+            <SidebarHeader className="p-4 hidden lg:block">
                 <div className="flex items-center gap-2">
                     <Image
                         src="/logo.png"
@@ -111,6 +112,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
                                             asChild
                                             isActive={isActive}
                                             tooltip={item.name}
+                                            onClick={onItemClick}
                                             className={`h-14 transition-all duration-200 group relative hover:bg-transparent ${isActive
                                                 ? "bg-transparent"
                                                 : "bg-transparent"
@@ -123,8 +125,8 @@ export function AppSidebar({ user }: AppSidebarProps) {
                                                 )}
 
                                                 <Icon className={`h-5 w-5 ${isActive
-                                                        ? "text-[#00BFA5]"
-                                                        : "text-[#A3AED0] group-hover:text-[#00BFA5]"
+                                                    ? "text-[#00BFA5]"
+                                                    : "text-[#A3AED0] group-hover:text-[#00BFA5]"
                                                     }`} />
                                                 <span className={`text-sm ${isActive
                                                     ? "text-[#2B3674] font-bold"

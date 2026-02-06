@@ -140,12 +140,9 @@ export default function DashboardPage() {
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="mb-8">
-                <p className="text-sm font-medium text-muted-foreground mb-1">
-                    Pages / Dashboard
-                </p>
-                <h1 className="text-3xl font-bold text-brand-navy">
-                    Main Dashboard
+            <div className="mb-6 md:mb-8">
+                <h1 className="text-2xl md:text-3xl font-bold text-brand-navy">
+                    Dashboard
                 </h1>
             </div>
 
@@ -160,7 +157,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                             <p className="text-sm font-medium text-muted-foreground mb-1">Total Recovered</p>
-                            <h3 className="text-2xl font-bold text-brand-navy">{totalRecovered}</h3>
+                            <h3 className="text-xl md:text-2xl font-bold text-brand-navy">{totalRecovered}</h3>
                             <p className="text-xs text-green-500 font-bold mt-1">
                                 +12.5% <span className="text-muted-foreground font-normal">since last month</span>
                             </p>
@@ -176,7 +173,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                             <p className="text-sm font-medium text-muted-foreground mb-1">Active Risks</p>
-                            <h3 className="text-2xl font-bold text-brand-navy">{activeRisks}</h3>
+                            <h3 className="text-xl md:text-2xl font-bold text-brand-navy">{activeRisks}</h3>
                             <p className="text-xs text-brand-navy mt-1">
                                 Requires attention
                             </p>

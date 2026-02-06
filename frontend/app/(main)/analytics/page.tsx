@@ -132,14 +132,13 @@ const AnalyticsPage = () => {
     if (!data) return null;
 
     return (
-        <div className="space-y-8 p-6 md:p-8 animate-in fade-in duration-500">
+        <div className="space-y-8 animate-in fade-in duration-500">
 
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-[#2B3674] flex items-center gap-3">
-                        <Activity className="h-8 w-8 text-primary" />
-                        Manager's Console
+                        Analytics
                     </h1>
                     <p className="text-gray-500 mt-2">
                         Real-time oversight of debt collection performance and AI strategy.

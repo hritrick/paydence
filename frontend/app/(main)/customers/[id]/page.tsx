@@ -70,21 +70,21 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
     const customer = MOCK_CUSTOMER; // In real app, fetch by ID
 
     return (
-        <div className="min-h-screen bg-[#F4F7FE] p-6 lg:p-8 font-sans text-[#2B3674]">
+        <div className="min-h-screen bg-[#F4F7FE] p-4 md:p-6 lg:p-8 font-sans text-[#2B3674]">
             {/* ---------------- HEADER ---------------- */}
-            <div className="relative mb-8 rounded-[30px] bg-[#2B3674] p-8 text-white shadow-lg overflow-hidden">
+            <div className="relative mb-6 md:mb-8 rounded-[30px] bg-[#2B3674] p-6 md:p-8 text-white shadow-lg overflow-hidden">
                 {/* Background Pattern for Texture */}
                 <div className="absolute right-0 top-0 h-full w-1/3 bg-white/5 skew-x-12 blur-3xl" />
 
                 <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
                     {/* Avatar */}
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white/10 text-2xl font-bold backdrop-blur-sm border-2 border-white/20">
+                    <div className="flex h-16 w-16 md:h-20 md:w-20 shrink-0 items-center justify-center rounded-full bg-white/10 text-xl md:text-2xl font-bold backdrop-blur-sm border-2 border-white/20">
                         {customer.avatar_initials}
                     </div>
 
                     {/* Basic Info */}
                     <div className="flex-1">
-                        <h1 className="text-3xl font-bold tracking-tight mb-1">{customer.name}</h1>
+                        <h1 className="text-2xl md:text-3xl font-bold tracking-tight mb-1">{customer.name}</h1>
                         <div className="flex flex-wrap gap-4 text-sm text-gray-300 font-medium opacity-90">
                             <span className="flex items-center gap-1.5">
                                 <span className="bg-[#00BFA5] w-2 h-2 rounded-full" />
@@ -123,7 +123,7 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
                                     <button
                                         key={tab.id}
                                         onClick={() => setActiveTab(tab.id)}
-                                        className={`pb-2 text-lg font-bold transition-all relative ${activeTab === tab.id
+                                        className={`pb-2 text-base md:text-lg font-bold transition-all relative ${activeTab === tab.id
                                             ? "text-[#2B3674]"
                                             : "text-gray-400 hover:text-gray-500"
                                             }`}
@@ -137,7 +137,7 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
                             </div>
                         </CardHeader>
 
-                        <CardContent className="px-8">
+                        <CardContent className="px-4 md:px-8">
                             {/* ACTION PLAN TAB */}
                             {activeTab === 'action' && (
                                 <div className="space-y-8 animate-in fade-in duration-300">
@@ -148,7 +148,7 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
                                         </div>
                                         <div className="flex gap-3">
                                             <Button className="bg-[#4318FF] hover:bg-[#3311CC] text-white shadow-md rounded-[14px] px-6 py-5">
-                                                <Phone className=" h-4 w-4" /> Call Now
+                                                <Phone className="h-4 w-4" /> Call Now
                                             </Button>
                                         </div>
                                     </div>
@@ -161,7 +161,7 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
                                             </div>
                                             <span className="font-bold text-[#2B3674]">AI Suggests</span>
                                         </div>
-                                        <p className="text-lg text-gray-600 leading-relaxed font-medium">
+                                        <p className="text-base md:text-lg text-gray-600 leading-relaxed font-medium">
                                             "{customer.ai_analysis.script}"
                                         </p>
                                     </div>
@@ -269,7 +269,7 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
                 <div className="lg:col-span-4 flex flex-col gap-6">
 
                     {/* 1. RISK SCORE CARD (Small/Square) */}
-                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-6 flex flex-col items-center justify-center text-center">
+                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-5 md:p-6 flex flex-col items-center justify-center text-center">
                         <p className="text-[#A3AED0] font-bold text-sm uppercase tracking-wider mb-4">Risk Profile</p>
 
                         <div className="relative h-32 w-32 mb-4">
@@ -289,7 +289,7 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
                     </Card>
 
                     {/* 2. INTENT VS ABILITY (Gauge) */}
-                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-6">
+                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-5 md:p-6">
                         <h4 className="text-lg font-bold text-[#2B3674] mb-0">Strategic Matrix</h4>
 
                         <div className="space-y-6">
@@ -317,7 +317,7 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
                     </Card>
 
                     {/* 3. QUICK CONTACT */}
-                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-6">
+                    <Card className="rounded-[30px] border-none shadow-soft bg-white p-5 md:p-6">
                         <div className="flex items-center justify-between mb-0">
                             <h4 className="text-lg font-bold text-[#2B3674]">Next Action</h4>
                             <Badge className="bg-[#FFF5F5] text-[#FF3B30] hover:bg-[#FFF5F5] border-none">Urgent</Badge>

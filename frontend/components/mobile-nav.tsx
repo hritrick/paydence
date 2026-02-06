@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Menu } from "lucide-react";
@@ -11,19 +12,10 @@ interface MobileNavProps {
 }
 
 export function MobileNav({ user }: MobileNavProps) {
-    return (
-        <div className="flex h-16 items-center border-b bg-white px-4 lg:hidden">
-            <Sheet>
-                <SheetTrigger asChild>
-                    <button className="mr-4 p-2 rounded-md hover:bg-gray-100">
-                        <Menu className="h-6 w-6 text-[#2B3674]" />
-                    </button>
-                </SheetTrigger>
-                <SheetContent side="left" className="p-0 w-72 border-r-0">
-                    <AppSidebar user={user} />
-                </SheetContent>
-            </Sheet>
+    const [open, setOpen] = useState(false);
 
+    return (
+        <div className="flex h-16 items-center justify-between border-b bg-white px-4 lg:hidden">
             <div className="flex items-center gap-2">
                 <Image
                     src="/logo.png"
@@ -37,6 +29,17 @@ export function MobileNav({ user }: MobileNavProps) {
                     <span className="text-brand-teal">dence</span>
                 </span>
             </div>
+
+            <Sheet open={open} onOpenChange={setOpen}>
+                <SheetTrigger asChild>
+                    <button className="p-2 rounded-md hover:bg-gray-100">
+                        <Menu className="h-6 w-6 text-[#2B3674]" />
+                    </button>
+                </SheetTrigger>
+                <SheetContent side="right" className="pt-10 w-48 border-l-0">
+                    <AppSidebar user={user} onItemClick={() => setOpen(false)} />
+                </SheetContent>
+            </Sheet>
         </div>
     );
 }
