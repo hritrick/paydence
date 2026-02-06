@@ -13,6 +13,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Sparkles, Copy, CheckCircle2, Loader2 } from "lucide-react";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface PaymentPlan {
     title: string;
@@ -122,16 +128,19 @@ export function NegotiationModal({
         }
     };
 
-    const getPlanBorder = (planType: string) => {
+    const getPlanBorder = (planType: string, isSelected: boolean) => {
+        if (isSelected) {
+            return "border-brand-teal bg-brand-teal/5 ring-2 ring-brand-teal";
+        }
         switch (planType) {
             case "settlement":
-                return "border-green-500 hover:border-green-600";
+                return "border-green-200 hover:border-green-400";
             case "installment":
-                return "border-blue-500 hover:border-blue-600";
+                return "border-blue-200 hover:border-blue-400";
             case "deferral":
-                return "border-orange-500 hover:border-orange-600";
+                return "border-orange-200 hover:border-orange-400";
             default:
-                return "border-gray-300";
+                return "border-gray-200 hover:border-gray-300";
         }
     };
 
@@ -150,20 +159,28 @@ export function NegotiationModal({
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
-            <DialogTrigger asChild>
-                <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-brand-teal hover:bg-brand-teal/10"
-                >
-                    <Sparkles className="mr-2 h-4 w-4" />
-                    Negotiation Assist
-                </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+            <TooltipProvider>
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <DialogTrigger asChild>
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-8 w-8 text-brand-teal hover:bg-brand-teal/10"
+                            >
+                                <Sparkles className="h-4 w-4" />
+                            </Button>
+                        </DialogTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>Negotiation Assist</p>
+                    </TooltipContent>
+                </Tooltip>
+            </TooltipProvider>
+            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                     <DialogTitle className="text-2xl text-brand-navy dark:text-white">
-                        AI Structuring Options for {customerName}
+                        AI Payment Plans for {customerName}
                     </DialogTitle>
                     <DialogDescription>
                         Choose a payment plan strategy and copy the script to guide your
@@ -187,45 +204,46 @@ export function NegotiationModal({
                 {!loading && !error && plans.length > 0 && (
                     <div className="space-y-6">
                         {/* Plan Cards Grid */}
-                        <div className="grid gap-4 md:grid-cols-3">
-                            {plans.map((plan, index) => (
-                                <Card
-                                    key={index}
-                                    className={`cursor-pointer border-2 transition-all ${getPlanBorder(
-                                        plan.plan_type
-                                    )} ${selectedPlan?.plan_type === plan.plan_type
-                                        ? "ring-2 ring-offset-2 ring-brand-teal"
-                                        : ""
-                                        }`}
-                                    onClick={() => setSelectedPlan(plan)}
-                                >
-                                    <CardHeader>
-                                        <div className="flex items-start justify-between">
-                                            <CardTitle className="text-lg">
-                                                {plan.title}
-                                            </CardTitle>
-                                            <span
-                                                className={`rounded-full px-2 py-1 text-xs font-medium ${getPlanBadge(
-                                                    plan.plan_type
-                                                )}`}
-                                            >
-                                                {plan.plan_type}
-                                            </span>
-                                        </div>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-sm text-gray-600 dark:text-gray-300">
-                                            {plan.terms}
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                            ))}
+                        <div className="grid gap-6 md:grid-cols-3">
+                            {plans.map((plan, index) => {
+                                const isSelected = selectedPlan?.plan_type === plan.plan_type;
+                                return (
+                                    <Card
+                                        key={index}
+                                        className={`cursor-pointer border-2 transition-all p-6 ${getPlanBorder(
+                                            plan.plan_type,
+                                            isSelected
+                                        )}`}
+                                        onClick={() => setSelectedPlan(plan)}
+                                    >
+                                        <CardHeader className="p-0 mb-4">
+                                            <div className="flex items-start justify-between">
+                                                <CardTitle className="text-lg">
+                                                    {plan.title}
+                                                </CardTitle>
+                                                <span
+                                                    className={`rounded-full px-2 py-1 text-xs font-medium ${getPlanBadge(
+                                                        plan.plan_type
+                                                    )}`}
+                                                >
+                                                    {plan.plan_type}
+                                                </span>
+                                            </div>
+                                        </CardHeader>
+                                        <CardContent className="p-0">
+                                            <p className="text-lg font-bold text-brand-navy dark:text-white leading-relaxed">
+                                                {plan.terms}
+                                            </p>
+                                        </CardContent>
+                                    </Card>
+                                );
+                            })}
                         </div>
 
                         {/* Script Box */}
                         {selectedPlan && (
-                            <div className="rounded-lg border-2 border-brand-teal/20 bg-brand-teal/5 p-6">
-                                <div className="mb-3 flex items-center justify-between">
+                            <div className="rounded-lg border-2 border-brand-teal/20 bg-brand-teal/5 p-8">
+                                <div className="mb-4 flex items-center justify-between">
                                     <h3 className="text-lg font-semibold text-brand-navy dark:text-white">
                                         Agent Script
                                     </h3>
@@ -248,7 +266,7 @@ export function NegotiationModal({
                                         )}
                                     </Button>
                                 </div>
-                                <div className="rounded-md bg-white dark:bg-gray-800 p-4 font-mono text-sm leading-relaxed text-gray-700 dark:text-gray-200">
+                                <div className="rounded-md bg-white dark:bg-gray-800 p-6 text-base leading-relaxed text-gray-700 dark:text-gray-200">
                                     {selectedPlan.script}
                                 </div>
                             </div>

@@ -20,26 +20,33 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { Search, Eye } from "lucide-react";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Search, Eye, Sparkles } from "lucide-react";
 import { NegotiationModal } from "@/components/negotiation-modal";
 
-// Mock Indian customer data
+// Mock Indian customer data with corrected risk scores
+// Risk Score = 100 - Repayment Probability (higher % = higher risk)
 const allCustomers = [
-    { id: 1, name: "Rahul Sharma", amount_due: 350000, days_overdue: 120, risk: "High", risk_score: 7.7, income: 800000 },
-    { id: 2, name: "Priya Patel", amount_due: 108000, days_overdue: 45, risk: "Medium", risk_score: 42.3, income: 600000 },
-    { id: 3, name: "Amit Verma", amount_due: 45000, days_overdue: 15, risk: "Low", risk_score: 76.4, income: 900000 },
-    { id: 4, name: "Sneha Iyer", amount_due: 378000, days_overdue: 95, risk: "High", risk_score: 18.2, income: 750000 },
-    { id: 5, name: "Priyank Patel", amount_due: 765000, days_overdue: 180, risk: "High", risk_score: 5.9, income: 1200000 },
-    { id: 6, name: "Anjali Nair", amount_due: 225000, days_overdue: 60, risk: "Medium", risk_score: 51.2, income: 850000 },
-    { id: 7, name: "Rajesh Kumar", amount_due: 89000, days_overdue: 25, risk: "Low", risk_score: 82.1, income: 1000000 },
-    { id: 8, name: "Kavita Singh", amount_due: 450000, days_overdue: 110, risk: "High", risk_score: 12.4, income: 700000 },
-    { id: 9, name: "Vikram Reddy", amount_due: 156000, days_overdue: 50, risk: "Medium", risk_score: 48.6, income: 650000 },
-    { id: 10, name: "Pooja Desai", amount_due: 67000, days_overdue: 20, risk: "Low", risk_score: 79.3, income: 950000 },
-    { id: 11, name: "Sanjay Gupta", amount_due: 520000, days_overdue: 135, risk: "High", risk_score: 9.1, income: 800000 },
-    { id: 12, name: "Deepika Malhotra", amount_due: 198000, days_overdue: 55, risk: "Medium", risk_score: 45.8, income: 720000 },
-    { id: 13, name: "Arjun Chopra", amount_due: 73000, days_overdue: 18, risk: "Low", risk_score: 84.5, income: 1100000 },
-    { id: 14, name: "Neha Banerjee", amount_due: 412000, days_overdue: 100, risk: "High", risk_score: 15.7, income: 680000 },
-    { id: 15, name: "Rohan Agarwal", amount_due: 285000, days_overdue: 70, risk: "Medium", risk_score: 38.9, income: 770000 },
+    { id: 1, name: "Rahul Sharma", amount_due: 350000, days_overdue: 120, risk: "High", risk_score: 92.3, income: 800000 },
+    { id: 2, name: "Priya Patel", amount_due: 108000, days_overdue: 45, risk: "Medium", risk_score: 57.7, income: 600000 },
+    { id: 3, name: "Amit Verma", amount_due: 45000, days_overdue: 15, risk: "Low", risk_score: 23.6, income: 900000 },
+    { id: 4, name: "Sneha Iyer", amount_due: 378000, days_overdue: 95, risk: "High", risk_score: 81.8, income: 750000 },
+    { id: 5, name: "Priyank Patel", amount_due: 765000, days_overdue: 180, risk: "High", risk_score: 94.1, income: 1200000 },
+    { id: 6, name: "Anjali Nair", amount_due: 225000, days_overdue: 60, risk: "Medium", risk_score: 48.8, income: 850000 },
+    { id: 7, name: "Rajesh Kumar", amount_due: 89000, days_overdue: 25, risk: "Low", risk_score: 17.9, income: 1000000 },
+    { id: 8, name: "Kavita Singh", amount_due: 450000, days_overdue: 110, risk: "High", risk_score: 87.6, income: 700000 },
+    { id: 9, name: "Vikram Reddy", amount_due: 156000, days_overdue: 50, risk: "Medium", risk_score: 51.4, income: 650000 },
+    { id: 10, name: "Pooja Desai", amount_due: 67000, days_overdue: 20, risk: "Low", risk_score: 20.7, income: 950000 },
+    { id: 11, name: "Sanjay Gupta", amount_due: 520000, days_overdue: 135, risk: "High", risk_score: 90.9, income: 800000 },
+    { id: 12, name: "Deepika Malhotra", amount_due: 198000, days_overdue: 55, risk: "Medium", risk_score: 54.2, income: 720000 },
+    { id: 13, name: "Arjun Chopra", amount_due: 73000, days_overdue: 18, risk: "Low", risk_score: 15.5, income: 1100000 },
+    { id: 14, name: "Neha Banerjee", amount_due: 412000, days_overdue: 100, risk: "High", risk_score: 84.3, income: 680000 },
+    { id: 15, name: "Rohan Agarwal", amount_due: 285000, days_overdue: 70, risk: "Medium", risk_score: 61.1, income: 770000 },
 ];
 
 const formatINR = (amount: number) => {
@@ -63,11 +70,11 @@ export default function CustomersPage() {
 
     const getRiskBadge = (risk: string) => {
         if (risk === "High") {
-            return <Badge className="bg-red-500 text-white hover:bg-red-600">High Risk</Badge>;
+            return <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200 hover:bg-red-100">High Risk</Badge>;
         } else if (risk === "Low") {
-            return <Badge className="bg-green-500 text-white hover:bg-green-600">Low Risk</Badge>;
+            return <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 hover:bg-green-100">Low Risk</Badge>;
         } else {
-            return <Badge className="bg-yellow-500 text-white hover:bg-yellow-600">Medium Risk</Badge>;
+            return <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200 hover:bg-yellow-100">Medium Risk</Badge>;
         }
     };
 
@@ -177,36 +184,44 @@ export default function CustomersPage() {
                                 {filteredCustomers.length > 0 ? (
                                     filteredCustomers.map((customer) => (
                                         <TableRow key={customer.id}>
-                                            <TableCell className="font-medium">
+                                            <TableCell className="font-medium py-4">
                                                 {customer.name}
                                             </TableCell>
-                                            <TableCell className="whitespace-nowrap">
+                                            <TableCell className="whitespace-nowrap py-4">
                                                 {formatINR(customer.amount_due)}
                                             </TableCell>
-                                            <TableCell>{customer.days_overdue} days</TableCell>
-                                            <TableCell>
+                                            <TableCell className="py-4">{customer.days_overdue} days</TableCell>
+                                            <TableCell className="py-4">
                                                 <span className="text-sm font-medium">
                                                     {customer.risk_score.toFixed(1)}%
                                                 </span>
                                             </TableCell>
-                                            <TableCell>{getRiskBadge(customer.risk)}</TableCell>
-                                            <TableCell className="text-right">
-                                                <div className="flex items-center justify-end gap-2">
-                                                    <NegotiationModal
-                                                        customerName={customer.name}
-                                                        amountDue={customer.amount_due}
-                                                        riskScore={customer.risk_score}
-                                                        income={customer.income}
-                                                    />
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="sm"
-                                                        className="text-brand-teal hover:bg-brand-teal/10"
-                                                    >
-                                                        <Eye className="mr-2 h-4 w-4" />
-                                                        View Profile
-                                                    </Button>
-                                                </div>
+                                            <TableCell className="py-4">{getRiskBadge(customer.risk)}</TableCell>
+                                            <TableCell className="text-right py-4">
+                                                <TooltipProvider>
+                                                    <div className="flex items-center justify-end gap-2">
+                                                        <NegotiationModal
+                                                            customerName={customer.name}
+                                                            amountDue={customer.amount_due}
+                                                            riskScore={customer.risk_score}
+                                                            income={customer.income}
+                                                        />
+                                                        <Tooltip>
+                                                            <TooltipTrigger asChild>
+                                                                <Button
+                                                                    variant="ghost"
+                                                                    size="icon"
+                                                                    className="h-8 w-8 text-brand-teal hover:bg-brand-teal/10"
+                                                                >
+                                                                    <Eye className="h-4 w-4" />
+                                                                </Button>
+                                                            </TooltipTrigger>
+                                                            <TooltipContent>
+                                                                <p>View Profile</p>
+                                                            </TooltipContent>
+                                                        </Tooltip>
+                                                    </div>
+                                                </TooltipProvider>
                                             </TableCell>
                                         </TableRow>
                                     ))

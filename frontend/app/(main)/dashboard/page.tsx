@@ -111,19 +111,19 @@ export default function DashboardPage() {
     const getRiskBadge = (segment: string) => {
         if (segment === "High Risk") {
             return (
-                <Badge className="bg-red-500 text-white hover:bg-red-600">
+                <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200 hover:bg-red-100">
                     {segment}
                 </Badge>
             );
         } else if (segment === "Low Risk") {
             return (
-                <Badge className="bg-green-500 text-white hover:bg-green-600">
+                <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 hover:bg-green-100">
                     {segment}
                 </Badge>
             );
         } else {
             return (
-                <Badge className="bg-yellow-500 text-white hover:bg-yellow-600">
+                <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200 hover:bg-yellow-100">
                     {segment}
                 </Badge>
             );
@@ -222,7 +222,7 @@ export default function DashboardPage() {
                                                     <div className="space-y-1">
                                                         {getRiskBadge(prediction.segment)}
                                                         <div className="text-xs text-gray-500">
-                                                            {(prediction.risk_score * 100).toFixed(1)}%
+                                                            {((1 - prediction.risk_score) * 100).toFixed(1)}% risk
                                                         </div>
                                                     </div>
                                                 ) : (
