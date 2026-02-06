@@ -47,7 +47,7 @@ export default function CashFlowWaterfallChart({ customerId }: { customerId: num
     if (!data) return null;
 
     return (
-        <Card className="lg:col-span-2 rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden p-8">
+        <Card className="lg:col-span-2 rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden p-8 h-full flex flex-col">
             <div className="flex justify-between items-center mb-6">
                 <CardTitle className="text-lg font-bold text-gray-800">Borrower Cash Flow Analysis: The 'Intent' Leak</CardTitle>
                 <Badge className="bg-[#8E56E2] hover:bg-[#7a48c6] px-4 py-1 text-xs font-bold rounded-lg border-none">
@@ -78,16 +78,19 @@ export default function CashFlowWaterfallChart({ customerId }: { customerId: num
                     ]}
                     layout={{
                         autosize: true,
-                        margin: { l: 40, r: 20, t: 10, b: 40 },
+                        margin: { l: 50, r: 20, t: 20, b: 80 },
                         showlegend: false,
                         xaxis: {
                             type: 'category',
-                            tickfont: { size: 10, color: '#94A3B8', weight: 'bold' },
-                            gridcolor: '#F1F5F9'
+                            tickfont: { size: 11, color: '#64748B' },
+                            tickangle: -45,
+                            gridcolor: '#F1F5F9',
+                            automargin: true
                         },
                         yaxis: {
                             tickfont: { size: 10, color: '#94A3B8' },
-                            gridcolor: '#F1F5F9'
+                            gridcolor: '#F1F5F9',
+                            title: { text: "Amount (₹)", font: { size: 12, color: '#94A3B8' } }
                         },
                         plot_bgcolor: 'rgba(0,0,0,0)',
                         paper_bgcolor: 'rgba(0,0,0,0)',

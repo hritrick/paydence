@@ -23,7 +23,35 @@ import {
     ChevronDown
 } from "lucide-react";
 
+
+import {
+    Bar,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    ResponsiveContainer,
+    Line,
+    ComposedChart,
+} from "recharts";
+
 import CashFlowWaterfallChart from "@/components/CashFlowWaterfallChart";
+
+// Mock data for Financial DNA
+const financialData = [
+    { name: 'Jan', income: 180, spend: 100 },
+    { name: 'Feb', income: 140, spend: 80 },
+    { name: 'Mar', income: 190, spend: 120 },
+    { name: 'Apr', income: 160, spend: 90 },
+    { name: 'May', income: 270, spend: 140 },
+    { name: 'Jun', income: 240, spend: 170 },
+    { name: 'Jul', income: 220, spend: 150 },
+    { name: 'Aug', income: 210, spend: 200 },
+    { name: 'Sep', income: 210, spend: 250 },
+    { name: 'Oct', income: 230, spend: 220 },
+    { name: 'Nov', income: 250, spend: 180 },
+    { name: 'Dec', income: 230, spend: 240 },
+];
 
 interface RawMetrics {
     days_overdue: number;
@@ -265,14 +293,72 @@ export default function CustomerProfilePage() {
                         </Card>
                     </div>
 
-                    {/* Bottom Row: Financial DNA and Recommended Channel */}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Middle Row: Financial DNA (Full width for better visibility) */}
+                    <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden p-8">
+                        <div className="flex justify-between items-center mb-8">
+                            <CardTitle className="text-lg font-bold text-gray-800">Financial DNA: Spend vs Income Trends</CardTitle>
+                            <Badge className="bg-indigo-100 text-indigo-700 px-4 py-1 text-xs font-bold rounded-lg border-none hover:bg-indigo-200">
+                                Historical Analysis
+                            </Badge>
+                        </div>
+                        <div className="h-[280px] w-full mt-4">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <ComposedChart data={financialData}>
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
+                                    <XAxis
+                                        dataKey="name"
+                                        axisLine={false}
+                                        tickLine={false}
+                                        tick={{ fill: '#94A3B8', fontSize: 12, fontWeight: 600 }}
+                                        dy={10}
+                                    />
+                                    <YAxis hide />
+                                    <Tooltip
+                                        cursor={{ fill: '#F8FAFC' }}
+                                        contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)' }}
+                                        itemStyle={{ fontWeight: 800 }}
+                                    />
+                                    <Bar
+                                        dataKey="spend"
+                                        fill="#E0E7FF"
+                                        radius={[6, 6, 0, 0]}
+                                        barSize={32}
+                                        name="Luxury Spend"
+                                    />
+                                    <Line
+                                        type="monotone"
+                                        dataKey="income"
+                                        stroke="#4F46E5"
+                                        strokeWidth={4}
+                                        dot={{ r: 0 }}
+                                        activeDot={{ r: 8, strokeWidth: 0, fill: '#4F46E5' }}
+                                        name="Income"
+                                    />
+                                </ComposedChart>
+                            </ResponsiveContainer>
+                        </div>
+                        <div className="flex justify-center gap-8 mt-6">
+                            <div className="flex items-center gap-2">
+                                <div className="h-4 w-1 bg-indigo-600 rounded-full" />
+                                <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Income</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <div className="h-4 w-4 bg-indigo-100 rounded-[4px]" />
+                                <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Luxury Spend</span>
+                            </div>
+                        </div>
+                    </Card>
+
+                    {/* Bottom Row: Waterfall and Recommended Channel */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
                         {/* Cash Flow Waterfall Analysis */}
-                        <CashFlowWaterfallChart customerId={customer.id} />
+                        <div className="lg:col-span-2 h-full">
+                            <CashFlowWaterfallChart customerId={customer.id} />
+                        </div>
 
                         {/* Recommended Channel */}
-                        <div className="flex flex-col gap-6">
-                            <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden p-8 flex-1">
+                        <div className="flex flex-col gap-6 h-full">
+                            <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden p-8 flex-1 flex flex-col">
                                 <div className="flex justify-between items-center mb-8">
                                     <CardTitle className="text-lg font-bold text-gray-800">Recommended Channel</CardTitle>
                                     <Badge className="bg-[#B95BC5] hover:bg-[#a34cae] px-4 py-1 text-xs font-bold rounded-lg border-none text-white">
