@@ -201,7 +201,7 @@ export default function CustomerProfilePage() {
         .slice(0, 2);
 
     return (
-        <div className="min-h-screen bg-[#F8F7FF] p-6 lg:p-8 font-sans transition-all duration-300">
+        <div className="min-h-screen bg-[#F8F7FF] font-sans transition-all duration-300">
             <style jsx global>{`
                 input[type=range]::-webkit-slider-thumb {
                     -webkit-appearance: none;
