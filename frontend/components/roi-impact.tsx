@@ -15,6 +15,7 @@ import {
     ResponsiveContainer,
     Cell
 } from "recharts";
+import { API_BASE_URL } from "@/lib/config";
 
 interface ROIImpactData {
     summary: {
@@ -38,7 +39,7 @@ const ROIImpactSection = () => {
         // Fetch ROI data from backend
         const fetchROI = async () => {
             try {
-                const response = await fetch('http://localhost:8000/analytics/roi');
+                const response = await fetch(`${API_BASE_URL}/analytics/roi`);
                 if (response.ok) {
                     const result = await response.json();
                     setData(result);

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Sparkles, X, Copy, Check, Bot } from "lucide-react";
+import { API_BASE_URL } from "@/lib/config";
 
 interface NegotiationPlan {
     title: string;
@@ -25,7 +26,7 @@ export default function NegotiationModal({ customerId, isOpen, onClose }: { cust
     useEffect(() => {
         if (isOpen && customerId) {
             setLoading(true);
-            fetch(`http://localhost:8000/api/negotiate/${customerId}`)
+            fetch(`${API_BASE_URL}/api/negotiate/${customerId}`)
                 .then(res => res.json())
                 .then(data => setData(data))
                 .catch(err => console.error(err))

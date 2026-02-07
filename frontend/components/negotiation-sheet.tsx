@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Check, Copy, Sparkles } from "lucide-react";
+import { API_BASE_URL } from "@/lib/config";
 
 interface PaymentPlan {
     title: string;
@@ -39,7 +40,7 @@ export function NegotiationSheet({ open, onClose, customer }: NegotiationSheetPr
             // Get latest income from spending data
             const latestIncome = customer.spending_data[customer.spending_data.length - 1]?.income || 100000;
 
-            const response = await fetch("http://localhost:8000/generate-plans", {
+            const response = await fetch(`${API_BASE_URL}/generate-plans`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({

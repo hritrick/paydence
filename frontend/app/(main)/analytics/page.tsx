@@ -34,6 +34,7 @@ import {
     Pie,
     Legend
 } from "recharts";
+import { API_BASE_URL } from "@/lib/config";
 
 // Interfaces for API response
 interface AnalyticsData {
@@ -150,7 +151,7 @@ const AnalyticsPage = () => {
                 setData(FALLBACK_DATA);
 
                 // Fetch Advanced Analytics
-                const advRes = await fetch("http://localhost:8000/api/analytics/advanced");
+                const advRes = await fetch(`${API_BASE_URL}/api/analytics/advanced`);
                 if (advRes.ok) {
                     const advJson = await advRes.json();
                     setAdvancedData(advJson);

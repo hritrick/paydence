@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Sparkles, Copy, CheckCircle2, Loader2 } from "lucide-react";
+import { API_BASE_URL } from "@/lib/config";
 import {
     Tooltip,
     TooltipContent,
@@ -60,7 +61,6 @@ export function NegotiationModal({
         setError("");
 
         try {
-            const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
             const sanitizedData = {
                 amount_due: sanitizeNumericInput(amountDue),
@@ -68,7 +68,7 @@ export function NegotiationModal({
                 income: sanitizeNumericInput(income),
             };
 
-            const response = await fetch(`${API_URL}/generate-plans`, {
+            const response = await fetch(`${API_BASE_URL}/generate-plans`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(sanitizedData),

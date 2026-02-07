@@ -12,6 +12,8 @@ const Plot = dynamic(async () => {
     return createPlotlyComponent(Plotly.default as any || Plotly as any);
 }, { ssr: false });
 
+import { API_BASE_URL } from "@/lib/config";
+
 interface WaterfallData {
     x: string[];
     y: number[];
@@ -25,7 +27,7 @@ export default function CashFlowWaterfallChart({ customerId }: { customerId: num
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch(`http://localhost:8000/api/customers/${customerId}/cash-flow-waterfall`);
+                const response = await fetch(`${API_BASE_URL}/api/customers/${customerId}/cash-flow-waterfall`);
                 if (response.ok) {
                     const result = await response.json();
                     setData(result);

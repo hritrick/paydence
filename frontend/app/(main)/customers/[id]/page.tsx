@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -7,6 +6,7 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { API_BASE_URL } from "@/lib/config";
 import {
     ArrowLeft,
     Phone,
@@ -110,7 +110,7 @@ export default function CustomerProfilePage() {
 
         const fetchData = async () => {
             try {
-                const profileRes = await fetch(`http://localhost:8000/api/customers/${id}`);
+                const profileRes = await fetch(`${API_BASE_URL}/api/customers/${id}`);
                 if (!profileRes.ok) throw new Error("Customer not found or API error");
                 const profileData = await profileRes.json();
                 setCustomer(profileData);
@@ -128,7 +128,7 @@ export default function CustomerProfilePage() {
         if (!customer) return;
         setIsLogging(true);
         try {
-            const res = await fetch(`http://localhost:8000/api/customers/${customer.id}/interaction`, {
+            const res = await fetch(`${API_BASE_URL}/api/customers/${customer.id}/interaction`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ type: interactionType, rating }),

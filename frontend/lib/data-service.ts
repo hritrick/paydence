@@ -17,6 +17,8 @@ export interface Customer {
     sub_segment_reasoning?: string[];
 }
 
+import { API_BASE_URL } from "@/lib/config";
+
 // Generate 1000 mock customers
 export const generateMockCustomers = (): Customer[] => {
     const customers: Customer[] = [];
@@ -68,7 +70,7 @@ export const fetchCustomers = async (): Promise<Customer[]> => {
 
     try {
         // Try fetching from API if available
-        const response = await fetch(`http://localhost:8000/api/customers?limit=1000`);
+        const response = await fetch(`${API_BASE_URL}/api/customers?limit=1000`);
         if (response.ok) {
             return await response.json();
         }
