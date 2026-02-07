@@ -19,7 +19,7 @@ export default async function MainLayout({
                 <MobileNav user={user} />
 
                 {/* Desktop Sidebar - Hidden on mobile, fixed on desktop */}
-                <div className="hidden lg:block lg:w-64 lg:shrink-0 lg:border-r lg:border-gray-200 lg:bg-white lg:h-screen lg:sticky lg:top-0">
+                <div className="hidden lg:block lg:w-48 lg:shrink-0 lg:border-r lg:border-gray-200 lg:bg-white lg:h-screen lg:sticky lg:top-0">
                     <AppSidebar user={user} />
                 </div>
 
