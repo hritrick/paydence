@@ -18,17 +18,7 @@ import { IndianRupee, AlertTriangle, Loader2, Eye, User, Sparkles, Search } from
 import NegotiationModal from "@/components/NegotiationModal";
 import { Input } from "@/components/ui/input";
 
-interface CustomerSummary {
-    id: number;
-    customer_name: string;
-    risk_score: number;
-    risk_category: string;
-    days_overdue: number;
-    amount_due: number;
-    calls_made: number;
-    last_payment_amount: number;
-    estimated_annual_income: number;
-}
+import { fetchCustomers, type Customer } from "@/lib/data-service";
 
 // Helper function to format currency in Indian locale
 const formatINR = (amount: number) => {
@@ -40,7 +30,7 @@ const formatINR = (amount: number) => {
 };
 
 export default function DashboardPage() {
-    const [customers, setCustomers] = useState<CustomerSummary[]>([]);
+    const [customers, setCustomers] = useState<Customer[]>([]);
     const [loading, setLoading] = useState(true);
     const [stats, setStats] = useState({ recovered: 0, activeRisks: 0 });
     const [negotiatingWith, setNegotiatingWith] = useState<number | null>(null);
@@ -48,16 +38,13 @@ export default function DashboardPage() {
     const [sortOrder, setSortOrder] = useState<"none" | "high-to-low" | "low-to-high">("none");
 
     useEffect(() => {
-        const fetchCustomers = async () => {
+        const loadDashboardData = async () => {
             try {
-                const response = await fetch(`http://localhost:8000/api/customers?_t=${new Date().getTime()}`);
-                if (!response.ok) throw new Error("Failed to fetch customers");
-                const data: CustomerSummary[] = await response.json();
-
+                const data = await fetchCustomers();
                 setCustomers(data);
 
                 // Calculate Dynamic Stats
-                const totalRecovered = data.reduce((acc, curr) => acc + curr.last_payment_amount, 0);
+                const totalRecovered = data.reduce((acc, curr) => acc + (curr.last_payment_amount || 0), 0);
                 const activeRisks = data.filter(c => c.risk_category === "High Risk" || c.risk_category === "Medium Risk").length;
 
                 setStats({ recovered: totalRecovered, activeRisks });
@@ -69,7 +56,7 @@ export default function DashboardPage() {
             }
         };
 
-        fetchCustomers();
+        loadDashboardData();
     }, []);
 
     // Toggle sort order
@@ -137,7 +124,7 @@ export default function DashboardPage() {
     }
 
     return (
-        <div className="min-h-screen bg-[#F8F7FF] font-sans text-[#1A1A1A] p-6 lg:p-8 transition-all duration-300">
+        <div className="min-h-screen bg-[#F8F7FF] font-sans text-[#1A1A1A] transition-all duration-300">
             {/* Header */}
             <div className="flex justify-between items-center mb-8">
                 <div>
@@ -174,16 +161,16 @@ export default function DashboardPage() {
 
             {/* Top Stats Cards */}
             <div className="grid gap-6 grid-cols-1 xs:grid-cols-2 mb-8">
-                <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white p-2">
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-bold text-gray-500 uppercase tracking-widest">
-                            Total Recovered (Recent)
+                <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white p-4 flex flex-col gap-1">
+                    <CardHeader className="flex flex-row items-center justify-between p-0 px-2 pt-2">
+                        <CardTitle className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-0">
+                            Total Amount Recovered
                         </CardTitle>
                         <div className="h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center">
                             <IndianRupee className="h-5 w-5 text-emerald-600" />
                         </div>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="p-0 px-2 pb-2">
                         <div className="text-3xl font-black text-[#1A1A1A]">
                             {formatINR(stats.recovered)}
                         </div>
@@ -191,14 +178,14 @@ export default function DashboardPage() {
                     </CardContent>
                 </Card>
 
-                <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white p-2">
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-bold text-gray-500 uppercase tracking-widest">Active Risks</CardTitle>
+                <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white p-4 flex flex-col gap-1">
+                    <CardHeader className="flex flex-row items-center justify-between p-0 px-2 pt-2">
+                        <CardTitle className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-0">Active Risks</CardTitle>
                         <div className="h-10 w-10 rounded-full bg-rose-100 flex items-center justify-center">
                             <AlertTriangle className="h-5 w-5 text-rose-600" />
                         </div>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="p-0 px-2 pb-2">
                         <div className="text-3xl font-black text-[#1A1A1A]">{stats.activeRisks}</div>
                         <p className="text-xs font-bold text-rose-600 mt-1">Customers with Med/High Risk</p>
                     </CardContent>
@@ -207,7 +194,7 @@ export default function DashboardPage() {
 
             {/* Customer Table */}
             <Card className="rounded-3xl border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden">
-                <CardHeader className="border-b border-gray-50 bg-white px-8 pt-8 pb-6">
+                <CardHeader className="border-b border-gray-50 bg-white px-6 pt-2">
                     <CardTitle className="text-xl font-bold text-[#1A1A1A] flex items-center gap-3">
                         <div className="p-2 bg-indigo-100 rounded-lg text-indigo-600">
                             <User className="h-5 w-5" />
@@ -274,7 +261,7 @@ export default function DashboardPage() {
                                                         size="sm"
                                                         onClick={() => setNegotiatingWith(customer.id)}
                                                     >
-                                                        <Sparkles className="mr-2 h-3.5 w-3.5" />
+                                                        <Sparkles className=" h-3.5 w-3.5" />
                                                         AI Plans
                                                     </Button>
                                                     <Link href={`/customers/${customer.id}`}>
@@ -282,7 +269,7 @@ export default function DashboardPage() {
                                                             className="bg-indigo-600 hover:bg-indigo-700 text-white border-none font-bold rounded-xl shadow-md shadow-indigo-200 hover:shadow-lg transition-all"
                                                             size="sm"
                                                         >
-                                                            <Eye className="mr-2 h-3.5 w-3.5" />
+                                                            <Eye className=" h-3.5 w-3.5" />
                                                             View Profile
                                                         </Button>
                                                     </Link>

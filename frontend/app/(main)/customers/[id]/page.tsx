@@ -234,7 +234,7 @@ export default function CustomerProfilePage() {
                 </div>
                 {lastDelta !== null && (
                     <div className={`ml-auto flex items-center px-6 py-3 rounded-2xl shadow-xl animate-in slide-in-from-top-4 fade-in duration-500 ${lastDelta > 0 ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}`}>
-                        <span className="text-2xl font-black mr-2">
+                        <span className="text-2xl font-black ">
                             {lastDelta > 0 ? '+' : ''}{lastDelta}
                         </span>
                         <span className="font-bold text-sm uppercase tracking-wider">
@@ -372,7 +372,7 @@ export default function CustomerProfilePage() {
                             className="w-full px-6 py-6 rounded-2xl bg-[#1A1A3F] hover:bg-[#2a2a5f] text-white text-sm font-bold shadow-lg shadow-indigo-200 border-none mb-8 whitespace-normal leading-relaxed"
                         >
                             {isLogging ? (
-                                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Updating Risk Score...</>
+                                <><Loader2 className=" h-4 w-4 animate-spin" /> Updating Risk Score...</>
                             ) : (
                                 "Log Interaction & Update Risk"
                             )}
@@ -424,7 +424,7 @@ export default function CustomerProfilePage() {
                             <div className="flex justify-between items-center mb-10">
                                 <CardTitle className="text-lg font-bold text-gray-800">Intent vs Ability Analysis</CardTitle>
                                 <Badge className="bg-[#8E56E2] hover:bg-[#7a48c6] px-4 py-1 text-xs font-bold rounded-lg border-none">
-                                    <AlertTriangle className="h-3 w-3 mr-2" /> Strategy
+                                    <AlertTriangle className="h-3 w-3 " /> Strategy
                                 </Badge>
                             </div>
                             <div className="space-y-8">

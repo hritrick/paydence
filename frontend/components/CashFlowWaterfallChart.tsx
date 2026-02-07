@@ -6,7 +6,11 @@ import dynamic from 'next/dynamic';
 import { Card, CardTitle, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-const Plot = dynamic(() => import('react-plotly.js'), { ssr: false });
+const Plot = dynamic(async () => {
+    const Plotly = await import("plotly.js-dist-min");
+    const createPlotlyComponent = (await import("react-plotly.js/factory")).default;
+    return createPlotlyComponent(Plotly.default as any || Plotly as any);
+}, { ssr: false });
 
 interface WaterfallData {
     x: string[];

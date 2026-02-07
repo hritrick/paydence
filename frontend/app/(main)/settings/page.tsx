@@ -78,7 +78,7 @@ export default function SettingsPage() {
                                 onClick={handleSave}
                                 className="w-full bg-brand-teal hover:bg-brand-navy"
                             >
-                                <Save className="mr-2 h-4 w-4" />
+                                <Save className=" h-4 w-4" />
                                 Save Profile
                             </Button>
                         </div>
@@ -135,7 +135,7 @@ export default function SettingsPage() {
                                 variant="outline"
                                 className="w-full border-brand-teal text-brand-teal hover:bg-brand-teal hover:text-white"
                             >
-                                <Save className="mr-2 h-4 w-4" />
+                                <Save className=" h-4 w-4" />
                                 Save Preferences
                             </Button>
                         </div>
@@ -227,7 +227,7 @@ export default function SettingsPage() {
                             onClick={handleSave}
                             className="w-full bg-brand-navy hover:bg-brand-teal"
                         >
-                            <Save className="mr-2 h-4 w-4" />
+                            <Save className=" h-4 w-4" />
                             Save Thresholds
                         </Button>
                     </div>
