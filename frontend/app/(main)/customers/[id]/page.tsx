@@ -134,7 +134,11 @@ export default function CustomerProfilePage() {
                 body: JSON.stringify({ type: interactionType, rating }),
             });
 
-            if (!res.ok) throw new Error("Failed to log interaction");
+            if (!res.ok) {
+                const errorText = await res.text();
+                console.error("Link Interaction Failed:", res.status, res.statusText, errorText);
+                throw new Error(`Failed to log interaction (${res.status}): ${errorText}`);
+            }
 
             const data = await res.json();
 

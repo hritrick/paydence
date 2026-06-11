@@ -1,16 +1,13 @@
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { MobileNav } from "@/components/mobile-nav";
-import { createClient } from "@/utils/supabase/server";
 
-export default async function MainLayout({
+export default function MainLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
-    // Fetch authenticated user server-side
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = null;
 
     return (
         <SidebarProvider defaultOpen={false}>
